@@ -1,455 +1,715 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { TOURS_DATA } from "@/data/tours";
-import { TourCard } from "@/components/ui/TourCard";
-import { BookingModal } from "@/components/ui/BookingModal";
-import { FoodTrailSlider } from "@/components/ui/FoodTrailSlider";
-import { DistinctionSlider } from "@/components/ui/DistinctionSlider";
-import { HeroSection } from "@/components/home/HeroSection";
-import { FAQSection } from "@/components/home/FAQSection";
+import { motion } from "framer-motion";
 import {
-  ArrowRightIcon,
-  WhatsAppIcon,
-  StarRatingIcon
-} from "@/components/ui/Icons";
+  ArrowUpRight,
+  Clock,
+  Compass,
+  Droplets,
+  Headphones,
+  Luggage,
+  Sun,
+} from "lucide-react";
+import {
+  ORYVIA_CTA_BANNER,
+  ORYVIA_EXPERIENCE_POLAROIDS,
+  ORYVIA_GUIDES,
+  ORYVIA_HERO,
+  ORYVIA_JOURNAL,
+  ORYVIA_JOURNEYS,
+  ORYVIA_SMART_TAGS,
+  OryviaSmartTag,
+} from "@/data/oryvia";
+import { BlurRevealText } from "@/components/oryvia/BlurRevealText";
+import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
+import { OryviaButton, PlaneSvg } from "@/components/oryvia/OryviaButton";
+import { AccentLink } from "@/components/oryvia/AccentLink";
+import { FlightArc } from "@/components/oryvia/FlightArc";
+import { TheOryviaWaySection } from "@/components/oryvia/TheOryviaWaySection";
+import { JourneyCard } from "@/components/oryvia/JourneyCard";
+import { FilmShowcaseSection } from "@/components/oryvia/FilmShowcaseSection";
+import { TestimonialsSection } from "@/components/oryvia/TestimonialsMarquee";
+import { WhyOryviaSection } from "@/components/oryvia/WhyOryviaSection";
+import { CircularSeal } from "@/components/oryvia/CircularSeal";
+import { FaqAccordionSection } from "@/components/oryvia/FaqAccordionSection";
+
+function SmartTagIcon({
+  name,
+  variant,
+}: {
+  name: OryviaSmartTag["iconName"];
+  variant: "cream" | "pine";
+}) {
+  const cls =
+    variant === "pine" ? "w-5 h-5 text-[#faf8f3]" : "w-5 h-5 text-[#1d3a2d]";
+  switch (name) {
+    case "luggage":
+      return <Luggage className={cls} />;
+    case "droplets":
+      return <Droplets className={cls} />;
+    case "sun":
+      return <Sun className={cls} />;
+    case "compass":
+      return <Compass className={cls} />;
+    case "headphones":
+      return <Headphones className={cls} />;
+  }
+}
 
 export default function HomePage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
-  const testimonialsScrollRef = useRef<HTMLDivElement>(null);
-
-  const scrollContainer = (ref: React.RefObject<HTMLDivElement | null>, direction: "left" | "right") => {
-    if (ref.current) {
-      const scrollAmount = direction === "left" ? -420 : 420;
-      ref.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
-
-  const categories = ["All", "Spiritual & Iconic", "Rural & Cultural", "Sacred Pilgrimage", "Culinary & Living", "Old City Flavors"];
-
-  const filteredTours = selectedCategory === "All"
-    ? TOURS_DATA
-    : TOURS_DATA.filter(t => t.category === selectedCategory);
-
-  const testimonials = [
-    {
-      name: "Gurpreet & Simran Bains",
-      location: "London, United Kingdom • 3N/4D Tour",
-      quote: "Coming from the UK with elderly parents, we needed a tour that respected their pace. The Innova was immaculate, our driver was gentle and attentive, and the evening Palki Sahib darshan was handled without any stress.",
-      date: "Traveled March 2026",
-    },
-    {
-      name: "David & Catherine Miller",
-      location: "Melbourne, Australia • Kuch Khaas Dining",
-      quote: "The Kuch Khaas home dinner was the highlight of our entire trip to India. Rolling our own parathas and hearing family stories over hot chai was 100 times better than any luxury hotel restaurant.",
-      date: "Traveled February 2026",
-    },
-    {
-      name: "Vikramaditya & Rohini Rao",
-      location: "Bengaluru, India • Wagah & City Tour",
-      quote: "Wagah border seating was coordinated flawlessly. We were picked up straight from Amritsar airport and didn't have to negotiate or worry once. Truly luxury service at very fair pricing.",
-      date: "Traveled January 2026",
-    }
-  ];
+  const homeJourneys = ORYVIA_JOURNEYS.filter((j) => j.featuredOnHome);
+  const featuredPost = ORYVIA_JOURNAL.find((p) => p.featured) ?? ORYVIA_JOURNAL[0];
+  const secondaryPosts = ORYVIA_JOURNAL.filter((p) => p.id !== featuredPost.id).slice(
+    0,
+    3
+  );
+  const founder = ORYVIA_GUIDES[0];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white text-neutral-900">
-      {/* 1. FULL-SCREEN HERO SECTION WITH 5-6S BACKGROUND SLIDER & LEAD FORM */}
-      <HeroSection onOpenModal={() => setIsModalOpen(true)} />
+    <div className="bg-[#f1eee6] text-[#121a16]">
+      {/* 1. HERO SECTION */}
+      <section className="p-2.5 sm:p-4">
+        <div className="relative min-h-[760px] sm:min-h-[840px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#1d3a2d] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-6 sm:pb-8">
+          {/* Background Image & Gradient Scrim */}
+          <Image
+            src={ORYVIA_HERO.image}
+            alt="Winding road through sweeping green mountain valley"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(18,26,22,0.55) 0%, rgba(18,26,22,0.15) 45%, rgba(18,26,22,0.65) 100%)",
+            }}
+          />
 
-      {/* 2. CURATED EXPEDITIONS (JUST AFTER HERO SECTION) */}
-      <section className="py-16 sm:py-24 bg-white border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          {/* Main Hero Grid */}
+          <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-8 sm:py-10">
+            {/* Left Copy */}
+            <div className="lg:col-span-7 space-y-6">
+              <EyebrowPill variant="glass">{ORYVIA_HERO.eyebrow}</EyebrowPill>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <div className="text-[11px] uppercase tracking-[0.24em] text-[#855D25] font-semibold">
-                Curated Expeditions
-              </div>
-              <h2 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-950 mt-1">
-                Signature Amritsar Itineraries
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 font-light mt-2 max-w-xl">
-                Explore our signature 2-Night and 3-Night private packages, each thoughtfully designed around sacred pilgrimage, historic heritage, and culinary authenticity.
+              <BlurRevealText
+                plain={ORYVIA_HERO.headlinePlain}
+                italic={ORYVIA_HERO.headlineItalic}
+                as="h1"
+                immediate
+                italicClassName="text-[#faf8f3] block mt-1"
+                className="text-[54px] sm:text-[84px] lg:text-[108px] font-medium leading-[0.96] tracking-[-0.05em] text-[#faf8f3]"
+              />
+
+              <p className="text-[17px] sm:text-[19px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[470px]">
+                {ORYVIA_HERO.subtitle}
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                <OryviaButton href="/journeys" variant="ember">
+                  Explore Journeys
+                </OryviaButton>
+                <OryviaButton href="/about" variant="glass">
+                  Discover ORYVIA
+                </OryviaButton>
+              </div>
             </div>
 
-            {/* View all link */}
+            {/* Right Flight Arc Overlay */}
+            <div className="hidden lg:flex lg:col-span-5 justify-end items-center">
+              <FlightArc fromLabel="LIS" toLabel="KYO" />
+            </div>
+          </div>
+
+          {/* Bottom Stats Bar + Next Departure Boarding Card */}
+          <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            {/* Stats Glass Strip */}
+            <div className="lg:col-span-8 rounded-[20px] bg-[#121a16]/52 backdrop-blur-xl border border-[#faf8f3]/16 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#faf8f3]/15">
+              {ORYVIA_HERO.stats.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className={idx > 0 ? "sm:pl-6" : ""}
+                >
+                  <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#faf8f3]">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/70">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Next Departure Floating Card */}
             <Link
-              href="/tours"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-black hover:text-[#C2983B] transition-colors group"
+              href={ORYVIA_HERO.nextDeparture.href}
+              className="lg:col-span-4 rounded-[20px] bg-[#faf8f3] p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group"
             >
-              <span>Explore All Packages</span>
-              <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2.5 text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition-all duration-200 rounded-sm ${selectedCategory === cat
-                  ? "bg-black text-white shadow-sm"
-                  : "bg-white text-neutral-600 hover:text-black border border-neutral-200 hover:border-black"
-                  }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Tours: Horizontal scrolling on mobile (< md), previous 3-column Grid on desktop (md:/lg:) */}
-          <div className="flex items-stretch gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:-mx-8 sm:px-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0 md:mx-0 md:px-0">
-            {filteredTours.map((tour) => (
-              <div
-                key={tour.id}
-                className="w-[310px] sm:w-[370px] shrink-0 snap-start flex md:w-auto md:shrink md:snap-align-none"
-              >
-                <TourCard tour={tour} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHY PEOPLE TRAVEL WITH GOLDEN LUXE TOURS (IMAGE ON LEFT, TEXT ON RIGHT, 4 TRUST METRICS) */}
-      <section className="py-16 sm:py-20 bg-neutral-200/40 border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-            {/* Left Column: Automatic Slideshow with Guest Moments (No text or buttons) */}
-            <div className="lg:col-span-5 relative">
-              <DistinctionSlider />
-            </div>
-
-            {/* Right Column: Headings & 4 Trust Metrics (2 in a row) */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <div className="text-[11px] uppercase tracking-[0.24em] text-[#855D25] font-semibold">
-                  The Golden Luxe Distinction
-                </div>
-                <h2 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-950 mt-1.5 leading-tight">
-                  Why people travel with Golden Luxe Tours
-                </h2>
-                <p className="text-sm sm:text-base text-neutral-600 font-light mt-3 leading-relaxed">
-                  We replace crowded commercial tours with private comfort, transparent pricing, and respectful access to the spiritual and culinary heart of Punjab.
-                </p>
-              </div>
-
-              {/* 4 Pointers - 2 in a row (2x2 grid) with unified heading typography (no highlighted numbers or icons) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 pt-2">
-
-                {/* Pointer 1: 8+ Years of Experience */}
-                <div className="p-6 rounded-xl bg-white border border-neutral-200/80 hover:border-[#C2983B] transition-all duration-300 shadow-xs">
-                  <h3 className="font-sans font-medium text-base sm:text-lg text-neutral-900 leading-snug">
-                    8+ Years of Experience
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed mt-2.5">
-                    Deep local heritage insight, refined concierge care, and unhurried private journeys across Amritsar and Punjab.
-                  </p>
-                </div>
-
-                {/* Pointer 2: 500+ Global Guests */}
-                <div className="p-6 rounded-xl bg-white border border-neutral-200/80 hover:border-[#C2983B] transition-all duration-300 shadow-xs">
-                  <h3 className="font-sans font-medium text-base sm:text-lg text-neutral-900 leading-snug">
-                    Trusted by 500+ Guests Across the Globe
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed mt-2.5">
-                    Trusted by international travelers and NRI families from the UK, USA, Canada, Australia, and India.
-                  </p>
-                </div>
-
-                {/* Pointer 3: 5-Star Rating */}
-                <div className="p-6 rounded-xl bg-white border border-neutral-200/80 hover:border-[#C2983B] transition-all duration-300 shadow-xs">
-                  <h3 className="font-sans font-medium text-base sm:text-lg text-neutral-900 leading-snug">
-                    5-Star Verified Guest Rating
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed mt-2.5">
-                    Pristine private chauffeur fleet, punctual timing, transparent pricing, and 100% peace of mind throughout.
-                  </p>
-                </div>
-
-                {/* Pointer 4: Homely Experience */}
-                <div className="p-6 rounded-xl bg-white border border-neutral-200/80 hover:border-[#721824] transition-all duration-300 shadow-xs">
-                  <h3 className="font-sans font-medium text-base sm:text-lg text-neutral-900 leading-snug">
-                    Homely Personal Experience
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed mt-2.5">
-                    Warm, attentive personal care from arrival to departure, including our private Kuch Khaas family dining table.
-                  </p>
-                </div>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 4. KUCH KHAAS FLAGSHIP SHOWCASE BANNER (ROYAL MAROON THEME) */}
-      <section className="py-20 sm:py-28 bg-gradient-to-br from-[#240508] via-[#480E17] to-[#1E0306] text-white relative overflow-hidden border-b border-neutral-900">
-        {/* Subtle decorative ambient glow */}
-        <div className="absolute top-0 right-0 -mr-40 -mt-40 w-96 h-96 rounded-full bg-[#DFCA8A]/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-40 -mb-40 w-96 h-96 rounded-full bg-[#721824]/25 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-block px-3.5 py-1 bg-white/10 border border-white/15 text-[#DFCA8A] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] rounded-sm">
-                Signature Living Experience
-              </div>
-
-              <h2 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
-                Kuch Khaas <br />
-                <span className="text-[#DFCA8A] font-normal italic">
-                  An Authentic Indian Home Kitchen
-                </span>
-              </h2>
-
-              <p className="text-sm sm:text-base text-neutral-200 font-light leading-relaxed max-w-xl">
-                Step inside our welcoming home for an intimate culinary immersion. Learn generational spice combinations, roll crisp laccha parathas on hot griddles, simmer velvety Dal Makhani, and share a heartwarming family meal around our dining table.
-              </p>
-
-              <blockquote className="border-l-2 border-[#DFCA8A] pl-5 italic text-sm text-[#F6F0DB] font-light">
-                &ldquo;Every dish is prepared fresh, by hand, and shared together at our home table with stories and genuine laughter.&rdquo;
-              </blockquote>
-
-              {/* 2 Feature Insets */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="p-5 bg-black/30 backdrop-blur-sm border border-white/10 rounded-xl space-y-1.5 hover:border-[#DFCA8A]/40 transition-colors">
-                  <div className="text-[#DFCA8A] text-xs font-semibold uppercase tracking-wider">
-                    Hands-On Home Feast
-                  </div>
-                  <p className="text-xs text-neutral-300 font-light leading-relaxed">
-                    Paneer curries, slow-simmered dal makhani, chole, freshly tossed flatbreads, and authentic home dining.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-black/30 backdrop-blur-sm border border-white/10 rounded-xl space-y-1.5 hover:border-[#DFCA8A]/40 transition-colors">
-                  <div className="text-[#DFCA8A] text-xs font-semibold uppercase tracking-wider">
-                    Heritage High Tea
-                  </div>
-                  <p className="text-xs text-neutral-300 font-light leading-relaxed">
-                    Artisanal pakoras, dahi toast, pav bhaji, slow-simmered kadak masala chai & local refreshments.
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/kuch-khaas"
-                  className="px-7 py-3.5 bg-[#DFCA8A] hover:bg-white text-black font-semibold text-xs uppercase tracking-[0.16em] transition-all duration-300 flex items-center gap-2 rounded-md"
-                >
-                  <span>Explore Kuch Khaas Menu</span>
-                  <ArrowRightIcon className="w-4 h-4 text-black" />
-                </Link>
-
-                <a
-                  href="https://wa.me/?text=Hello!%20I%20would%20like%20to%20reserve%20an%20intimate%20table%20at%20Kuch%20Khaas."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-7 py-3.5 bg-transparent hover:bg-white/10 text-white font-semibold text-xs uppercase tracking-[0.16em] border border-white/30 transition-all flex items-center gap-2 rounded-md"
-                >
-                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                  <span>Reserve a Private Table</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Visual: Clean Image without Text or Overlay Badges (Uncropped from all sides) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center">
-              <div className="relative w-full max-w-[480px] rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-black/40 p-2 sm:p-2.5">
+              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#1d3a2d] shrink-0">
                 <Image
-                  src="/images/kuch-khaas/pav-bhaji-thali.jpg"
-                  alt="Kuch Khaas authentic home-cooked feast"
-                  width={1024}
-                  height={977}
-                  className="w-full h-auto object-contain rounded-xl"
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  src={ORYVIA_HERO.nextDeparture.image}
+                  alt={ORYVIA_HERO.nextDeparture.title}
+                  fill
+                  sizes="90px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-            </div>
-
+              <div className="flex-1 min-w-0 pr-2">
+                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#ee6a3c]">
+                  {ORYVIA_HERO.nextDeparture.eyebrow}
+                </div>
+                <div className="mt-0.5 text-[18px] font-medium text-[#121a16] tracking-[-0.02em] truncate">
+                  {ORYVIA_HERO.nextDeparture.title}
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#666b64]">
+                  <span className="font-medium text-[#121a16]">
+                    {ORYVIA_HERO.nextDeparture.fromCode}
+                  </span>
+                  <span className="flex-1 border-t border-dashed border-[#121a16]/25" />
+                  <PlaneSvg className="w-3 h-3 text-[#ee6a3c]" />
+                  <span className="flex-1 border-t border-dashed border-[#121a16]/25" />
+                  <span className="font-medium text-[#121a16]">
+                    {ORYVIA_HERO.nextDeparture.toCode}
+                  </span>
+                </div>
+                <div className="mt-1 text-[12px] text-[#666b64] truncate">
+                  {ORYVIA_HERO.nextDeparture.meta}
+                </div>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. OLD CITY HERITAGE & FOOD CRAFT HIGHLIGHT */}
-      <section className="py-18 sm:py-32 bg-white border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* 2. THE ORYVIA WAY */}
+      <TheOryviaWaySection />
 
-            {/* Visual Frame: 6-Second Food Trail Slideshow (First on mobile & desktop) */}
-            <div className="lg:col-span-6 order-1">
-              <FoodTrailSlider />
+      {/* 3. EXPLORE JOURNEYS */}
+      <section className="py-16 sm:py-24">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
+            <div className="lg:col-span-7 space-y-5">
+              <EyebrowPill variant="sage">EXPLORE</EyebrowPill>
+              <BlurRevealText
+                plain="Find a journey that"
+                italic="feels like yours."
+                as="h2"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+              />
             </div>
 
-            {/* Content (Second on mobile & desktop) */}
-            <div className="lg:col-span-6 order-2 space-y-6">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-[#855D25] font-semibold">
-                The Iconic Food Trail
-              </div>
-              <h2 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-950">
-                Old City Food & Artisan Craft Walk
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 font-light leading-relaxed">
-                Amritsar&apos;s culinary soul lives inside its historical walled katras. Our private guided walk navigates ancient heritage lanes where generational halwais and artisans have perfected their recipes for over a century.
+            <div className="lg:col-span-5 space-y-4 lg:pb-1">
+              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
+                Choose from carefully designed escapes made for curious travelers,
+                slow explorers, adventure seekers, and unforgettable weekends.
               </p>
+              <AccentLink href="/journeys">View All Journeys</AccentLink>
+            </div>
+          </div>
 
-              {/* 3 Clean Designer Snippets */}
-              <div className="space-y-3 pt-2">
-                <div className="p-4 bg-white border border-neutral-200/90 hover:border-[#C2983B] transition-colors flex items-start gap-4 rounded-lg">
-                  <span className="font-sans font-medium text-lg sm:text-xl text-[#C2983B] mt-0.5">01</span>
-                  <div>
-                    <strong className="text-xs text-neutral-900 font-semibold block uppercase tracking-wider">
-                      Gian di Lassi
-                    </strong>
-                    <span className="text-xs text-neutral-600 font-light">
-                      Thick, velvety sweet lassi crowned with freshly churned malai in traditional earthen kulhads.
-                    </span>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {homeJourneys.map((journey, idx) => (
+              <JourneyCard key={journey.id} journey={journey} index={idx} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="p-4 bg-white border border-neutral-200/90 hover:border-[#C2983B] transition-colors flex items-start gap-4 rounded-lg">
-                  <span className="font-sans font-medium text-lg sm:text-xl text-[#C2983B] mt-0.5">02</span>
-                  <div>
-                    <strong className="text-xs text-neutral-900 font-semibold block uppercase tracking-wider">
-                      Kulwant De Kulche
-                    </strong>
-                    <span className="text-xs text-neutral-600 font-light">
-                      Crispy, multi-layered tandoor-baked potato kulchas served with spiced chana & tangy imli pyaz chutney.
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-white border border-neutral-200/90 hover:border-[#C2983B] transition-colors flex items-start gap-4 rounded-lg">
-                  <span className="font-sans font-medium text-lg sm:text-xl text-[#C2983B] mt-0.5">03</span>
-                  <div>
-                    <strong className="text-xs text-neutral-900 font-semibold block uppercase tracking-wider">
-                      Jalebi Chowk & Heritage Halwais
-                    </strong>
-                    <span className="text-xs text-neutral-600 font-light">
-                      Piping hot golden jalebis fried in pure desi ghee, paired with authentic pinni and creamy rabri.
-                    </span>
-                  </div>
-                </div>
+      {/* 4. EXPERIENCE (DARK FOREST PINE SECTION WITH POLAROIDS) */}
+      <section className="px-2.5 sm:px-4 my-8">
+        <div className="rounded-[28px] bg-[#1d3a2d] text-[#faf8f3] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
+          <div className="max-w-[1120px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
+              <div className="lg:col-span-7 space-y-5">
+                <EyebrowPill variant="dark">EXPERIENCE</EyebrowPill>
+                <BlurRevealText
+                  plain="Travel is not about seeing more."
+                  italic="It’s about feeling more."
+                  as="h2"
+                  italicClassName="text-[#ee6a3c] block mt-1"
+                  className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#faf8f3]"
+                />
               </div>
 
-              <div className="pt-2">
-                <Link
-                  href="/tours/amritsar-food-craft-old-city-walk"
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 bg-black text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#C2983B] hover:text-black transition-all duration-300 rounded-md"
+              <div className="lg:col-span-5 space-y-5">
+                <p className="text-[16px] sm:text-[17px] text-[#faf8f3]/80 leading-[1.55]">
+                  We design journeys around moments that matter — local encounters,
+                  beautiful landscapes, spontaneous discoveries, and the freedom to
+                  explore at your own pace.
+                </p>
+                <OryviaButton href="/gallery" variant="light">
+                  Explore Our Gallery
+                </OryviaButton>
+              </div>
+            </div>
+
+            {/* 3 Taped Polaroid Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6">
+              {ORYVIA_EXPERIENCE_POLAROIDS.map((card, idx) => (
+                <motion.div
+                  key={card.number}
+                  initial={{ opacity: 0, y: 24, rotate: card.rotation }}
+                  whileInView={{
+                    opacity: 1,
+                    y: card.offsetY,
+                    rotate: card.rotation,
+                  }}
+                  whileHover={{ rotate: 0, y: card.offsetY - 8, scale: 1.02 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative bg-[#faf8f3] text-[#121a16] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.45)] max-w-[340px] mx-auto w-full"
                 >
-                  <span>Explore Amritsar with Food Craft Old City Walk</span>
-                  <ArrowRightIcon className="w-4 h-4 text-[#DFCA8A]" />
-                </Link>
-              </div>
-            </div>
+                  {/* Top Masking Tape Strip */}
+                  <div
+                    className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20"
+                    aria-hidden="true"
+                  />
 
+                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#121a16]">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 330px"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  <div className="mt-4 px-1">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-[11px] font-medium text-[#ee6a3c]">
+                        {card.number}
+                      </span>
+                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#121a16]">
+                        {card.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-[14px] text-[#666b64]">
+                      {card.caption}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 6. TRAVELER TESTIMONIALS / TRUST WALL */}
-      <section className="py-24 sm:py-32 bg-white border-b border-neutral-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      {/* 5. THE JOURNEY (FILM SHOWCASE) */}
+      <FilmShowcaseSection />
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <div className="space-y-2">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-[#855D25] font-semibold">
-                Guest Reflections
-              </div>
-              <h2 className="font-sans font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-950">
-                Loved by NRIs & Discerning Visitors
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 font-light max-w-xl">
-                Personalized hospitality that turns a sacred pilgrimage into a cherished family memory.
-              </p>
+      {/* 6. TRAVEL SMART (5 HANGING LUGGAGE TAGS) */}
+      <section className="py-20 sm:py-28">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+            <div className="lg:col-span-7 space-y-5">
+              <EyebrowPill variant="sage">TRAVEL SMART</EyebrowPill>
+              <BlurRevealText
+                plain="Everything you need."
+                italic="Nothing you don’t."
+                as="h2"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+              />
             </div>
 
-            {/* Desktop Scroll Arrow Controls for Testimonials */}
-            <div className="hidden sm:flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollContainer(testimonialsScrollRef, "left")}
-                className="w-9 h-9 rounded-full border border-neutral-300 hover:border-black hover:bg-neutral-100 flex items-center justify-center text-neutral-700 hover:text-black transition-colors"
-                aria-label="Previous testimonials"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollContainer(testimonialsScrollRef, "right")}
-                className="w-9 h-9 rounded-full border border-neutral-300 hover:border-black hover:bg-neutral-100 flex items-center justify-center text-neutral-700 hover:text-black transition-colors"
-                aria-label="Next testimonials"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
+                From the first booking to the final return, we make every detail
+                simple, clear, and stress-free.
+              </p>
+              <OryviaButton href="/contact" variant="pine">
+                Plan Your Journey
+              </OryviaButton>
             </div>
           </div>
 
-          {/* Horizontally scrolling testimonials */}
-          <div
-            ref={testimonialsScrollRef}
-            className="flex items-stretch gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:-mx-8 sm:px-8"
+          {/* Horizontal Wire Rail */}
+          <div className="relative pt-2">
+            <div
+              className="hidden lg:block w-full h-[1.5px] bg-[#121a16]/25"
+              aria-hidden="true"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-start">
+              {ORYVIA_SMART_TAGS.map((tag, idx) => {
+                const isPine = tag.variant === "pine";
+                return (
+                  <motion.div
+                    key={tag.id}
+                    initial={{ opacity: 0, y: 18, rotate: tag.rotation }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                      rotate: tag.rotation,
+                    }}
+                    whileHover={{ rotate: 0, y: -6 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 180,
+                      damping: 16,
+                      delay: idx * 0.05,
+                    }}
+                    className="flex flex-col items-center origin-top"
+                  >
+                    {/* Hanging String */}
+                    <div
+                      className="hidden lg:block w-[1.5px] bg-[#121a16]/25"
+                      style={{ height: tag.wireHeight }}
+                      aria-hidden="true"
+                    />
+
+                    {/* Luggage Tag Card */}
+                    <div
+                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(18,26,22,0.06)] border ${
+                        isPine
+                          ? "bg-[#1d3a2d] text-[#faf8f3] border-[#1d3a2d]"
+                          : "bg-[#faf8f3] text-[#121a16] border-[#121a16]/8"
+                      }`}
+                    >
+                      {/* Grommet Hole */}
+                      <div className="flex justify-center mb-4">
+                        <span
+                          className={`w-3.5 h-3.5 rounded-full border-2 ${
+                            isPine
+                              ? "bg-[#f1eee6] border-[#faf8f3]/45"
+                              : "bg-[#f1eee6] border-[#121a16]/15"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      {/* Circle Icon */}
+                      <div className="flex justify-center">
+                        <span
+                          className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                            isPine ? "bg-[#ee6a3c]" : "bg-[#cdd7c2]"
+                          }`}
+                        >
+                          <SmartTagIcon name={tag.iconName} variant={tag.variant} />
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 text-center text-[18px] font-medium tracking-[-0.015em]">
+                        {tag.title}
+                      </h3>
+                      <p
+                        className={`mt-2 text-center text-[13px] leading-[1.45] ${
+                          isPine ? "text-[#faf8f3]/75" : "text-[#666b64]"
+                        }`}
+                      >
+                        {tag.description}
+                      </p>
+
+                      {/* Dashed Divider & Tag Number */}
+                      <div
+                        className={`mt-6 pt-3.5 border-t border-dashed text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
+                          isPine
+                            ? "border-[#faf8f3]/20 text-[#faf8f3]/65"
+                            : "border-[#121a16]/15 text-[#a3a69e]"
+                        }`}
+                      >
+                        {tag.tagLabel}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. TRAVELER STORIES */}
+      <TestimonialsSection />
+
+      {/* 8. WHY ORYVIA (COMPASS + 6 PROMISES) */}
+      <WhyOryviaSection />
+
+      {/* 9. MEET ORYVIA (PASSPORT CARD) */}
+      <section className="py-20 sm:py-28">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
+            <div className="lg:col-span-7 space-y-5">
+              <EyebrowPill variant="sage">MEET ORYVIA</EyebrowPill>
+              <BlurRevealText
+                plain="People who"
+                italic="know the way."
+                as="h2"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+              />
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
+                Behind every ORYVIA journey is a team of curious travelers, local
+                experts, and passionate storytellers dedicated to making your trip
+                meaningful.
+              </p>
+              <AccentLink href="/about#guides">Meet Our Team</AccentLink>
+            </div>
+          </div>
+
+          {/* Dark Pine Passport Booklet Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="relative rounded-[26px] bg-[#1d3a2d] text-[#faf8f3] p-6 sm:p-10 shadow-[0_24px_60px_rgba(18,26,22,0.16)] overflow-hidden"
           >
-            {testimonials.map((testimonial, idx) => (
-              <div
-                key={idx}
-                onMouseEnter={() => setActiveTestimonial(idx)}
-                className={`w-[310px] sm:w-[380px] lg:w-[420px] shrink-0 snap-start p-8 rounded-2xl bg-white border transition-all duration-500 flex flex-col justify-between space-y-6 ${activeTestimonial === idx
-                  ? "border-[#C2983B] shadow-[0_20px_45px_rgba(0,0,0,0.08)] -translate-y-2"
-                  : "border-neutral-200/90 shadow-sm hover:border-[#C2983B] hover:-translate-y-1.5"
-                  }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-1 text-[#C2983B]">
-                    {[...Array(5)].map((_, i) => (
-                      <StarRatingIcon key={i} className="w-3.5 h-3.5" />
-                    ))}
+            {/* Passport Header Line */}
+            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#faf8f3]/12 font-mono text-[11px] uppercase tracking-[0.12em] text-[#faf8f3]/55">
+              <span>PASSPORT · PASSEPORT</span>
+              <span>ORYVIA</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Portrait */}
+              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#121a16]">
+                <Image
+                  src={founder.portrait}
+                  alt={`${founder.givenName} ${founder.surname}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 340px"
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Passport Fields & Quote */}
+              <div className="lg:col-span-8 space-y-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      SURNAME
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.surname}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      GIVEN NAME
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.givenName}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      BASED IN
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.basedIn}
+                    </div>
                   </div>
 
-                  <p className="font-sans text-base sm:text-lg font-light text-neutral-800 leading-relaxed italic">
-                    &ldquo;{testimonial.quote}&rdquo;
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      ROLE
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.role}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      ISSUED
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.issued}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                      JOURNEYS LED
+                    </div>
+                    <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
+                      {founder.journeysLed}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-dashed border-[#faf8f3]/18 pt-6">
+                  <p className="text-[19px] sm:text-[23px] font-medium leading-[1.38] tracking-[-0.02em] text-[#faf8f3]/95 max-w-2xl">
+                    {founder.quote}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-neutral-100">
-                  <div className="font-semibold text-xs text-neutral-900 uppercase tracking-wider">
-                    {testimonial.name}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
+                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#faf8f3]/38 leading-relaxed break-all">
+                    <div>{founder.mrzLine1}</div>
+                    <div>{founder.mrzLine2}</div>
                   </div>
-                  <div className="text-[11px] text-neutral-500 font-light mt-0.5">
-                    {testimonial.location}
-                  </div>
-                  <div className="text-[10px] text-neutral-400 font-sans mt-1">
-                    {testimonial.date}
+
+                  <div className="shrink-0 self-end">
+                    <CircularSeal
+                      text="• LISBON • KYOTO • PATAGONIA • MERZOUGA "
+                      variant="ember"
+                      size={98}
+                      centerIcon="compass"
+                    />
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 7. FREQUENTLY ASKED QUESTIONS */}
-      <FAQSection />
+      {/* 10. THE JOURNAL */}
+      <section className="py-20 sm:py-28">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
+            <div className="lg:col-span-7 space-y-5">
+              <EyebrowPill variant="sage">THE JOURNAL</EyebrowPill>
+              <BlurRevealText
+                plain="Stories worth"
+                italic="traveling for."
+                as="h2"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+              />
+            </div>
 
-      {/* Booking Modal */}
-      <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <div className="lg:col-span-5 space-y-4">
+              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
+                Destination guides, travel inspiration, local stories, and ideas for
+                your next escape.
+              </p>
+              <AccentLink href="/journal">Read All Stories</AccentLink>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Featured Article */}
+            <Link
+              href={`/journal/${featuredPost.slug}`}
+              className="lg:col-span-6 group block"
+            >
+              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#1d3a2d]">
+                <Image
+                  src={featuredPost.image}
+                  alt={featuredPost.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 550px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              <div className="mt-5 space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#a3a69e]">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{featuredPost.readTime}</span>
+                </div>
+
+                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#121a16] tracking-[-0.025em] leading-[1.2] group-hover:text-[#1d3a2d] transition-colors">
+                  {featuredPost.title}
+                </h3>
+
+                <p className="text-[15px] text-[#666b64] leading-[1.5]">
+                  {featuredPost.excerpt}
+                </p>
+
+                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#121a16]">
+                  <span>Read story</span>
+                  <span className="w-7 h-7 rounded-lg bg-[#cdd7c2] text-[#1d3a2d] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#1d3a2d] group-hover:text-[#faf8f3]">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+
+            {/* Right 3 Stacked Articles */}
+            <div className="lg:col-span-6 divide-y divide-[#121a16]/12">
+              {secondaryPosts.map((post, idx) => (
+                <Link
+                  key={post.id}
+                  href={`/journal/${post.slug}`}
+                  className={`group flex items-center gap-5 ${
+                    idx === 0 ? "pb-6" : "py-6"
+                  }`}
+                >
+                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#1d3a2d] shrink-0">
+                    <Image
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      sizes="150px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#a3a69e]">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#121a16] tracking-[-0.015em] leading-[1.3] group-hover:text-[#1d3a2d] transition-colors">
+                      {post.title}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. GOOD TO KNOW (FAQ) */}
+      <FaqAccordionSection />
+
+      {/* 12. START EXPLORING CTA BANNER */}
+      <section className="py-12 sm:py-16">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#1d3a2d] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <Image
+              src={ORYVIA_CTA_BANNER.image}
+              alt="Hot air balloons soaring over golden valley"
+              fill
+              sizes="(max-width: 1200px) 100vw, 1120px"
+              className="object-cover"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(18,26,22,0.18) 0%, rgba(18,26,22,0.45) 100%)",
+              }}
+            />
+
+            {/* Left Animated Flight Arc */}
+            <div className="relative z-10 w-full lg:w-1/2 flex items-end lg:self-end pt-12 lg:pt-0">
+              <FlightArc fromLabel="YOU" toLabel="ANYWHERE" />
+            </div>
+
+            {/* Right Frosted Dark Glass CTA Card */}
+            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#121a16]/52 backdrop-blur-xl border border-[#faf8f3]/18 p-7 sm:p-10 text-[#faf8f3] space-y-5">
+              <EyebrowPill variant="dark">{ORYVIA_CTA_BANNER.eyebrow}</EyebrowPill>
+
+              <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#faf8f3]">
+                {ORYVIA_CTA_BANNER.headline}
+              </h2>
+
+              <p className="text-[15px] sm:text-[16px] text-[#faf8f3]/80 leading-[1.55]">
+                {ORYVIA_CTA_BANNER.subtitle}
+              </p>
+
+              <div className="pt-2">
+                <OryviaButton href="/contact" variant="ember">
+                  {ORYVIA_CTA_BANNER.ctaLabel}
+                </OryviaButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

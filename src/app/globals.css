@@ -1,95 +1,177 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "LED Dot-Matrix";
+  src: url("/fonts/led-dot-matrix.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-led: "LED Dot-Matrix", var(--font-geist-mono), monospace;
 
-  --color-gold-50: #fbf9f1;
-  --color-gold-100: #f6f0db;
-  --color-gold-200: #ecdeb6;
-  --color-gold-300: #dfc88a;
-  --color-gold-400: #d2b060;
-  --color-gold-500: #c2983b;
-  --color-gold-600: #a77c2d;
-  --color-gold-700: #855d25;
-  --color-gold-800: #6f4b23;
-  --color-gold-900: #5d3f21;
-
-  --color-navy-950: #060b18;
-  --color-navy-900: #0b132b;
-  --color-navy-800: #141f42;
-  --color-navy-700: #1d2d5a;
-
-  --color-maroon-950: #220509;
-  --color-maroon-900: #3e0910;
-  --color-maroon-800: #58111a;
-  --color-maroon-700: #721824;
-  --color-maroon-600: #8d202e;
-  --color-maroon-500: #ad2b3d;
-  --color-maroon-100: #fcedef;
-  --color-maroon-50: #fdf5f6;
-
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f3efe7;
-  --color-sand-200: #e8dfd3;
-  --color-sand-300: #d6c6b3;
-
-  --color-terracotta-500: #b4533c;
-  --color-terracotta-600: #983f2a;
+  --color-cream: #f1eee6;
+  --color-paper: #faf8f3;
+  --color-sand: #e5e1d6;
+  --color-sage: #cdd7c2;
+  --color-ink: #121a16;
+  --color-pine: #1d3a2d;
+  --color-moss: #2c5240;
+  --color-olive: #666b64;
+  --color-stone: #a3a69e;
+  --color-ember: #ee6a3c;
+  --color-ember-dark: #d9552a;
 }
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #111827;
+  --background: #f1eee6;
+  --foreground: #121a16;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
   overflow-x: hidden;
 }
 
-/* Subtle luxury grain / pattern helper */
-.bg-subtle-pattern {
-  background-image: radial-gradient(rgba(194, 152, 59, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+.font-led {
+  font-family: var(--font-led);
+  font-variant-numeric: tabular-nums;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #d2b060 0%, #c2983b 50%, #855d25 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
 }
 
-.maroon-gradient-text {
-  background: linear-gradient(135deg, #91202e 0%, #58111a 50%, #3b0910 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
+/* Marquee infinite scroll */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  50% {
-    transform: translateY(-8px);
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes floatReverse {
-  0%, 100% {
-    transform: translateY(0px);
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: marquee-left 36s linear infinite;
   }
-  50% {
-    transform: translateY(8px);
+
+  .animate-marquee-slow {
+    animation: marquee-left 48s linear infinite;
   }
 }
 
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-slow,
+.marquee-paused .animate-marquee,
+.marquee-paused .animate-marquee-slow {
+  animation-play-state: paused;
 }
 
-.animate-float-reverse {
-  animation: floatReverse 7s ease-in-out infinite;
+/* Slow circular seal rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-spin-slow {
+    animation: slow-spin 22s linear infinite;
+  }
+}
+
+/* Two-tone accent underline link */
+.accent-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+}
+
+.accent-underline::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: rgba(18, 26, 22, 0.2);
+}
+
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24%;
+  height: 1.5px;
+  background: #ee6a3c;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accent-underline:hover::after {
+  width: 100%;
+}
+
+/* Masking tape strip for Polaroids */
+.polaroid-tape {
+  background: rgba(205, 215, 194, 0.68);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(18, 26, 22, 0.14);
+}
+
+/* Postage stamp serrated edge simulation */
+.postage-stamp {
+  --stamp-r: 3.5px;
+  padding: 5px;
+  background: #faf8f3;
+  box-shadow: 0 4px 12px rgba(18, 26, 22, 0.08);
+  mask-image: radial-gradient(circle at 0 0, transparent 0),
+    radial-gradient(circle at 50% 0, transparent 3px, #000 3.5px);
+  background-image: radial-gradient(circle at 4px 4px, rgba(18, 26, 22, 0.1) 0.5px, transparent 0.5px);
+  border: 1px dashed rgba(18, 26, 22, 0.18);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1eee6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdd7c2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d3a2d;
 }
