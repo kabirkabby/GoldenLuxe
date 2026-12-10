@@ -16,20 +16,22 @@
 
   --color-cream: #f1eee6;
   --color-paper: #faf8f3;
-  --color-sand: #e5e1d6;
-  --color-sage: #cdd7c2;
-  --color-ink: #121a16;
-  --color-pine: #1d3a2d;
-  --color-moss: #2c5240;
-  --color-olive: #666b64;
-  --color-stone: #a3a69e;
-  --color-ember: #ee6a3c;
-  --color-ember-dark: #d9552a;
+  --color-sand: #e5ded0;
+  --color-champagne: #ede3cf;
+  --color-ink: #160d0f;
+  --color-maroon: #4a0d16;
+  --color-maroon-deep: #32070e;
+  --color-maroon-soft: #6b1a26;
+  --color-taupe: #665c58;
+  --color-stone: #a39790;
+  --color-gold-dark: #614929;
+  --color-gold-mid: #9b7746;
+  --color-gold-light: #debf85;
 }
 
 :root {
   --background: #f1eee6;
-  --foreground: #121a16;
+  --foreground: #160d0f;
 }
 
 html {
@@ -53,6 +55,27 @@ body {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
+}
+
+/* Golden Gradient (#614929 -> #DEBF85) */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #614929 0%, #9b7746 48%, #debf85 100%);
+}
+
+.bg-gold-gradient-hover:hover {
+  background: linear-gradient(135deg, #523d21 0%, #8a6739 48%, #d4b06f 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #614929 0%, #9b7746 48%, #debf85 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-gradient-light {
+  background: linear-gradient(135deg, #debf85 0%, #f3dfb5 55%, #b68f52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Marquee infinite scroll */
@@ -104,7 +127,7 @@ body {
   }
 }
 
-/* Two-tone accent underline link */
+/* Two-tone accent underline link (Golden Gradient left -> full on hover) */
 .accent-underline {
   position: relative;
   display: inline-flex;
@@ -120,7 +143,7 @@ body {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: rgba(18, 26, 22, 0.2);
+  background: rgba(22, 13, 15, 0.2);
 }
 
 .accent-underline::after {
@@ -128,9 +151,9 @@ body {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 24%;
+  width: 26%;
   height: 1.5px;
-  background: #ee6a3c;
+  background: linear-gradient(90deg, #614929, #debf85);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -140,21 +163,9 @@ body {
 
 /* Masking tape strip for Polaroids */
 .polaroid-tape {
-  background: rgba(205, 215, 194, 0.68);
+  background: rgba(222, 191, 133, 0.58);
   backdrop-filter: blur(4px);
-  box-shadow: 0 2px 6px rgba(18, 26, 22, 0.14);
-}
-
-/* Postage stamp serrated edge simulation */
-.postage-stamp {
-  --stamp-r: 3.5px;
-  padding: 5px;
-  background: #faf8f3;
-  box-shadow: 0 4px 12px rgba(18, 26, 22, 0.08);
-  mask-image: radial-gradient(circle at 0 0, transparent 0),
-    radial-gradient(circle at 50% 0, transparent 3px, #000 3.5px);
-  background-image: radial-gradient(circle at 4px 4px, rgba(18, 26, 22, 0.1) 0.5px, transparent 0.5px);
-  border: 1px dashed rgba(18, 26, 22, 0.18);
+  box-shadow: 0 2px 6px rgba(22, 13, 15, 0.16);
 }
 
 /* Custom scrollbar */
@@ -168,10 +179,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cdd7c2;
+  background: #debf85;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1d3a2d;
+  background: #4a0d16;
 }

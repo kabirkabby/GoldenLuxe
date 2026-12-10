@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
-import { ORYVIA_FAQS } from "@/data/oryvia";
+import { FAQ_DATA, FAQ_SECTION_META } from "@/data/faqs";
 import { EyebrowPill } from "./EyebrowPill";
 import { BlurRevealText } from "./BlurRevealText";
 import { AccentLink } from "./AccentLink";
@@ -17,31 +17,31 @@ export function FaqAccordionSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Sticky Left Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
-            <EyebrowPill variant="sage">GOOD TO KNOW</EyebrowPill>
+            <EyebrowPill variant="champagne">GOOD TO KNOW</EyebrowPill>
 
             <BlurRevealText
               plain="Everything you need"
               italic="before you go."
               as="h2"
-              className="text-[40px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+              className="text-[40px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
             />
 
-            <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55] max-w-sm">
-              Still curious about something? Our travel team answers every
-              message within 24 hours.
+            <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55] max-w-sm">
+              {FAQ_SECTION_META.subtitle}
             </p>
 
             <div className="pt-2">
-              <AccentLink href="/contact">Talk to Our Team</AccentLink>
+              <AccentLink href="/contact">Talk to Our Concierge</AccentLink>
             </div>
           </div>
 
           {/* Right Interactive Accordions */}
-          <div className="lg:col-span-7 divide-y divide-[#121a16]/12 border-y border-[#121a16]/12">
-            {ORYVIA_FAQS.map((faq, idx) => {
+          <div className="lg:col-span-7 divide-y divide-[#4a0d16]/12 border-y border-[#4a0d16]/12">
+            {FAQ_DATA.map((faq, idx) => {
               const isOpen = openIdx === idx;
+              const numLabel = `Q.${String(idx + 1).padStart(2, "0")}`;
               return (
-                <div key={faq.number} className="py-5 sm:py-6">
+                <div key={numLabel} className="py-5 sm:py-6">
                   <button
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
@@ -49,10 +49,10 @@ export function FaqAccordionSection() {
                     className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
                     <div className="flex items-baseline gap-5 sm:gap-8">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#ee6a3c] shrink-0">
-                        {faq.number}
+                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#9b7746] shrink-0">
+                        {numLabel}
                       </span>
-                      <span className="text-[18px] sm:text-[20px] font-medium text-[#121a16] tracking-[-0.015em] group-hover:text-[#1d3a2d] transition-colors">
+                      <span className="text-[18px] sm:text-[20px] font-medium text-[#160d0f] tracking-[-0.015em] group-hover:text-[#4a0d16] transition-colors">
                         {faq.question}
                       </span>
                     </div>
@@ -60,8 +60,8 @@ export function FaqAccordionSection() {
                     <span
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                         isOpen
-                          ? "bg-[#1d3a2d] text-[#faf8f3]"
-                          : "bg-[#cdd7c2] text-[#121a16] group-hover:bg-[#1d3a2d] group-hover:text-[#faf8f3]"
+                          ? "bg-[#4a0d16] text-[#debf85]"
+                          : "bg-[#ede3cf] text-[#4a0d16] group-hover:bg-[#4a0d16] group-hover:text-[#debf85]"
                       }`}
                     >
                       {isOpen ? (
@@ -81,7 +81,7 @@ export function FaqAccordionSection() {
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pl-[46px] sm:pl-[62px] pr-12 pt-3.5 text-[15px] sm:text-[16px] text-[#666b64] leading-[1.6]">
+                        <p className="pl-[46px] sm:pl-[62px] pr-12 pt-3.5 text-[15px] sm:text-[16px] text-[#665c58] leading-[1.6]">
                           {faq.answer}
                         </p>
                       </motion.div>

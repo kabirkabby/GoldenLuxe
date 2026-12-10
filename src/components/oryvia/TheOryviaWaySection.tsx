@@ -3,7 +3,6 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ORYVIA_WAY } from "@/data/oryvia";
 import { EyebrowPill } from "./EyebrowPill";
 import { BlurRevealText } from "./BlurRevealText";
 import { AccentLink } from "./AccentLink";
@@ -29,11 +28,11 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: -6, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(18,26,22,0.45)] border border-[#faf8f3]/40 bg-[#1d3a2d] -rotate-6 z-10"
+          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(74,13,22,0.4)] border border-[#debf85]/40 bg-[#4a0d16] -rotate-6 z-10"
         >
           <Image
-            src={ORYVIA_WAY.leftImage}
-            alt="Quiet woodland trail"
+            src="/images/distinction/guest-golden-temple-group.jpg"
+            alt="Guests visiting Sri Harmandir Sahib in Amritsar"
             fill
             sizes="180px"
             className="object-cover"
@@ -47,11 +46,11 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: 5, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(18,26,22,0.45)] border border-[#faf8f3]/40 bg-[#1d3a2d] rotate-5 z-10"
+          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(74,13,22,0.4)] border border-[#debf85]/40 bg-[#4a0d16] rotate-5 z-10"
         >
           <Image
-            src={ORYVIA_WAY.rightImage}
-            alt="Morning coffee overlooking mountain valley"
+            src="/images/distinction/guest-heritage-family.jpg"
+            alt="Family exploring Amritsar heritage"
             fill
             sizes="170px"
             className="object-cover"
@@ -60,23 +59,23 @@ export function TheOryviaWaySection() {
 
         {/* Centered Editorial Copy */}
         <div className="relative z-20 max-w-[680px] mx-auto text-center">
-          <EyebrowPill variant="sage">{ORYVIA_WAY.eyebrow}</EyebrowPill>
+          <EyebrowPill variant="champagne">THE GOLDEN LUXE WAY</EyebrowPill>
 
           <BlurRevealText
-            plain={ORYVIA_WAY.headlinePlain}
-            italic={ORYVIA_WAY.headlineItalic}
+            plain="Every journey begins with"
+            italic="grace & warmth."
             as="h2"
-            className="mt-6 text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+            className="mt-6 text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
           />
 
-          <p className="mt-6 text-[17px] sm:text-[18px] text-[#666b64] leading-[1.55] tracking-[-0.01em] max-w-[540px] mx-auto">
-            {ORYVIA_WAY.body}
+          <p className="mt-6 text-[17px] sm:text-[18px] text-[#665c58] leading-[1.55] tracking-[-0.01em] max-w-[560px] mx-auto">
+            We replace crowded commercial tours with private chauffeur comfort,
+            respectful access to sacred Gurudwaras, and authentic Punjabi home
+            hospitality tailored to your family&apos;s pace.
           </p>
 
           <div className="mt-8 flex justify-center">
-            <AccentLink href={ORYVIA_WAY.ctaHref}>
-              {ORYVIA_WAY.ctaLabel}
-            </AccentLink>
+            <AccentLink href="/about">Discover Our Story</AccentLink>
           </div>
         </div>
 

@@ -6,23 +6,16 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  Car,
   Clock,
-  Compass,
-  Droplets,
   Headphones,
-  Luggage,
+  ShieldCheck,
+  Sparkles,
   Sun,
 } from "lucide-react";
-import {
-  ORYVIA_CTA_BANNER,
-  ORYVIA_EXPERIENCE_POLAROIDS,
-  ORYVIA_GUIDES,
-  ORYVIA_HERO,
-  ORYVIA_JOURNAL,
-  ORYVIA_JOURNEYS,
-  ORYVIA_SMART_TAGS,
-  OryviaSmartTag,
-} from "@/data/oryvia";
+import { TOURS_DATA } from "@/data/tours";
+import { GOLDEN_LUXE_JOURNAL } from "@/data/goldenLuxeJournal";
+import { ORYVIA_GUIDES } from "@/data/oryvia";
 import { BlurRevealText } from "@/components/oryvia/BlurRevealText";
 import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
 import { OryviaButton, PlaneSvg } from "@/components/oryvia/OryviaButton";
@@ -36,47 +29,110 @@ import { WhyOryviaSection } from "@/components/oryvia/WhyOryviaSection";
 import { CircularSeal } from "@/components/oryvia/CircularSeal";
 import { FaqAccordionSection } from "@/components/oryvia/FaqAccordionSection";
 
-function SmartTagIcon({
-  name,
-  variant,
-}: {
-  name: OryviaSmartTag["iconName"];
-  variant: "cream" | "pine";
-}) {
-  const cls =
-    variant === "pine" ? "w-5 h-5 text-[#faf8f3]" : "w-5 h-5 text-[#1d3a2d]";
-  switch (name) {
-    case "luggage":
-      return <Luggage className={cls} />;
-    case "droplets":
-      return <Droplets className={cls} />;
-    case "sun":
-      return <Sun className={cls} />;
-    case "compass":
-      return <Compass className={cls} />;
-    case "headphones":
-      return <Headphones className={cls} />;
-  }
-}
+const EXPERIENCE_POLAROIDS = [
+  {
+    number: "01",
+    title: "Sacred Sanctums",
+    caption: "Unhurried Amrit Vela & Palki Sahib darshans.",
+    image: "/images/tours/itinerary-01.jpg",
+    rotation: -2.2,
+    offsetY: 0,
+  },
+  {
+    number: "02",
+    title: "Kuch Khaas Dining",
+    caption: "Authentic home-cooked Punjabi feasts.",
+    image: "/images/kuch-khaas/dal-makhani-kadai.jpg",
+    rotation: 0.8,
+    offsetY: 36,
+  },
+  {
+    number: "03",
+    title: "Old City Flavors",
+    caption: "Generational halwais, lassi & tandoor kulchas.",
+    image: "/images/food-trail/jalebi-chowk.jpg",
+    rotation: 2.2,
+    offsetY: 12,
+  },
+];
+
+const SMART_TAGS = [
+  {
+    id: "tag-1",
+    tagLabel: "TAG 01",
+    title: "Head Covering",
+    description: "Carry a light scarf for peaceful Gurudwara visits.",
+    variant: "cream" as const,
+    rotation: -1.6,
+    wireHeight: 42,
+    icon: Sparkles,
+  },
+  {
+    id: "tag-2",
+    tagLabel: "TAG 02",
+    title: "Modest Attire",
+    description: "Comfortable clothing covering shoulders & knees.",
+    variant: "maroon" as const,
+    rotation: 1.4,
+    wireHeight: 54,
+    icon: ShieldCheck,
+  },
+  {
+    id: "tag-3",
+    tagLabel: "TAG 03",
+    title: "Wagah Timing",
+    description: "Strategic afternoon departure beats stadium queues.",
+    variant: "cream" as const,
+    rotation: -0.9,
+    wireHeight: 38,
+    icon: Sun,
+  },
+  {
+    id: "tag-4",
+    tagLabel: "TAG 04",
+    title: "Private Fleet",
+    description: "Chilled AC Innova Crystas with courteous chauffeurs.",
+    variant: "maroon" as const,
+    rotation: 1.7,
+    wireHeight: 48,
+    icon: Car,
+  },
+  {
+    id: "tag-5",
+    tagLabel: "TAG 05",
+    title: "24/7 Concierge",
+    description: "Fluent English & Punjabi support throughout.",
+    variant: "cream" as const,
+    rotation: -1.4,
+    wireHeight: 40,
+    icon: Headphones,
+  },
+];
+
+const HERO_STATS = [
+  { value: "8+", label: "YEARS EXPERIENCE" },
+  { value: "500+", label: "GLOBAL GUESTS" },
+  { value: "5.0★", label: "VERIFIED RATING" },
+  { value: "24/7", label: "CONCIERGE CARE" },
+];
 
 export default function HomePage() {
-  const homeJourneys = ORYVIA_JOURNEYS.filter((j) => j.featuredOnHome);
-  const featuredPost = ORYVIA_JOURNAL.find((p) => p.featured) ?? ORYVIA_JOURNAL[0];
-  const secondaryPosts = ORYVIA_JOURNAL.filter((p) => p.id !== featuredPost.id).slice(
-    0,
-    3
-  );
+  const featuredPost =
+    GOLDEN_LUXE_JOURNAL.find((p) => p.featured) ?? GOLDEN_LUXE_JOURNAL[0];
+  const secondaryPosts = GOLDEN_LUXE_JOURNAL.filter(
+    (p) => p.id !== featuredPost.id
+  ).slice(0, 3);
   const founder = ORYVIA_GUIDES[0];
 
   return (
-    <div className="bg-[#f1eee6] text-[#121a16]">
+    <div className="bg-[#f1eee6] text-[#160d0f]">
       {/* 1. HERO SECTION */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[760px] sm:min-h-[840px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#1d3a2d] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-6 sm:pb-8">
+        <div className="relative min-h-[760px] sm:min-h-[840px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#4a0d16] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-6 sm:pb-8">
           {/* Background Image & Gradient Scrim */}
           <Image
-            src={ORYVIA_HERO.image}
-            alt="Winding road through sweeping green mountain valley"
+            src="/images/hero/golden-temple-arch.jpg"
+            alt="Sri Harmandir Sahib (Golden Temple) framed through historic archway"
             fill
             priority
             sizes="100vw"
@@ -86,7 +142,7 @@ export default function HomePage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(18,26,22,0.55) 0%, rgba(18,26,22,0.15) 45%, rgba(18,26,22,0.65) 100%)",
+                "linear-gradient(180deg, rgba(22,13,15,0.58) 0%, rgba(22,13,15,0.2) 45%, rgba(22,13,15,0.72) 100%)",
             }}
           />
 
@@ -94,90 +150,87 @@ export default function HomePage() {
           <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-8 sm:py-10">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-6">
-              <EyebrowPill variant="glass">{ORYVIA_HERO.eyebrow}</EyebrowPill>
+              <EyebrowPill variant="glass">
+                AMRITSAR PRIVATE CONCIERGE & CHAUFFEUR TOURS
+              </EyebrowPill>
 
               <BlurRevealText
-                plain={ORYVIA_HERO.headlinePlain}
-                italic={ORYVIA_HERO.headlineItalic}
+                plain="Experience Amritsar"
+                italic="Like Never Before."
                 as="h1"
                 immediate
-                italicClassName="text-[#faf8f3] block mt-1"
-                className="text-[54px] sm:text-[84px] lg:text-[108px] font-medium leading-[0.96] tracking-[-0.05em] text-[#faf8f3]"
+                italicClassName="text-[#debf85] block mt-1"
+                className="text-[48px] sm:text-[78px] lg:text-[98px] font-medium leading-[0.98] tracking-[-0.045em] text-[#faf8f3]"
               />
 
-              <p className="text-[17px] sm:text-[19px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[470px]">
-                {ORYVIA_HERO.subtitle}
+              <p className="text-[17px] sm:text-[19px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[490px]">
+                Curated private chauffeur journeys, sacred Golden Temple &
+                Gurudwara darshans, and authentic Punjabi culinary experiences
+                tailored exclusively for you.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-                <OryviaButton href="/journeys" variant="ember">
-                  Explore Journeys
+                <OryviaButton href="/tours" variant="gold">
+                  Explore Our Tours
                 </OryviaButton>
-                <OryviaButton href="/about" variant="glass">
-                  Discover ORYVIA
+                <OryviaButton href="/contact" variant="glass">
+                  Plan Your Journey
                 </OryviaButton>
               </div>
             </div>
 
             {/* Right Flight Arc Overlay */}
             <div className="hidden lg:flex lg:col-span-5 justify-end items-center">
-              <FlightArc fromLabel="LIS" toLabel="KYO" />
+              <FlightArc fromLabel="WORLD" toLabel="ATQ" />
             </div>
           </div>
 
-          {/* Bottom Stats Bar + Next Departure Boarding Card */}
+          {/* Bottom Stats Bar + Kuch Khaas Floating Card */}
           <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
             {/* Stats Glass Strip */}
-            <div className="lg:col-span-8 rounded-[20px] bg-[#121a16]/52 backdrop-blur-xl border border-[#faf8f3]/16 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#faf8f3]/15">
-              {ORYVIA_HERO.stats.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className={idx > 0 ? "sm:pl-6" : ""}
-                >
-                  <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#faf8f3]">
+            <div className="lg:col-span-8 rounded-[20px] bg-[#160d0f]/58 backdrop-blur-xl border border-[#debf85]/22 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#debf85]/18">
+              {HERO_STATS.map((stat, idx) => (
+                <div key={stat.label} className={idx > 0 ? "sm:pl-6" : ""}>
+                  <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#debf85]">
                     {stat.value}
                   </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/70">
+                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/75">
                     {stat.label}
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Next Departure Floating Card */}
+            {/* Kuch Khaas Signature Floating Card */}
             <Link
-              href={ORYVIA_HERO.nextDeparture.href}
-              className="lg:col-span-4 rounded-[20px] bg-[#faf8f3] p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group"
+              href="/kuch-khaas"
+              className="lg:col-span-4 rounded-[20px] bg-[#faf8f3] p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#debf85]/35"
             >
-              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#1d3a2d] shrink-0">
+              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#4a0d16] shrink-0">
                 <Image
-                  src={ORYVIA_HERO.nextDeparture.image}
-                  alt={ORYVIA_HERO.nextDeparture.title}
+                  src="/images/kuch-khaas/pav-bhaji-thali.jpg"
+                  alt="Kuch Khaas authentic home-cooked feast"
                   fill
                   sizes="90px"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="flex-1 min-w-0 pr-2">
-                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#ee6a3c]">
-                  {ORYVIA_HERO.nextDeparture.eyebrow}
+                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#614929]">
+                  SIGNATURE LIVING EXPERIENCE
                 </div>
-                <div className="mt-0.5 text-[18px] font-medium text-[#121a16] tracking-[-0.02em] truncate">
-                  {ORYVIA_HERO.nextDeparture.title}
+                <div className="mt-0.5 text-[18px] font-medium text-[#160d0f] tracking-[-0.02em] truncate">
+                  Kuch Khaas Home Feast
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#666b64]">
-                  <span className="font-medium text-[#121a16]">
-                    {ORYVIA_HERO.nextDeparture.fromCode}
-                  </span>
-                  <span className="flex-1 border-t border-dashed border-[#121a16]/25" />
-                  <PlaneSvg className="w-3 h-3 text-[#ee6a3c]" />
-                  <span className="flex-1 border-t border-dashed border-[#121a16]/25" />
-                  <span className="font-medium text-[#121a16]">
-                    {ORYVIA_HERO.nextDeparture.toCode}
-                  </span>
+                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#665c58]">
+                  <span className="font-medium text-[#4a0d16]">ATQ</span>
+                  <span className="flex-1 border-t border-dashed border-[#4a0d16]/30" />
+                  <PlaneSvg className="w-3 h-3 text-[#9b7746]" />
+                  <span className="flex-1 border-t border-dashed border-[#4a0d16]/30" />
+                  <span className="font-medium text-[#4a0d16]">HOME</span>
                 </div>
-                <div className="mt-1 text-[12px] text-[#666b64] truncate">
-                  {ORYVIA_HERO.nextDeparture.meta}
+                <div className="mt-1 text-[12px] text-[#665c58] truncate">
+                  3.5–4 hrs · Max 8 Guests · Family Table
                 </div>
               </div>
             </Link>
@@ -185,43 +238,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. THE ORYVIA WAY */}
+      {/* 2. THE GOLDEN LUXE WAY */}
       <TheOryviaWaySection />
 
-      {/* 3. EXPLORE JOURNEYS */}
+      {/* 3. EXPLORE CURATED TOURS (3-COLUMN WIDER CARDS) */}
       <section className="py-16 sm:py-24">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
             <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="sage">EXPLORE</EyebrowPill>
+              <EyebrowPill variant="champagne">CURATED EXPEDITIONS</EyebrowPill>
               <BlurRevealText
-                plain="Find a journey that"
-                italic="feels like yours."
+                plain="Signature Amritsar"
+                italic="itineraries."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4 lg:pb-1">
-              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
-                Choose from carefully designed escapes made for curious travelers,
-                slow explorers, adventure seekers, and unforgettable weekends.
+              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+                Explore our private 2-Night and 3-Night journeys thoughtfully
+                crafted around sacred pilgrimage, heritage, and culinary depth.
               </p>
-              <AccentLink href="/journeys">View All Journeys</AccentLink>
+              <AccentLink href="/tours">Explore All Packages</AccentLink>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {homeJourneys.map((journey, idx) => (
-              <JourneyCard key={journey.id} journey={journey} index={idx} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {TOURS_DATA.map((tour, idx) => (
+              <JourneyCard key={tour.id} tour={tour} index={idx} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. EXPERIENCE (DARK FOREST PINE SECTION WITH POLAROIDS) */}
+      {/* 4. EXPERIENCE (DEEP ROYAL MAROON SECTION WITH POLAROIDS) */}
       <section className="px-2.5 sm:px-4 my-8">
-        <div className="rounded-[28px] bg-[#1d3a2d] text-[#faf8f3] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
+        <div className="rounded-[28px] bg-[#4a0d16] text-[#faf8f3] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1120px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
               <div className="lg:col-span-7 space-y-5">
@@ -230,16 +283,16 @@ export default function HomePage() {
                   plain="Travel is not about seeing more."
                   italic="It’s about feeling more."
                   as="h2"
-                  italicClassName="text-[#ee6a3c] block mt-1"
+                  italicClassName="text-[#debf85] block mt-1"
                   className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#faf8f3]"
                 />
               </div>
 
               <div className="lg:col-span-5 space-y-5">
-                <p className="text-[16px] sm:text-[17px] text-[#faf8f3]/80 leading-[1.55]">
-                  We design journeys around moments that matter — local encounters,
-                  beautiful landscapes, spontaneous discoveries, and the freedom to
-                  explore at your own pace.
+                <p className="text-[16px] sm:text-[17px] text-[#faf8f3]/82 leading-[1.55]">
+                  From pre-dawn kirtan by the Golden Temple sarovar to rolling
+                  hot parathas in our Kuch Khaas home kitchen, every moment is
+                  personal.
                 </p>
                 <OryviaButton href="/gallery" variant="light">
                   Explore Our Gallery
@@ -249,7 +302,7 @@ export default function HomePage() {
 
             {/* 3 Taped Polaroid Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6">
-              {ORYVIA_EXPERIENCE_POLAROIDS.map((card, idx) => (
+              {EXPERIENCE_POLAROIDS.map((card, idx) => (
                 <motion.div
                   key={card.number}
                   initial={{ opacity: 0, y: 24, rotate: card.rotation }}
@@ -265,15 +318,14 @@ export default function HomePage() {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative bg-[#faf8f3] text-[#121a16] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.45)] max-w-[340px] mx-auto w-full"
+                  className="relative bg-[#faf8f3] text-[#160d0f] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.45)] max-w-[340px] mx-auto w-full"
                 >
-                  {/* Top Masking Tape Strip */}
                   <div
                     className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20"
                     aria-hidden="true"
                   />
 
-                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#121a16]">
+                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#160d0f]">
                     <Image
                       src={card.image}
                       alt={card.title}
@@ -285,14 +337,14 @@ export default function HomePage() {
 
                   <div className="mt-4 px-1">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-[11px] font-medium text-[#ee6a3c]">
+                      <span className="font-mono text-[11px] font-medium text-[#614929]">
                         {card.number}
                       </span>
-                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#121a16]">
+                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#4a0d16]">
                         {card.title}
                       </h3>
                     </div>
-                    <p className="mt-1 text-[14px] text-[#666b64]">
+                    <p className="mt-1 text-[14px] text-[#665c58]">
                       {card.caption}
                     </p>
                   </div>
@@ -303,7 +355,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. THE JOURNEY (FILM SHOWCASE) */}
+      {/* 5. THE EXPERIENCE (FILM SHOWCASE) */}
       <FilmShowcaseSection />
 
       {/* 6. TRAVEL SMART (5 HANGING LUGGAGE TAGS) */}
@@ -311,36 +363,36 @@ export default function HomePage() {
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="sage">TRAVEL SMART</EyebrowPill>
+              <EyebrowPill variant="champagne">TRAVEL SMART</EyebrowPill>
               <BlurRevealText
                 plain="Everything you need."
-                italic="Nothing you don’t."
+                italic="Nothing to worry about."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
-                From the first booking to the final return, we make every detail
-                simple, clear, and stress-free.
+              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+                From airport pickup and Gurudwara etiquette to private fleet
+                comfort, we handle every detail seamlessly.
               </p>
-              <OryviaButton href="/contact" variant="pine">
+              <OryviaButton href="/contact" variant="maroon">
                 Plan Your Journey
               </OryviaButton>
             </div>
           </div>
 
-          {/* Horizontal Wire Rail */}
           <div className="relative pt-2">
             <div
-              className="hidden lg:block w-full h-[1.5px] bg-[#121a16]/25"
+              className="hidden lg:block w-full h-[1.5px] bg-[#4a0d16]/25"
               aria-hidden="true"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-start">
-              {ORYVIA_SMART_TAGS.map((tag, idx) => {
-                const isPine = tag.variant === "pine";
+              {SMART_TAGS.map((tag, idx) => {
+                const isMaroon = tag.variant === "maroon";
+                const Icon = tag.icon;
                 return (
                   <motion.div
                     key={tag.id}
@@ -360,41 +412,41 @@ export default function HomePage() {
                     }}
                     className="flex flex-col items-center origin-top"
                   >
-                    {/* Hanging String */}
                     <div
-                      className="hidden lg:block w-[1.5px] bg-[#121a16]/25"
+                      className="hidden lg:block w-[1.5px] bg-[#4a0d16]/25"
                       style={{ height: tag.wireHeight }}
                       aria-hidden="true"
                     />
 
-                    {/* Luggage Tag Card */}
                     <div
-                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(18,26,22,0.06)] border ${
-                        isPine
-                          ? "bg-[#1d3a2d] text-[#faf8f3] border-[#1d3a2d]"
-                          : "bg-[#faf8f3] text-[#121a16] border-[#121a16]/8"
+                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(22,13,15,0.06)] border ${
+                        isMaroon
+                          ? "bg-[#4a0d16] text-[#faf8f3] border-[#4a0d16]"
+                          : "bg-[#faf8f3] text-[#160d0f] border-[#4a0d16]/10"
                       }`}
                     >
-                      {/* Grommet Hole */}
                       <div className="flex justify-center mb-4">
                         <span
                           className={`w-3.5 h-3.5 rounded-full border-2 ${
-                            isPine
-                              ? "bg-[#f1eee6] border-[#faf8f3]/45"
-                              : "bg-[#f1eee6] border-[#121a16]/15"
+                            isMaroon
+                              ? "bg-[#f1eee6] border-[#debf85]/50"
+                              : "bg-[#f1eee6] border-[#4a0d16]/20"
                           }`}
                           aria-hidden="true"
                         />
                       </div>
 
-                      {/* Circle Icon */}
                       <div className="flex justify-center">
                         <span
                           className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            isPine ? "bg-[#ee6a3c]" : "bg-[#cdd7c2]"
+                            isMaroon ? "bg-gold-gradient" : "bg-[#ede3cf]"
                           }`}
                         >
-                          <SmartTagIcon name={tag.iconName} variant={tag.variant} />
+                          <Icon
+                            className={`w-5 h-5 ${
+                              isMaroon ? "text-[#faf8f3]" : "text-[#4a0d16]"
+                            }`}
+                          />
                         </span>
                       </div>
 
@@ -403,18 +455,17 @@ export default function HomePage() {
                       </h3>
                       <p
                         className={`mt-2 text-center text-[13px] leading-[1.45] ${
-                          isPine ? "text-[#faf8f3]/75" : "text-[#666b64]"
+                          isMaroon ? "text-[#faf8f3]/78" : "text-[#665c58]"
                         }`}
                       >
                         {tag.description}
                       </p>
 
-                      {/* Dashed Divider & Tag Number */}
                       <div
                         className={`mt-6 pt-3.5 border-t border-dashed text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
-                          isPine
-                            ? "border-[#faf8f3]/20 text-[#faf8f3]/65"
-                            : "border-[#121a16]/15 text-[#a3a69e]"
+                          isMaroon
+                            ? "border-[#debf85]/25 text-[#debf85]/75"
+                            : "border-[#4a0d16]/15 text-[#a39790]"
                         }`}
                       >
                         {tag.tagLabel}
@@ -428,53 +479,50 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. TRAVELER STORIES */}
+      {/* 7. GUEST REFLECTIONS */}
       <TestimonialsSection />
 
-      {/* 8. WHY ORYVIA (COMPASS + 6 PROMISES) */}
+      {/* 8. WHY GOLDEN LUXE (COMPASS + 6 PROMISES) */}
       <WhyOryviaSection />
 
-      {/* 9. MEET ORYVIA (PASSPORT CARD) */}
+      {/* 9. MEET OUR TEAM (PASSPORT BOOKLET — KEPT AS IS UNTIL TEAM DETAILS PROVIDED) */}
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
             <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="sage">MEET ORYVIA</EyebrowPill>
+              <EyebrowPill variant="champagne">MEET OUR TEAM</EyebrowPill>
               <BlurRevealText
                 plain="People who"
                 italic="know the way."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
-                Behind every ORYVIA journey is a team of curious travelers, local
-                experts, and passionate storytellers dedicated to making your trip
-                meaningful.
+              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+                Behind every journey is a dedicated team of local hosts,
+                chauffeurs, and storytellers making your Amritsar visit
+                unforgettable.
               </p>
               <AccentLink href="/about#guides">Meet Our Team</AccentLink>
             </div>
           </div>
 
-          {/* Dark Pine Passport Booklet Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[26px] bg-[#1d3a2d] text-[#faf8f3] p-6 sm:p-10 shadow-[0_24px_60px_rgba(18,26,22,0.16)] overflow-hidden"
+            className="relative rounded-[26px] bg-[#4a0d16] text-[#faf8f3] p-6 sm:p-10 shadow-[0_24px_60px_rgba(74,13,22,0.18)] overflow-hidden"
           >
-            {/* Passport Header Line */}
-            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#faf8f3]/12 font-mono text-[11px] uppercase tracking-[0.12em] text-[#faf8f3]/55">
+            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#debf85]/18 font-mono text-[11px] uppercase tracking-[0.12em] text-[#debf85]/65">
               <span>PASSPORT · PASSEPORT</span>
-              <span>ORYVIA</span>
+              <span>GOLDEN LUXE</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Portrait */}
-              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#121a16]">
+              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#160d0f]">
                 <Image
                   src={founder.portrait}
                   alt={`${founder.givenName} ${founder.surname}`}
@@ -484,11 +532,10 @@ export default function HomePage() {
                 />
               </div>
 
-              {/* Passport Fields & Quote */}
               <div className="lg:col-span-8 space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       SURNAME
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -496,7 +543,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       GIVEN NAME
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -504,7 +551,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       BASED IN
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -513,7 +560,7 @@ export default function HomePage() {
                   </div>
 
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       ROLE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -521,7 +568,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       ISSUED
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -529,7 +576,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/55">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
                       JOURNEYS LED
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -538,22 +585,22 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="border-t border-dashed border-[#faf8f3]/18 pt-6">
+                <div className="border-t border-dashed border-[#debf85]/22 pt-6">
                   <p className="text-[19px] sm:text-[23px] font-medium leading-[1.38] tracking-[-0.02em] text-[#faf8f3]/95 max-w-2xl">
                     {founder.quote}
                   </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
-                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#faf8f3]/38 leading-relaxed break-all">
+                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#debf85]/40 leading-relaxed break-all">
                     <div>{founder.mrzLine1}</div>
                     <div>{founder.mrzLine2}</div>
                   </div>
 
                   <div className="shrink-0 self-end">
                     <CircularSeal
-                      text="• LISBON • KYOTO • PATAGONIA • MERZOUGA "
-                      variant="ember"
+                      text="• AMRITSAR • GOLDEN TEMPLE • WAGAH • KUCH KHAAS "
+                      variant="gold"
                       size={98}
                       centerIcon="compass"
                     />
@@ -565,24 +612,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. THE JOURNAL */}
+      {/* 10. THE JOURNAL (4 AUTHENTIC AMRITSAR STORIES) */}
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
             <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="sage">THE JOURNAL</EyebrowPill>
+              <EyebrowPill variant="champagne">THE JOURNAL</EyebrowPill>
               <BlurRevealText
                 plain="Stories worth"
                 italic="traveling for."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#121a16]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#666b64] leading-[1.55]">
-                Destination guides, travel inspiration, local stories, and ideas for
-                your next escape.
+              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+                Insider guides to Golden Temple etiquette, walled-city culinary
+                lanes, and planning peaceful family visits to Amritsar.
               </p>
               <AccentLink href="/journal">Read All Stories</AccentLink>
             </div>
@@ -594,7 +641,7 @@ export default function HomePage() {
               href={`/journal/${featuredPost.slug}`}
               className="lg:col-span-6 group block"
             >
-              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#1d3a2d]">
+              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#4a0d16]">
                 <Image
                   src={featuredPost.image}
                   alt={featuredPost.title}
@@ -605,22 +652,22 @@ export default function HomePage() {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#a3a69e]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#a39790]">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{featuredPost.readTime}</span>
                 </div>
 
-                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#121a16] tracking-[-0.025em] leading-[1.2] group-hover:text-[#1d3a2d] transition-colors">
+                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#160d0f] tracking-[-0.025em] leading-[1.2] group-hover:text-[#4a0d16] transition-colors">
                   {featuredPost.title}
                 </h3>
 
-                <p className="text-[15px] text-[#666b64] leading-[1.5]">
+                <p className="text-[15px] text-[#665c58] leading-[1.5]">
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#121a16]">
+                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#160d0f]">
                   <span>Read story</span>
-                  <span className="w-7 h-7 rounded-lg bg-[#cdd7c2] text-[#1d3a2d] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#1d3a2d] group-hover:text-[#faf8f3]">
+                  <span className="w-7 h-7 rounded-lg bg-[#ede3cf] text-[#4a0d16] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#4a0d16] group-hover:text-[#debf85]">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -628,7 +675,7 @@ export default function HomePage() {
             </Link>
 
             {/* Right 3 Stacked Articles */}
-            <div className="lg:col-span-6 divide-y divide-[#121a16]/12">
+            <div className="lg:col-span-6 divide-y divide-[#4a0d16]/12">
               {secondaryPosts.map((post, idx) => (
                 <Link
                   key={post.id}
@@ -637,7 +684,7 @@ export default function HomePage() {
                     idx === 0 ? "pb-6" : "py-6"
                   }`}
                 >
-                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#1d3a2d] shrink-0">
+                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#4a0d16] shrink-0">
                     <Image
                       src={post.image}
                       alt={post.title}
@@ -647,11 +694,11 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#a3a69e]">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#a39790]">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#121a16] tracking-[-0.015em] leading-[1.3] group-hover:text-[#1d3a2d] transition-colors">
+                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#160d0f] tracking-[-0.015em] leading-[1.3] group-hover:text-[#4a0d16] transition-colors">
                       {post.title}
                     </h3>
                   </div>
@@ -668,10 +715,10 @@ export default function HomePage() {
       {/* 12. START EXPLORING CTA BANNER */}
       <section className="py-12 sm:py-16">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#1d3a2d] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#4a0d16] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
             <Image
-              src={ORYVIA_CTA_BANNER.image}
-              alt="Hot air balloons soaring over golden valley"
+              src="/images/hero/punjabi-royal-thali.jpg"
+              alt="Authentic Punjabi hospitality in Amritsar"
               fill
               sizes="(max-width: 1200px) 100vw, 1120px"
               className="object-cover"
@@ -680,30 +727,32 @@ export default function HomePage() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(18,26,22,0.18) 0%, rgba(18,26,22,0.45) 100%)",
+                  "linear-gradient(90deg, rgba(22,13,15,0.25) 0%, rgba(22,13,15,0.62) 100%)",
               }}
             />
 
             {/* Left Animated Flight Arc */}
             <div className="relative z-10 w-full lg:w-1/2 flex items-end lg:self-end pt-12 lg:pt-0">
-              <FlightArc fromLabel="YOU" toLabel="ANYWHERE" />
+              <FlightArc fromLabel="YOU" toLabel="AMRITSAR" />
             </div>
 
-            {/* Right Frosted Dark Glass CTA Card */}
-            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#121a16]/52 backdrop-blur-xl border border-[#faf8f3]/18 p-7 sm:p-10 text-[#faf8f3] space-y-5">
-              <EyebrowPill variant="dark">{ORYVIA_CTA_BANNER.eyebrow}</EyebrowPill>
+            {/* Right Frosted Glass CTA Card */}
+            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#160d0f]/62 backdrop-blur-xl border border-[#debf85]/25 p-7 sm:p-10 text-[#faf8f3] space-y-5">
+              <EyebrowPill variant="dark">START EXPLORING</EyebrowPill>
 
               <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#faf8f3]">
-                {ORYVIA_CTA_BANNER.headline}
+                Your Amritsar story is waiting.
               </h2>
 
-              <p className="text-[15px] sm:text-[16px] text-[#faf8f3]/80 leading-[1.55]">
-                {ORYVIA_CTA_BANNER.subtitle}
+              <p className="text-[15px] sm:text-[16px] text-[#faf8f3]/82 leading-[1.55]">
+                Whether you are visiting with elderly parents, planning an NRI
+                family reunion, or exploring Punjab&apos;s culinary soul, we will
+                craft your itinerary with grace.
               </p>
 
               <div className="pt-2">
-                <OryviaButton href="/contact" variant="ember">
-                  {ORYVIA_CTA_BANNER.ctaLabel}
+                <OryviaButton href="/contact" variant="gold">
+                  Plan Your Journey
                 </OryviaButton>
               </div>
             </div>

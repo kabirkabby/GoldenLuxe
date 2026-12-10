@@ -3,9 +3,56 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Compass, Pause, Play } from "lucide-react";
-import { ORYVIA_BRAND, ORYVIA_MARQUEE_DESTINATIONS } from "@/data/oryvia";
 import { PlaneSvg } from "./OryviaButton";
 import { CircularSeal } from "./CircularSeal";
+
+const MARQUEE_PLACES = [
+  "Golden Temple",
+  "Wagah Border",
+  "Kuch Khaas",
+  "Old City Food Walk",
+  "Punjabi Village",
+  "Tarn Taran Sahib",
+  "Goindwal Sahib",
+  "Partition Museum",
+  "Jallianwala Bagh",
+  "Gobindgarh Fort",
+];
+
+function WhatsAppSvg({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.438-.531.078-1.203.109-1.938-.125-.453-.141-1.047-.344-1.781-.672-3.109-1.359-5.141-4.516-5.297-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.609-.391.812-.391.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.312.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.562 1.594.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.312.422-.266.703-.156.281.109 1.812.859 2.125 1.016.312.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+    </svg>
+  );
+}
+
+function InstagramSvg({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function FacebookSvg({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function YouTubeSvg({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3v6Z" />
+    </svg>
+  );
+}
 
 export function OryviaFooter() {
   const [marqueePaused, setMarqueePaused] = useState(false);
@@ -15,17 +62,17 @@ export function OryviaFooter() {
   };
 
   return (
-    <footer className="relative bg-[#1d3a2d] text-[#faf8f3] rounded-t-[28px] overflow-hidden mt-12">
+    <footer className="relative bg-[#4a0d16] text-[#faf8f3] rounded-t-[28px] overflow-hidden mt-12">
       {/* Top Destination Marquee */}
       <div
-        className={`marquee-wrapper relative border-b border-[#faf8f3]/15 py-5 sm:py-6 overflow-hidden ${
+        className={`marquee-wrapper relative border-b border-[#debf85]/18 py-5 sm:py-6 overflow-hidden ${
           marqueePaused ? "marquee-paused" : ""
         }`}
       >
         <div className="animate-marquee items-center">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0">
-              {ORYVIA_MARQUEE_DESTINATIONS.map((dest) => (
+              {MARQUEE_PLACES.map((dest) => (
                 <div
                   key={`${dup}-${dest}`}
                   className="flex items-center gap-7 sm:gap-10 pr-7 sm:pr-10"
@@ -33,7 +80,7 @@ export function OryviaFooter() {
                   <span className="font-editorial text-[24px] sm:text-[30px] text-[#faf8f3] tracking-[-0.01em] whitespace-nowrap">
                     {dest}
                   </span>
-                  <PlaneSvg className="w-4 h-4 text-[#ee6a3c] shrink-0 rotate-12" />
+                  <PlaneSvg className="w-4 h-4 text-[#debf85] shrink-0 rotate-12" />
                 </div>
               ))}
             </div>
@@ -49,7 +96,7 @@ export function OryviaFooter() {
               ? "Play destination marquee"
               : "Pause destination marquee"
           }
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#1d3a2d]/90 border border-[#faf8f3]/20 text-[#faf8f3]/75 hover:text-[#faf8f3] flex items-center justify-center backdrop-blur-sm opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#32070e]/90 border border-[#debf85]/25 text-[#faf8f3]/80 hover:text-[#debf85] flex items-center justify-center backdrop-blur-sm opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
         >
           {marqueePaused ? (
             <Play className="w-3.5 h-3.5" />
@@ -60,38 +107,83 @@ export function OryviaFooter() {
       </div>
 
       {/* Main Footer Grid */}
-      <div className="max-w-[1120px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-12">
+      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Left Brand Block */}
           <div className="lg:col-span-5 space-y-6">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <span className="w-9 h-9 rounded-xl bg-[#ee6a3c] text-[#faf8f3] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+              <span className="w-9 h-9 rounded-xl bg-gold-gradient text-[#faf8f3] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
                 <Compass className="w-5 h-5" />
               </span>
-              <span className="text-[18px] font-medium tracking-[0.14em] uppercase text-[#faf8f3]">
-                {ORYVIA_BRAND.name}
+              <span className="text-[18px] font-medium tracking-[0.12em] uppercase text-[#faf8f3]">
+                GOLDEN LUXE TOURS
               </span>
             </Link>
 
-            <p className="text-[22px] sm:text-[25px] font-medium tracking-[-0.02em] leading-[1.3] text-[#faf8f3] max-w-xs">
-              {ORYVIA_BRAND.tagline}
+            <p className="text-[21px] sm:text-[24px] font-medium tracking-[-0.02em] leading-[1.3] text-[#faf8f3] max-w-sm">
+              Private journeys & cultural concierge in Amritsar.
             </p>
 
-            <div className="space-y-1 text-[14px]">
+            <div className="space-y-1.5 text-[14px]">
               <a
-                href={`mailto:${ORYVIA_BRAND.email}`}
-                className="block text-[#faf8f3]/80 hover:text-[#ee6a3c] transition-colors"
+                href="mailto:hello@goldenluxetours.com"
+                className="block text-[#faf8f3]/85 hover:text-[#debf85] transition-colors"
               >
-                {ORYVIA_BRAND.email}
+                hello@goldenluxetours.com
               </a>
-              <p className="text-[#a3a69e]">{ORYVIA_BRAND.supportLine}</p>
+              <p className="text-[#faf8f3]/65">
+                Fluent English & Punjabi Concierge • Amritsar, Punjab
+              </p>
+            </div>
+
+            {/* WhatsApp & Social Icons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://wa.me/?text=Hello%20Golden%20Luxe%20Tours,%20I%20would%20like%20to%20plan%20a%20private%20tour%20in%20Amritsar."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#faf8f3]/10 hover:bg-gold-gradient text-[#faf8f3] border border-[#debf85]/30 text-[13px] font-medium transition-all duration-300"
+              >
+                <WhatsAppSvg className="w-4 h-4 text-[#25D366]" />
+                <span>WhatsApp Concierge</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/goldenluxetours2026/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Golden Luxe Tours on Instagram"
+                className="w-10 h-10 rounded-full bg-[#faf8f3]/10 border border-[#debf85]/25 flex items-center justify-center text-[#faf8f3]/85 hover:text-[#debf85] hover:border-[#debf85] transition-colors"
+              >
+                <InstagramSvg className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Golden Luxe Tours on Facebook"
+                className="w-10 h-10 rounded-full bg-[#faf8f3]/10 border border-[#debf85]/25 flex items-center justify-center text-[#faf8f3]/85 hover:text-[#debf85] hover:border-[#debf85] transition-colors"
+              >
+                <FacebookSvg className="w-4 h-4" />
+              </a>
+
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Golden Luxe Tours on YouTube"
+                className="w-10 h-10 rounded-full bg-[#faf8f3]/10 border border-[#debf85]/25 flex items-center justify-center text-[#faf8f3]/85 hover:text-[#debf85] hover:border-[#debf85] transition-colors"
+              >
+                <YouTubeSvg className="w-4 h-4" />
+              </a>
             </div>
 
             <div className="pt-2">
               <CircularSeal
-                text="ORYVIA • CURATED JOURNEYS • SINCE 2019 • "
-                variant="ember"
-                size={110}
+                text="GOLDEN LUXE • AMRITSAR • SINCE 2018 • "
+                variant="gold"
+                size={106}
                 centerIcon="plane"
               />
             </div>
@@ -101,48 +193,33 @@ export function OryviaFooter() {
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {/* Explore */}
             <div className="space-y-4">
-              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#ee6a3c]">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#debf85]">
                 Explore
               </h4>
               <ul className="space-y-2.5 text-[15px]">
                 <li>
-                  <Link
-                    href="/"
-                    className="text-[#faf8f3]/85 hover:text-[#ee6a3c] transition-colors"
-                  >
+                  <Link href="/" className="text-[#faf8f3]/85 hover:text-[#debf85] transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/journeys"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    Journeys
+                  <Link href="/tours" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    Tours
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/about"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    About
+                  <Link href="/kuch-khaas" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    Kuch Khaas
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/gallery"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
+                  <Link href="/fleet" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    Fleet
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/gallery" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
                     Gallery
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/journal"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    Journal
                   </Link>
                 </li>
               </ul>
@@ -150,39 +227,27 @@ export function OryviaFooter() {
 
             {/* Company */}
             <div className="space-y-4">
-              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#ee6a3c]">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#debf85]">
                 Company
               </h4>
               <ul className="space-y-2.5 text-[15px]">
                 <li>
-                  <Link
-                    href="/about"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    Our Story
+                  <Link href="/about" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    About Us
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/about#guides"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    Our Guides
+                  <Link href="/journal" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    Journal
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/contact"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
-                    Contact
+                  <Link href="/contact" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
+                    Plan Your Journey
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/#faq"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
+                  <Link href="/#faq" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
                     FAQ
                   </Link>
                 </li>
@@ -191,16 +256,16 @@ export function OryviaFooter() {
 
             {/* Follow */}
             <div className="space-y-4">
-              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#ee6a3c]">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#debf85]">
                 Follow
               </h4>
               <ul className="space-y-2.5 text-[15px]">
                 <li>
                   <a
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/goldenluxetours2026/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
+                    className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors"
                   >
                     Instagram
                   </a>
@@ -210,19 +275,19 @@ export function OryviaFooter() {
                     href="https://facebook.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
+                    className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors"
                   >
                     Facebook
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://pinterest.com"
+                    href="https://youtube.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
+                    className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors"
                   >
-                    Pinterest
+                    YouTube
                   </a>
                 </li>
               </ul>
@@ -230,23 +295,17 @@ export function OryviaFooter() {
 
             {/* Legal */}
             <div className="space-y-4">
-              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#ee6a3c]">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#debf85]">
                 Legal
               </h4>
               <ul className="space-y-2.5 text-[15px]">
                 <li>
-                  <Link
-                    href="/privacy"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
+                  <Link href="/privacy" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/terms"
-                    className="text-[#faf8f3]/70 hover:text-[#ee6a3c] transition-colors"
-                  >
+                  <Link href="/terms" className="text-[#faf8f3]/75 hover:text-[#debf85] transition-colors">
                     Terms of Service
                   </Link>
                 </li>
@@ -257,21 +316,21 @@ export function OryviaFooter() {
 
         {/* Monumental Display Wordmark */}
         <div className="pt-14 sm:pt-18 pb-4 select-none overflow-hidden text-center">
-          <div className="font-bold tracking-[-0.04em] leading-[0.82] text-[#faf8f3]/92 text-[clamp(4.4rem,19.5vw,16.8rem)]">
-            ORYVIA
+          <div className="font-bold tracking-[-0.04em] leading-[0.85] text-[#faf8f3]/92 text-[clamp(3rem,12.5vw,10.5rem)] whitespace-nowrap">
+            GOLDEN LUXE
           </div>
         </div>
 
         {/* Bottom Metadata Row */}
-        <div className="pt-6 border-t border-[#faf8f3]/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#faf8f3]/65">
-          <div>{ORYVIA_BRAND.copyright}</div>
-          <div className="font-mono text-[11px] tracking-[0.1em] text-[#faf8f3]/55">
-            {ORYVIA_BRAND.coordinates}
+        <div className="pt-6 border-t border-[#debf85]/18 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#faf8f3]/70">
+          <div>© 2026 Golden Luxe Tours. All rights reserved.</div>
+          <div className="font-mono text-[11px] tracking-[0.1em] text-[#debf85]/75">
+            31.6340° N · 74.8723° E • AMRITSAR
           </div>
           <button
             type="button"
             onClick={scrollToTop}
-            className="text-[#faf8f3]/80 hover:text-[#ee6a3c] transition-colors cursor-pointer"
+            className="text-[#faf8f3]/85 hover:text-[#debf85] transition-colors cursor-pointer"
           >
             Back to top ↑
           </button>

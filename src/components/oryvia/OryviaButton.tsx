@@ -25,7 +25,7 @@ interface OryviaButtonProps {
   href?: string;
   onClick?: () => void;
   type?: "button" | "submit";
-  variant?: "ember" | "pine" | "glass" | "light";
+  variant?: "gold" | "maroon" | "glass" | "light";
   className?: string;
   compact?: boolean;
   iconType?: "plane" | "send";
@@ -36,36 +36,36 @@ export function OryviaButton({
   href,
   onClick,
   type = "button",
-  variant = "pine",
+  variant = "maroon",
   className = "",
   compact = false,
   iconType = "plane",
 }: OryviaButtonProps) {
   const outerStyles = {
-    ember: "bg-[#ee6a3c] hover:bg-[#d9552a] text-[#faf8f3]",
-    pine: "bg-[#1d3a2d] hover:bg-[#2c5240] text-[#faf8f3]",
+    gold: "bg-gold-gradient bg-gold-gradient-hover text-[#faf8f3] shadow-sm",
+    maroon: "bg-[#4a0d16] hover:bg-[#5e121e] text-[#faf8f3]",
     glass:
-      "bg-[#faf8f3]/12 hover:bg-[#faf8f3]/20 backdrop-blur-md border border-[#faf8f3]/30 text-[#faf8f3]",
-    light: "bg-[#faf8f3] hover:bg-[#e5e1d6] text-[#121a16]",
+      "bg-[#faf8f3]/12 hover:bg-[#faf8f3]/20 backdrop-blur-md border border-[#debf85]/40 text-[#faf8f3]",
+    light: "bg-[#faf8f3] hover:bg-[#ede3cf] text-[#160d0f]",
   };
 
   const dividerStyles = {
-    ember: "border-[#faf8f3]/35",
-    pine: "border-[#faf8f3]/25",
+    gold: "border-[#faf8f3]/35",
+    maroon: "border-[#debf85]/30",
     glass: "border-[#faf8f3]/30",
-    light: "border-[#121a16]/20",
+    light: "border-[#160d0f]/18",
   };
 
   const iconBoxStyles = {
-    ember: "bg-[#121a16] text-[#faf8f3]",
-    pine: "bg-[#ee6a3c] text-[#faf8f3]",
-    glass: "bg-[#faf8f3] text-[#121a16]",
-    light: "bg-[#1d3a2d] text-[#faf8f3]",
+    gold: "bg-[#32070e] text-[#debf85]",
+    maroon: "bg-gold-gradient text-[#faf8f3]",
+    glass: "bg-[#faf8f3] text-[#4a0d16]",
+    light: "bg-[#4a0d16] text-[#debf85]",
   };
 
   const content = (
     <span
-      className={`group inline-flex items-center justify-between gap-3 rounded-2xl font-medium text-[15px] tracking-[-0.01em] transition-all duration-300 ${
+      className={`group inline-flex items-center justify-between gap-3 rounded-2xl font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 ${
         compact ? "pl-4 pr-1.5 py-1.5" : "pl-5 pr-2 py-2"
       } ${outerStyles[variant]} ${className}`}
     >

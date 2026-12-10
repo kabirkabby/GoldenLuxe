@@ -3,6 +3,7 @@ import { Instrument_Serif, Geist_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/oryvia/MotionProvider";
 import { OryviaNavbar } from "@/components/oryvia/Navbar";
 import { OryviaFooter } from "@/components/oryvia/Footer";
+import { BRAND_INFO } from "@/data/siteContent";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -21,9 +22,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ORYVIA — Curated Journeys for Curious People",
-  description:
-    "Discover extraordinary destinations through carefully curated journeys, authentic experiences, and unforgettable moments.",
+  title: BRAND_INFO.title,
+  description: BRAND_INFO.description,
+  keywords: BRAND_INFO.keywords,
   icons: {
     icon: "/favicon.ico",
   },
@@ -46,7 +47,7 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,400i,500,500i,700,700i&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#f1eee6] text-[#121a16] font-sans selection:bg-[#ee6a3c] selection:text-[#faf8f3]">
+      <body className="min-h-full flex flex-col bg-[#f1eee6] text-[#160d0f] font-sans selection:bg-[#4a0d16] selection:text-[#debf85]">
         <MotionProvider>
           <OryviaNavbar />
           <main className="flex-1">{children}</main>

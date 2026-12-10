@@ -10,7 +10,7 @@ interface SplitFlapStatProps {
   variant?: "on-cream" | "on-dark";
 }
 
-const SCRAMBLE_CHARS = "0123456789KV+/.,";
+const SCRAMBLE_CHARS = "0123456789KV+/.,★";
 
 export function SplitFlapStat({
   value,
@@ -55,8 +55,8 @@ export function SplitFlapStat({
 
   const tileClasses =
     variant === "on-dark"
-      ? "bg-[#121a16]/55 border border-[#faf8f3]/15 text-[#faf8f3]"
-      : "bg-[#1d3a2d] text-[#faf8f3] shadow-sm";
+      ? "bg-[#160d0f]/55 border border-[#debf85]/20 text-[#faf8f3]"
+      : "bg-[#4a0d16] text-[#faf8f3] shadow-sm";
 
   const fontSizeClass =
     size === "lg"
@@ -74,9 +74,8 @@ export function SplitFlapStat({
             className={`relative inline-flex items-center justify-center rounded-[5px] px-1 font-led leading-none select-none overflow-hidden ${tileClasses} ${fontSizeClass}`}
           >
             <span className="relative z-10">{char}</span>
-            {/* Mechanical split-flap horizontal crease */}
             <span
-              className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-[#121a16]/55 pointer-events-none z-20"
+              className="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-[#160d0f]/55 pointer-events-none z-20"
               aria-hidden="true"
             />
           </span>
@@ -84,10 +83,10 @@ export function SplitFlapStat({
       </div>
 
       <div className="mt-3.5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#ee6a3c]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-gold-gradient" />
         <span
           className={
-            variant === "on-dark" ? "text-[#faf8f3]/75" : "text-[#666b64]"
+            variant === "on-dark" ? "text-[#faf8f3]/75" : "text-[#665c58]"
           }
         >
           {label}

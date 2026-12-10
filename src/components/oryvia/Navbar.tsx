@@ -9,10 +9,12 @@ import { OryviaButton } from "./OryviaButton";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Journeys", href: "/journeys" },
+  { label: "Tours", href: "/tours" },
   { label: "About", href: "/about" },
+  { label: "Kuch Khaas", href: "/kuch-khaas" },
   { label: "Journal", href: "/journal" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Fleet", href: "/fleet" },
 ];
 
 export function OryviaNavbar() {
@@ -21,25 +23,25 @@ export function OryviaNavbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-      <div className="max-w-[1160px] mx-auto pointer-events-auto">
-        <div className="flex items-center justify-between gap-4 px-3 sm:px-4 py-2 rounded-full bg-[#faf8f3]/86 backdrop-blur-xl border border-[#121a16]/10 shadow-[0_8px_30px_rgba(18,26,22,0.08)]">
+      <div className="max-w-[1260px] mx-auto pointer-events-auto">
+        <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 rounded-full bg-[#faf8f3]/90 backdrop-blur-xl border border-[#4a0d16]/12 shadow-[0_8px_30px_rgba(22,13,15,0.08)]">
           {/* Brand */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 pl-1 pr-2 py-0.5 group"
+            className="inline-flex items-center gap-2.5 pl-1 pr-2 py-0.5 group shrink-0"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#1d3a2d] text-[#faf8f3] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+            <span className="w-8 h-8 rounded-lg bg-[#4a0d16] text-[#debf85] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
               <Compass className="w-4 h-4" />
             </span>
-            <span className="text-[16px] font-medium tracking-[0.14em] uppercase text-[#121a16]">
-              ORYVIA
+            <span className="text-[14px] sm:text-[15px] font-medium tracking-[0.12em] uppercase text-[#160d0f] whitespace-nowrap">
+              GOLDEN LUXE
             </span>
           </Link>
 
           {/* Desktop Center Nav */}
           <nav
-            className="hidden md:flex items-center gap-7 lg:gap-8"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
             aria-label="Primary"
           >
             {NAV_LINKS.map((item) => {
@@ -51,10 +53,10 @@ export function OryviaNavbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                  className={`text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
-                      ? "text-[#121a16]"
-                      : "text-[#666b64] hover:text-[#121a16]"
+                      ? "text-[#4a0d16]"
+                      : "text-[#665c58] hover:text-[#160d0f]"
                   }`}
                 >
                   {item.label}
@@ -64,17 +66,17 @@ export function OryviaNavbar() {
           </nav>
 
           {/* Desktop Right CTA */}
-          <div className="hidden md:block">
-            <OryviaButton href="/contact" variant="pine" compact>
+          <div className="hidden lg:block shrink-0">
+            <OryviaButton href="/contact" variant="maroon" compact>
               Plan Your Journey
             </OryviaButton>
           </div>
 
-          {/* Mobile Hamburger Trigger */}
+          {/* Mobile/Tablet Hamburger Trigger */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden w-10 h-10 rounded-xl bg-[#1d3a2d] text-[#faf8f3] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-10 h-10 rounded-xl bg-[#4a0d16] text-[#faf8f3] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -84,7 +86,7 @@ export function OryviaNavbar() {
               }`}
             />
             <span
-              className={`w-4 h-[1.5px] bg-[#ee6a3c] transition-transform duration-200 ${
+              className={`w-4 h-[1.5px] bg-[#debf85] transition-transform duration-200 ${
                 mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""
               }`}
             />
@@ -99,7 +101,7 @@ export function OryviaNavbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="md:hidden mt-2.5 p-5 rounded-[24px] bg-[#faf8f3]/96 backdrop-blur-xl border border-[#121a16]/10 shadow-2xl space-y-4"
+              className="lg:hidden mt-2.5 p-5 rounded-[24px] bg-[#faf8f3]/98 backdrop-blur-xl border border-[#4a0d16]/12 shadow-2xl space-y-4"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile Primary">
                 {NAV_LINKS.map((item) => {
@@ -114,8 +116,8 @@ export function OryviaNavbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`px-3 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
                         isActive
-                          ? "bg-[#cdd7c2]/45 text-[#121a16]"
-                          : "text-[#666b64] hover:text-[#121a16]"
+                          ? "bg-[#ede3cf] text-[#4a0d16]"
+                          : "text-[#665c58] hover:text-[#160d0f]"
                       }`}
                     >
                       {item.label}
@@ -123,10 +125,10 @@ export function OryviaNavbar() {
                   );
                 })}
               </nav>
-              <div className="pt-2 border-t border-[#121a16]/10">
+              <div className="pt-2 border-t border-[#160d0f]/10">
                 <OryviaButton
                   href="/contact"
-                  variant="pine"
+                  variant="maroon"
                   className="w-full"
                   onClick={() => setMobileOpen(false)}
                 >

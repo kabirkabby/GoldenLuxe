@@ -4,15 +4,15 @@ import { PlaneSvg } from "./OryviaButton";
 
 interface CircularSealProps {
   text?: string;
-  variant?: "ember" | "glass" | "pine";
+  variant?: "gold" | "glass" | "maroon";
   size?: number;
   centerIcon?: "plane" | "compass";
   className?: string;
 }
 
 export function CircularSeal({
-  text = "ORYVIA • CURATED JOURNEYS • SINCE 2019 • ",
-  variant = "ember",
+  text = "GOLDEN LUXE • CURATED AMRITSAR • ",
+  variant = "gold",
   size = 112,
   centerIcon = "plane",
   className = "",
@@ -20,20 +20,20 @@ export function CircularSeal({
   const pathId = useId().replace(/:/g, "");
 
   const styles = {
-    ember: {
-      bg: "bg-[#ee6a3c] text-[#faf8f3]",
-      textFill: "#faf8f3",
-      innerRing: "border-[#faf8f3]/35",
-    },
-    glass: {
-      bg: "bg-[#faf8f3]/20 backdrop-blur-md border border-[#faf8f3]/35 text-[#faf8f3]",
+    gold: {
+      bg: "bg-gold-gradient text-[#faf8f3]",
       textFill: "#faf8f3",
       innerRing: "border-[#faf8f3]/40",
     },
-    pine: {
-      bg: "bg-[#1d3a2d] text-[#faf8f3]",
+    glass: {
+      bg: "bg-[#faf8f3]/20 backdrop-blur-md border border-[#debf85]/45 text-[#faf8f3]",
       textFill: "#faf8f3",
-      innerRing: "border-[#faf8f3]/25",
+      innerRing: "border-[#debf85]/50",
+    },
+    maroon: {
+      bg: "bg-[#4a0d16] text-[#debf85] border border-[#debf85]/30",
+      textFill: "#debf85",
+      innerRing: "border-[#debf85]/35",
     },
   }[variant];
 

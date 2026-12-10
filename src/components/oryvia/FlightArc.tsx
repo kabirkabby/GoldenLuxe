@@ -11,8 +11,8 @@ interface FlightArcProps {
 }
 
 export function FlightArc({
-  fromLabel = "LIS",
-  toLabel = "KYO",
+  fromLabel = "WORLD",
+  toLabel = "ATQ",
   className = "",
 }: FlightArcProps) {
   return (
@@ -26,7 +26,7 @@ export function FlightArc({
         {/* Dashed Curved Flight Path */}
         <motion.path
           d="M 48 112 Q 220 26 392 104"
-          stroke="rgba(250, 248, 243, 0.45)"
+          stroke="rgba(222, 191, 133, 0.55)"
           strokeWidth="1.5"
           strokeDasharray="4 6"
           strokeLinecap="round"
@@ -40,8 +40,8 @@ export function FlightArc({
       {/* Origin Dot */}
       <div className="absolute left-[9%] top-[64%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
         <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#faf8f3]/40" />
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#faf8f3]/35 border border-[#faf8f3]/60 items-center justify-center">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#debf85]/45" />
+          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#debf85]/35 border border-[#debf85]/70 items-center justify-center">
             <span className="w-1.5 h-1.5 rounded-full bg-[#faf8f3]" />
           </span>
         </span>
@@ -53,7 +53,7 @@ export function FlightArc({
       {/* Destination Dot */}
       <div className="absolute left-[89%] top-[60%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
         <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#faf8f3]/35 border border-[#faf8f3]/60 items-center justify-center">
+          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#debf85]/35 border border-[#debf85]/70 items-center justify-center">
             <span className="w-1.5 h-1.5 rounded-full bg-[#faf8f3]" />
           </span>
         </span>
@@ -62,9 +62,9 @@ export function FlightArc({
         </span>
       </div>
 
-      {/* Animated Plane Pin Traveling Gently Along the Arc */}
+      {/* Animated Golden Gradient Plane Pin */}
       <motion.div
-        className="absolute w-8 h-8 rounded-full bg-[#ee6a3c] text-[#faf8f3] flex items-center justify-center shadow-[0_6px_16px_rgba(238,106,60,0.45)] -translate-x-1/2 -translate-y-1/2"
+        className="absolute w-8 h-8 rounded-full bg-gold-gradient text-[#faf8f3] flex items-center justify-center shadow-[0_6px_18px_rgba(97,73,41,0.5)] -translate-x-1/2 -translate-y-1/2"
         initial={{ left: "16%", top: "55%", rotate: -14 }}
         animate={{
           left: ["16%", "46%", "76%", "16%"],
