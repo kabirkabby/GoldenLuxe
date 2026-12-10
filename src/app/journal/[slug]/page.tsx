@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
@@ -12,7 +12,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function JournalArticlePage({
+async function JournalArticleContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -82,5 +82,17 @@ export default async function JournalArticlePage({
         </div>
       </div>
     </article>
+  );
+}
+
+export default function JournalArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f1eee6]" />}>
+      <JournalArticleContent params={params} />
+    </Suspense>
   );
 }

@@ -46,10 +46,10 @@ export function InteractiveCompass({
           const rOuter = 107;
           const rInner = isMajor ? 94 : isMid ? 99 : 103;
           const rad = ((deg - 90) * Math.PI) / 180;
-          const x1 = 120 + rInner * Math.cos(rad);
-          const y1 = 120 + rInner * Math.sin(rad);
-          const x2 = 120 + rOuter * Math.cos(rad);
-          const y2 = 120 + rOuter * Math.sin(rad);
+          const x1 = Number((120 + rInner * Math.cos(rad)).toFixed(2));
+          const y1 = Number((120 + rInner * Math.sin(rad)).toFixed(2));
+          const x2 = Number((120 + rOuter * Math.cos(rad)).toFixed(2));
+          const y2 = Number((120 + rOuter * Math.sin(rad)).toFixed(2));
 
           return (
             <line

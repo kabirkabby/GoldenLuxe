@@ -25,7 +25,6 @@ export function SplitFlapStat({
 
   useEffect(() => {
     if (!isInView || prefersReducedMotion) {
-      setDisplayed(value);
       return;
     }
 
@@ -64,10 +63,12 @@ export function SplitFlapStat({
       ? "text-[34px] sm:text-[48px] lg:text-[56px] min-w-[26px] sm:min-w-[36px] lg:min-w-[42px] h-[44px] sm:h-[60px] lg:h-[68px]"
       : "text-[30px] sm:text-[40px] min-w-[24px] sm:min-w-[32px] h-[40px] sm:h-[52px]";
 
+  const activeDisplay = !isInView || prefersReducedMotion ? value : displayed;
+
   return (
     <div ref={ref} className="flex flex-col items-center text-center">
       <div className="flex items-center justify-center gap-1">
-        {displayed.split("").map((char, idx) => (
+        {activeDisplay.split("").map((char, idx) => (
           <span
             key={idx}
             className={`relative inline-flex items-center justify-center rounded-[5px] px-1 font-led leading-none select-none overflow-hidden ${tileClasses} ${fontSizeClass}`}
