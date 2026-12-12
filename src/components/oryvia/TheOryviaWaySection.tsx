@@ -62,16 +62,16 @@ export function TheOryviaWaySection() {
           <EyebrowPill variant="champagne">THE GOLDEN LUXE WAY</EyebrowPill>
 
           <BlurRevealText
-            plain="Every journey begins with"
-            italic="grace & warmth."
+            plain="First time in Amritsar?"
+            italic="You’re in caring hands."
             as="h2"
-            className="mt-6 text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+            className="mt-6 text-[36px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.06] tracking-[-0.04em] text-[#160d0f]"
           />
 
           <p className="mt-6 text-[17px] sm:text-[18px] text-[#665c58] leading-[1.55] tracking-[-0.01em] max-w-[560px] mx-auto">
-            We replace crowded commercial tours with private chauffeur comfort,
-            respectful access to sacred Gurudwaras, and authentic Punjabi home
-            hospitality tailored to your family&apos;s pace.
+            Visiting India or Punjab for the first time should feel inspiring,
+            never overwhelming. We greet you at the airport, guide you gently
+            through sacred traditions, and look after your family like our own.
           </p>
 
           <div className="mt-8 flex justify-center">

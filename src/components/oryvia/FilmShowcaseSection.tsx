@@ -24,8 +24,9 @@ export function FilmShowcaseSection() {
             className="mt-5 text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
           />
           <p className="mt-4 text-[17px] sm:text-[18px] text-[#665c58] leading-[1.55]">
-            A glimpse into sacred dawn darshans, vibrant frontier ceremonies, and
-            warm family tables across Amritsar.
+            Whether it is your very first glimpse of the Golden Temple or a
+            warm evening at our family table, every moment is unhurried and deeply
+            personal.
           </p>
         </div>
 

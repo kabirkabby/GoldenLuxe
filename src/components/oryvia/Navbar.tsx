@@ -9,12 +9,12 @@ import { OryviaButton } from "./OryviaButton";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Tours", href: "/tours" },
-  { label: "About", href: "/about" },
-  { label: "Kuch Khaas", href: "/kuch-khaas" },
-  { label: "Journal", href: "/journal" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Our Tours", href: "/tours" },
   { label: "Fleet", href: "/fleet" },
+  { label: "Kuch Khaas", href: "/kuch-khaas" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Journal", href: "/journal" },
+  { label: "About", href: "/about" },
 ];
 
 export function OryviaNavbar() {
@@ -23,8 +23,8 @@ export function OryviaNavbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-      <div className="max-w-[1260px] mx-auto pointer-events-auto">
-        <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 rounded-full bg-[#faf8f3]/90 backdrop-blur-xl border border-[#4a0d16]/12 shadow-[0_8px_30px_rgba(22,13,15,0.08)]">
+      <div className="max-w-[1100px] mx-auto pointer-events-auto">
+        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#faf8f3]/90 backdrop-blur-xl border border-[#4a0d16]/12 shadow-[0_8px_30px_rgba(22,13,15,0.08)]">
           {/* Brand */}
           <Link
             href="/"
@@ -41,7 +41,7 @@ export function OryviaNavbar() {
 
           {/* Desktop Center Nav */}
           <nav
-            className="hidden lg:flex items-center gap-5 xl:gap-7"
+            className="hidden lg:flex items-center gap-4 xl:gap-5"
             aria-label="Primary"
           >
             {NAV_LINKS.map((item) => {
@@ -53,7 +53,7 @@ export function OryviaNavbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 ${
+                  className={`text-[13.5px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
                       ? "text-[#4a0d16]"
                       : "text-[#665c58] hover:text-[#160d0f]"

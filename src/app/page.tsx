@@ -60,8 +60,8 @@ const SMART_TAGS = [
   {
     id: "tag-1",
     tagLabel: "TAG 01",
-    title: "Head Covering",
-    description: "Carry a light scarf for peaceful Gurudwara visits.",
+    title: "Warm Airport Welcome",
+    description: "We greet you at arrivals with chilled water & zero stress.",
     variant: "cream" as const,
     rotation: -1.6,
     wireHeight: 42,
@@ -70,8 +70,8 @@ const SMART_TAGS = [
   {
     id: "tag-2",
     tagLabel: "TAG 02",
-    title: "Modest Attire",
-    description: "Comfortable clothing covering shoulders & knees.",
+    title: "Gentle Sacred Guidance",
+    description: "Respectful help with scarves, footwear & temple customs.",
     variant: "maroon" as const,
     rotation: 1.4,
     wireHeight: 54,
@@ -80,8 +80,8 @@ const SMART_TAGS = [
   {
     id: "tag-3",
     tagLabel: "TAG 03",
-    title: "Wagah Timing",
-    description: "Strategic afternoon departure beats stadium queues.",
+    title: "Beat the Crowds",
+    description: "Timed Golden Temple & Wagah departures skip queues.",
     variant: "cream" as const,
     rotation: -0.9,
     wireHeight: 38,
@@ -90,8 +90,8 @@ const SMART_TAGS = [
   {
     id: "tag-4",
     tagLabel: "TAG 04",
-    title: "Private Fleet",
-    description: "Chilled AC Innova Crystas with courteous chauffeurs.",
+    title: "Your Pace, Your Way",
+    description: "Private AC car that pauses whenever your family needs.",
     variant: "maroon" as const,
     rotation: 1.7,
     wireHeight: 48,
@@ -100,8 +100,8 @@ const SMART_TAGS = [
   {
     id: "tag-5",
     tagLabel: "TAG 05",
-    title: "24/7 Concierge",
-    description: "Fluent English & Punjabi support throughout.",
+    title: "24/7 Local Friend",
+    description: "Fluent English & Punjabi care just one message away.",
     variant: "cream" as const,
     rotation: -1.4,
     wireHeight: 40,
@@ -149,24 +149,24 @@ export default function HomePage() {
           {/* Main Hero Grid */}
           <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-8 sm:py-10">
             {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5">
               <EyebrowPill variant="glass">
-                AMRITSAR PRIVATE CONCIERGE & CHAUFFEUR TOURS
+                WELCOME TO AMRITSAR • PRIVATE CONCIERGE
               </EyebrowPill>
 
               <BlurRevealText
-                plain="Experience Amritsar"
-                italic="Like Never Before."
+                plain="Discover Amritsar."
+                italic="Feel at Home."
                 as="h1"
                 immediate
                 italicClassName="text-[#debf85] block mt-1"
-                className="text-[48px] sm:text-[78px] lg:text-[98px] font-medium leading-[0.98] tracking-[-0.045em] text-[#faf8f3]"
+                className="text-[44px] sm:text-[64px] lg:text-[80px] font-medium leading-[1.0] tracking-[-0.04em] text-[#faf8f3]"
               />
 
-              <p className="text-[17px] sm:text-[19px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[490px]">
-                Curated private chauffeur journeys, sacred Golden Temple &
-                Gurudwara darshans, and authentic Punjabi culinary experiences
-                tailored exclusively for you.
+              <p className="text-[16px] sm:text-[18px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[470px]">
+                Visiting Amritsar for the first time? From your warm airport
+                welcome to peaceful Golden Temple darshans and a seat at our
+                family table, we take care of every detail.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
@@ -290,9 +290,9 @@ export default function HomePage() {
 
               <div className="lg:col-span-5 space-y-5">
                 <p className="text-[16px] sm:text-[17px] text-[#faf8f3]/82 leading-[1.55]">
-                  From pre-dawn kirtan by the Golden Temple sarovar to rolling
-                  hot parathas in our Kuch Khaas home kitchen, every moment is
-                  personal.
+                  New to Punjab? We gently guide you through pre-dawn Golden Temple
+                  prayers, bustling old-city spice lanes, and our warm Kuch Khaas
+                  home kitchen—so you feel like a welcomed guest, never a tourist.
                 </p>
                 <OryviaButton href="/gallery" variant="light">
                   Explore Our Gallery
@@ -363,10 +363,10 @@ export default function HomePage() {
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="champagne">TRAVEL SMART</EyebrowPill>
+              <EyebrowPill variant="champagne">HOW WE CARE FOR YOU</EyebrowPill>
               <BlurRevealText
-                plain="Everything you need."
-                italic="Nothing to worry about."
+                plain="Thoughtful touches."
+                italic="Zero stress."
                 as="h2"
                 className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
               />
@@ -374,8 +374,8 @@ export default function HomePage() {
 
             <div className="lg:col-span-5 space-y-5">
               <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
-                From airport pickup and Gurudwara etiquette to private fleet
-                comfort, we handle every detail seamlessly.
+                From the moment your flight lands in Amritsar to your final
+                farewell, here is what we do to make your trip effortless.
               </p>
               <OryviaButton href="/contact" variant="maroon">
                 Plan Your Journey
@@ -741,13 +741,13 @@ export default function HomePage() {
               <EyebrowPill variant="dark">START EXPLORING</EyebrowPill>
 
               <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#faf8f3]">
-                Your Amritsar story is waiting.
+                First time in Amritsar? Welcome home.
               </h2>
 
               <p className="text-[15px] sm:text-[16px] text-[#faf8f3]/82 leading-[1.55]">
-                Whether you are visiting with elderly parents, planning an NRI
-                family reunion, or exploring Punjab&apos;s culinary soul, we will
-                craft your itinerary with grace.
+                Whether you are visiting from overseas for the first time,
+                traveling with elderly parents, or craving an authentic family
+                meal, we will craft your journey with warmth and care.
               </p>
 
               <div className="pt-2">

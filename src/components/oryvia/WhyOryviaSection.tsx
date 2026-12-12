@@ -78,8 +78,8 @@ export function WhyOryviaSection() {
             />
 
             <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55] max-w-sm">
-              Trusted by over 500 guests from the UK, USA, Canada, Australia, and
-              India for homely, unhurried care.
+              Welcoming over 500 international travelers and first-time visitors
+              from the UK, USA, Canada, and Australia like family.
             </p>
 
             <div className="pt-2">

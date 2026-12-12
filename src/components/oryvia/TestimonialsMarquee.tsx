@@ -35,8 +35,8 @@ export function TestimonialsSection() {
           className="mt-5 text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
         />
         <p className="mt-4 text-[17px] sm:text-[19px] text-[#665c58] tracking-[-0.01em] max-w-xl mx-auto">
-          Personalized hospitality that turns a sacred pilgrimage into a
-          cherished family memory.
+          From first-time visitors from overseas to multi-generation NRI families,
+          here is how it feels to explore Amritsar with a friend by your side.
         </p>
 
         {/* Split-Flap Stats Row */}
@@ -55,16 +55,16 @@ export function TestimonialsSection() {
           paused ? "marquee-paused" : ""
         }`}
       >
-        <div className="animate-marquee-slow items-stretch py-3">
+        <div className="animate-marquee animate-marquee-slow items-stretch py-3">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-stretch gap-5 pr-5 shrink-0">
               {GOLDEN_LUXE_TESTIMONIALS.map((t, idx) => (
                 <article
                   key={`${dup}-${t.name}`}
-                  className="w-[340px] sm:w-[500px] rounded-[22px] bg-[#faf8f3] p-6 sm:p-7 border border-[#4a0d16]/10 shadow-[0_10px_34px_rgba(22,13,15,0.05)] grid grid-cols-12 gap-5 shrink-0"
+                  className="w-[340px] sm:w-[540px] rounded-[22px] bg-[#faf8f3] p-6 sm:p-7 border border-[#4a0d16]/10 shadow-[0_10px_34px_rgba(22,13,15,0.05)] grid grid-cols-1 sm:grid-cols-12 gap-5 shrink-0"
                 >
                   {/* Left Quote */}
-                  <div className="col-span-7 flex flex-col justify-between gap-5">
+                  <div className="sm:col-span-7 flex flex-col justify-between gap-5">
                     <div>
                       <svg
                         viewBox="0 0 32 24"
@@ -91,7 +91,7 @@ export function TestimonialsSection() {
                   </div>
 
                   {/* Right Postcard Stamp & Address */}
-                  <div className="col-span-5 border-l border-dashed border-[#4a0d16]/18 pl-4 sm:pl-5 flex flex-col justify-between gap-4">
+                  <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#4a0d16]/18 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
                     <div className="flex items-start justify-between gap-2">
                       {/* Rotated Postmark Circle */}
                       <div className="w-12 h-12 rounded-full border border-[#614929]/45 flex flex-col items-center justify-center -rotate-12 text-[#614929] font-mono text-[8px] leading-tight shrink-0">
