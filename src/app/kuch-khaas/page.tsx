@@ -113,7 +113,7 @@ export default function KuchKhaasPage() {
           <div className="max-w-[1120px] mx-auto space-y-12">
             <div className="max-w-2xl">
               <h2 className="text-[36px] sm:text-[48px] font-medium leading-[1.06] tracking-[-0.04em]">
-                Inside our <span className="font-editorial text-[#DAB46D]">home kitchen.</span>
+                Inside our <span className="font-editorial text-[#9C752A]">home kitchen.</span>
               </h2>
             </div>
 
@@ -188,7 +188,7 @@ export default function KuchKhaasPage() {
                         <h3 className="text-[24px] font-medium tracking-[-0.02em]">
                           {session.title}
                         </h3>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#DAB46D] mt-1">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9C752A] mt-1">
                           {session.timings}
                         </p>
                       </div>
@@ -203,7 +203,7 @@ export default function KuchKhaasPage() {
                             key={i}
                             className="flex items-start gap-2.5 text-[14px] text-[#171411]"
                           >
-                            <Check className="w-4 h-4 text-[#DAB46D] shrink-0 mt-0.5" />
+                            <Check className="w-4 h-4 text-[#9C752A] shrink-0 mt-0.5" />
                             <span>{inc}</span>
                           </li>
                         ))}
@@ -295,7 +295,7 @@ export default function KuchKhaasPage() {
                       </p>
                     )}
                   </div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#DAB46D] shrink-0">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9C752A] shrink-0">
                     {cat.items.length} items
                   </span>
                 </div>
@@ -314,7 +314,7 @@ export default function KuchKhaasPage() {
                           {item.description}
                         </p>
                       </div>
-                      <div className="pt-2.5 border-t border-[#171411]/8 font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+                      <div className="pt-2.5 border-t border-[#171411]/8 font-mono text-[10px] uppercase tracking-[0.08em] text-[#9C752A]">
                         Freshly Prepared by Hand
                       </div>
                     </div>
@@ -341,7 +341,7 @@ export default function KuchKhaasPage() {
                 key={step.step}
                 className="rounded-[22px] bg-white p-7 border border-[#171411]/10 space-y-3"
               >
-                <span className="font-mono text-[12px] font-medium text-[#DAB46D]">
+                <span className="font-mono text-[12px] font-medium text-[#9C752A]">
                   {step.step}
                 </span>
                 <h3 className="text-[20px] font-medium text-[#171411]">

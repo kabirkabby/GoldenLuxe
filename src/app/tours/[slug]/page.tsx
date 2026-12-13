@@ -31,14 +31,15 @@ async function TourDetailContent({
 
   return (
     <div className="bg-[#FDFBF9] text-[#171411]">
-      {/* Rounded Full-Bleed Hero Banner */}
-      <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[460px] sm:min-h-[540px] rounded-[28px] overflow-hidden bg-[#620003] flex flex-col justify-end px-6 sm:px-12 lg:px-16 pb-10 sm:pb-14 pt-32">
+      {/* Full-Width Mobile / Rounded Desktop Hero Banner */}
+      <section className="p-0 sm:p-4">
+        <div className="relative min-h-[460px] sm:min-h-[540px] rounded-none sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-end px-5 sm:px-12 lg:px-16 pb-10 sm:pb-14 pt-32">
           <Image
             src={tour.heroImage}
             alt={tour.title}
             fill
             priority
+            unoptimized
             sizes="100vw"
             className="object-cover"
           />
@@ -46,7 +47,7 @@ async function TourDetailContent({
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(98,0,3,0.34) 0%, rgba(98,0,3,0.22) 45%, rgba(98,0,3,0.84) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0.22) 45%, rgba(0,0,0,0.82) 100%)",
             }}
           />
 
@@ -90,7 +91,7 @@ async function TourDetailContent({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="rounded-[18px] bg-white p-5 border border-[#171411]/10">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#9C752A]">
                     BEST FOR
                   </div>
                   <div className="mt-1.5 text-[15px] font-medium text-[#171411]">
@@ -98,7 +99,7 @@ async function TourDetailContent({
                   </div>
                 </div>
                 <div className="rounded-[18px] bg-white p-5 border border-[#171411]/10">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#9C752A]">
                     TRAVEL PACE
                   </div>
                   <div className="mt-1.5 text-[15px] font-medium text-[#171411]">
@@ -153,7 +154,7 @@ async function TourDetailContent({
                     <div className="space-y-4">
                       {day.phases.map((phase, pIdx) => (
                         <div key={pIdx} className="space-y-1">
-                          <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#DAB46D]">
+                          <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#9C752A]">
                             {phase.period}
                           </div>
                           <p className="text-[15px] text-[#171411]/70 leading-[1.6]">
@@ -185,7 +186,7 @@ async function TourDetailContent({
                 <ul className="space-y-2.5 text-[14px] text-[#171411]/70">
                   {tour.inclusions.map((inc, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#DAB46D] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#9C752A] shrink-0 mt-0.5" />
                       <span>{inc}</span>
                     </li>
                   ))}
@@ -252,7 +253,7 @@ async function TourDetailContent({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <h2 className="text-[32px] sm:text-[42px] font-medium tracking-[-0.035em] text-[#171411]">
               More{" "}
-              <span className="font-editorial text-[#DAB46D]">itineraries</span>{" "}
+              <span className="font-editorial text-[#9C752A]">itineraries</span>{" "}
               to explore.
             </h2>
             <AccentLink href="/tours">All Tours</AccentLink>

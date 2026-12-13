@@ -44,8 +44,8 @@ export function OryviaButton({
   const outerStyles = {
     gold: "bg-[#DAB46D] hover:bg-[#c3983c] text-[#171411] shadow-sm",
     "white-gold":
-      "bg-white hover:bg-[#FDFBF9] text-[#DAB46D] shadow-md",
-    obsidian: "bg-[#620003] hover:bg-[#1c3029] text-white",
+      "bg-white hover:bg-[#FDFBF9] text-[#9C752A] shadow-md",
+    obsidian: "bg-[#620003] hover:bg-[#490002] text-white",
     glass:
       "bg-[#171411]/45 hover:bg-[#171411]/65 backdrop-blur-md border border-[#DAB46D]/45 text-white",
     light: "bg-white hover:bg-[#FDFBF9] text-[#171411]",
@@ -69,19 +69,19 @@ export function OryviaButton({
 
   const content = (
     <span
-      className={`group inline-flex items-center justify-between gap-3 rounded-2xl font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 ${
-        compact ? "pl-4 pr-1.5 py-1.5" : "pl-5 pr-2 py-2"
+      className={`group inline-flex items-center justify-between gap-2 sm:gap-3 rounded-2xl font-medium text-[13px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 ${
+        compact ? "pl-3 sm:pl-4 pr-1.5 py-1.5" : "pl-3.5 sm:pl-5 pr-1.5 sm:pr-2 py-1.5 sm:py-2"
       } ${outerStyles[variant]} ${className}`}
     >
       <span className="whitespace-nowrap">{children}</span>
-      <span className="flex items-center gap-2.5">
+      <span className="flex items-center gap-1.5 sm:gap-2.5">
         <span
-          className={`h-6 border-l border-dashed ${dividerStyles[variant]}`}
+          className={`h-5 sm:h-6 border-l border-dashed ${dividerStyles[variant]}`}
           aria-hidden="true"
         />
         <span
           className={`flex items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${
-            compact ? "w-8 h-8" : "w-9 h-9"
+            compact ? "w-7 h-7 sm:w-8 sm:h-8" : "w-7 h-7 sm:w-9 sm:h-9"
           } ${iconBoxStyles[variant]}`}
         >
           {iconType === "send" ? (

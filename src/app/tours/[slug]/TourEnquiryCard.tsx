@@ -120,7 +120,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="Your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 
@@ -134,7 +134,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="+91 / +44 / +1..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 
@@ -148,7 +148,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 

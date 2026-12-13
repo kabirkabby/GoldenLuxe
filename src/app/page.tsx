@@ -148,20 +148,31 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#FDFBF9] text-[#171411]">
-      {/* 1. HERO SECTION (FULL-RES BANNER + SCROLL PARALLAX + DESKTOP VH FIT) */}
-      <section ref={heroRef} className="p-2.5 sm:p-4">
-        <div className="relative min-h-[700px] lg:h-[calc(100svh-2rem)] lg:min-h-[620px] lg:max-h-[820px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-24 pb-5 sm:pb-7">
+      {/* 1. HERO SECTION (FULL-BLEED MOBILE + MOBILE-ONLY BANNER + DESKTOP VH FIT) */}
+      <section ref={heroRef} className="p-0 sm:p-4">
+        <div className="relative min-h-[100svh] sm:min-h-[680px] lg:h-[calc(100svh-2rem)] lg:min-h-[620px] lg:max-h-[820px] w-full rounded-none sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-between px-4 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-24 pb-5 sm:pb-7">
           {/* Scroll-Parallax Background */}
           <motion.div
             style={{ scale: heroBgScale, y: heroBgY }}
             className="absolute inset-0 z-0"
           >
+            {/* Mobile-only portrait banner */}
+            <Image
+              src="/images/hero/golden-temple-guests-mobile.jpg"
+              alt="Guests gathered warmly in front of the Golden Temple at night"
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-center md:hidden"
+            />
+            {/* Desktop landscape banner */}
             {HERO_CONTENT.slides.map((slide, idx) => {
               const isActive = idx === heroSlide;
               return (
                 <div
                   key={slide.id}
-                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                  className={`hidden md:block absolute inset-0 transition-opacity duration-1000 ease-in-out ${
                     isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                   }`}
                 >
@@ -208,7 +219,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1"
+                className="flex flex-nowrap items-center gap-2 sm:gap-4 pt-1"
               >
                 <OryviaButton href="/tours" variant="white-gold">
                   Explore Our Tours
@@ -290,7 +301,7 @@ export default function HomePage() {
                 plain="Signature Amritsar"
                 italic="itineraries."
                 as="h2"
-                italicClassName="text-[#DAB46D]"
+                italicClassName="text-[#9C752A]"
                 className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>

@@ -62,7 +62,7 @@ export function OryviaFooter() {
   };
 
   return (
-    <footer className="relative bg-[#620003] text-[#FDFBF9] rounded-t-[28px] overflow-hidden mt-12">
+    <footer className="relative bg-[#0B0B0B] text-[#FDFBF9] rounded-t-[28px] overflow-hidden mt-12">
       {/* Top Destination Marquee */}
       <div
         className={`marquee-wrapper relative border-b border-[#DAB46D]/22 py-5 sm:py-6 overflow-hidden ${
