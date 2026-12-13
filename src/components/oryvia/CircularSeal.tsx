@@ -21,19 +21,19 @@ export function CircularSeal({
 
   const styles = {
     gold: {
-      bg: "bg-gold-gradient text-[#faf8f3]",
-      textFill: "#faf8f3",
-      innerRing: "border-[#faf8f3]/40",
+      bg: "bg-[#D4A94D] text-[#292725]",
+      textFill: "#292725",
+      innerRing: "border-[#292725]/35",
     },
     glass: {
-      bg: "bg-[#faf8f3]/20 backdrop-blur-md border border-[#debf85]/45 text-[#faf8f3]",
-      textFill: "#faf8f3",
-      innerRing: "border-[#debf85]/50",
+      bg: "bg-[#292725]/30 backdrop-blur-md border border-[#D4A94D]/45 text-white",
+      textFill: "#FFFFFF",
+      innerRing: "border-[#D4A94D]/50",
     },
     maroon: {
-      bg: "bg-[#171411] text-[#debf85] border border-[#debf85]/30",
-      textFill: "#debf85",
-      innerRing: "border-[#debf85]/35",
+      bg: "bg-[#8D3038] text-[#F2E9D8] border border-[#D4A94D]/35",
+      textFill: "#F2E9D8",
+      innerRing: "border-[#D4A94D]/35",
     },
   }[variant];
 

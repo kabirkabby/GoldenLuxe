@@ -14,23 +14,19 @@
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-led: "LED Dot-Matrix", var(--font-geist-mono), monospace;
 
-  --color-cream: #f1eee6;
-  --color-paper: #ffffff;
-  --color-sand: #e7e1d5;
-  --color-champagne: #ede3cf;
-  --color-ink: #171411;
-  --color-obsidian: #171411;
-  --color-obsidian-soft: #26211b;
-  --color-taupe: #665e54;
-  --color-stone: #9e9589;
-  --color-gold-dark: #614929;
-  --color-gold-mid: #9b7746;
-  --color-gold-light: #debf85;
+  --color-cream: #F2E9D8;
+  --color-paper: #FFFFFF;
+  --color-gold: #D4A94D;
+  --color-maroon: #8D3038;
+  --color-deep-green: #243D35;
+  --color-charcoal: #292725;
+  --color-taupe: #5C5751;
+  --color-stone: #8F887F;
 }
 
 :root {
-  --background: #f1eee6;
-  --foreground: #171411;
+  --background: #F2E9D8;
+  --foreground: #292725;
 }
 
 html {
@@ -56,25 +52,13 @@ body {
   font-weight: 400;
 }
 
-/* Golden Gradient (#614929 -> #DEBF85) */
-.bg-gold-gradient {
-  background: linear-gradient(135deg, #614929 0%, #9b7746 48%, #debf85 100%);
+/* Temple Gold helpers */
+.text-temple-gold {
+  color: #D4A94D;
 }
 
-.bg-gold-gradient-hover:hover {
-  background: linear-gradient(135deg, #523d21 0%, #8a6739 48%, #d4b06f 100%);
-}
-
-.text-gold-gradient {
-  background: linear-gradient(135deg, #614929 0%, #9b7746 48%, #debf85 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gold-gradient-light {
-  background: linear-gradient(135deg, #debf85 0%, #f3dfb5 55%, #b68f52 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.bg-temple-gold {
+  background-color: #D4A94D;
 }
 
 /* Marquee infinite scroll */
@@ -127,7 +111,7 @@ body {
   }
 }
 
-/* Two-tone accent underline link */
+/* Two-tone accent underline link (Temple Gold left -> full on hover) */
 .accent-underline {
   position: relative;
   display: inline-flex;
@@ -143,7 +127,7 @@ body {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: rgba(23, 20, 17, 0.2);
+  background: rgba(41, 39, 37, 0.2);
 }
 
 .accent-underline::after {
@@ -153,7 +137,7 @@ body {
   left: 0;
   width: 26%;
   height: 1.5px;
-  background: linear-gradient(90deg, #614929, #debf85);
+  background: #D4A94D;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -163,9 +147,9 @@ body {
 
 /* Masking tape strip for Polaroids */
 .polaroid-tape {
-  background: rgba(222, 191, 133, 0.58);
+  background: rgba(212, 169, 77, 0.52);
   backdrop-filter: blur(4px);
-  box-shadow: 0 2px 6px rgba(23, 20, 17, 0.16);
+  box-shadow: 0 2px 6px rgba(41, 39, 37, 0.16);
 }
 
 /* Custom scrollbar */
@@ -175,14 +159,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1eee6;
+  background: #F2E9D8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #debf85;
+  background: #D4A94D;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #614929;
+  background: #243D35;
 }

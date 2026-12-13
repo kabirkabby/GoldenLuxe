@@ -42,29 +42,29 @@ export function OryviaButton({
   iconType = "plane",
 }: OryviaButtonProps) {
   const outerStyles = {
-    gold: "bg-gold-gradient bg-gold-gradient-hover text-[#faf8f3] shadow-sm",
+    gold: "bg-[#D4A94D] hover:bg-[#c3983c] text-[#292725] shadow-sm",
     "white-gold":
-      "bg-white hover:bg-[#faf8f3] text-[#8a6533] shadow-md",
-    obsidian: "bg-[#171411] hover:bg-[#2a241e] text-[#faf8f3]",
+      "bg-white hover:bg-[#F2E9D8] text-[#D4A94D] shadow-md",
+    obsidian: "bg-[#243D35] hover:bg-[#1c3029] text-white",
     glass:
-      "bg-[#171411]/35 hover:bg-[#171411]/55 backdrop-blur-md border border-[#debf85]/45 text-[#faf8f3]",
-    light: "bg-white hover:bg-[#ede3cf] text-[#171411]",
+      "bg-[#292725]/45 hover:bg-[#292725]/65 backdrop-blur-md border border-[#D4A94D]/45 text-white",
+    light: "bg-white hover:bg-[#F2E9D8] text-[#292725]",
   };
 
   const dividerStyles = {
-    gold: "border-[#faf8f3]/35",
-    "white-gold": "border-[#9b7746]/25",
-    obsidian: "border-[#debf85]/25",
-    glass: "border-[#faf8f3]/30",
-    light: "border-[#171411]/15",
+    gold: "border-[#292725]/25",
+    "white-gold": "border-[#D4A94D]/30",
+    obsidian: "border-[#D4A94D]/25",
+    glass: "border-white/30",
+    light: "border-[#292725]/15",
   };
 
   const iconBoxStyles = {
-    gold: "bg-[#171411] text-[#debf85]",
-    "white-gold": "bg-gold-gradient text-[#faf8f3]",
-    obsidian: "bg-gold-gradient text-[#faf8f3]",
-    glass: "bg-white text-[#171411]",
-    light: "bg-[#171411] text-[#debf85]",
+    gold: "bg-[#292725] text-[#D4A94D]",
+    "white-gold": "bg-[#243D35] text-[#D4A94D]",
+    obsidian: "bg-[#D4A94D] text-[#292725]",
+    glass: "bg-white text-[#292725]",
+    light: "bg-[#243D35] text-[#D4A94D]",
   };
 
   const content = (

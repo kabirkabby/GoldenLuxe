@@ -47,7 +47,7 @@ export default function RootLayout({
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,400i,500,500i,700,700i&display=swap"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#f1eee6] text-[#171411] font-sans selection:bg-[#171411] selection:text-[#debf85]">
+      <body className="min-h-full flex flex-col bg-[#F2E9D8] text-[#292725] font-sans selection:bg-[#243D35] selection:text-[#D4A94D]">
         <MotionProvider>
           <OryviaNavbar />
           <main className="flex-1">{children}</main>

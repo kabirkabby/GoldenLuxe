@@ -55,8 +55,8 @@ export function SplitFlapStat({
 
   const tileClasses =
     variant === "on-dark"
-      ? "bg-[#26211b] border border-[#debf85]/20 text-[#faf8f3]"
-      : "bg-[#171411] text-[#faf8f3] shadow-sm";
+      ? "bg-[#292725] border border-[#D4A94D]/25 text-white"
+      : "bg-[#243D35] text-white shadow-sm";
 
   const fontSizeClass =
     size === "lg"
@@ -83,10 +83,10 @@ export function SplitFlapStat({
       </div>
 
       <div className="mt-3.5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em]">
-        <span className="w-1.5 h-1.5 rounded-full bg-gold-gradient" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D4A94D]" />
         <span
           className={
-            variant === "on-dark" ? "text-[#faf8f3]/75" : "text-[#665c58]"
+            variant === "on-dark" ? "text-[#F2E9D8]/80" : "text-[#5C5751]"
           }
         >
           {label}

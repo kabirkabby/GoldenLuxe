@@ -40,12 +40,12 @@ export function FlightArc({
       {/* Origin Dot */}
       <div className="absolute left-[9%] top-[64%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
         <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#debf85]/45" />
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#debf85]/35 border border-[#debf85]/70 items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#faf8f3]" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4A94D]/45" />
+          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#D4A94D]/35 border border-[#D4A94D]/75 items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F2E9D8]" />
           </span>
         </span>
-        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#faf8f3]/90">
+        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#F2E9D8]/90">
           {fromLabel}
         </span>
       </div>
@@ -53,18 +53,18 @@ export function FlightArc({
       {/* Destination Dot */}
       <div className="absolute left-[89%] top-[60%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
         <span className="relative flex h-5 w-5 items-center justify-center">
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#debf85]/35 border border-[#debf85]/70 items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#faf8f3]" />
+          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#D4A94D]/35 border border-[#D4A94D]/75 items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F2E9D8]" />
           </span>
         </span>
-        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#faf8f3]/90">
+        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#F2E9D8]/90">
           {toLabel}
         </span>
       </div>
 
-      {/* Animated Golden Gradient Plane Pin */}
+      {/* Animated Temple Gold Plane Pin */}
       <motion.div
-        className="absolute w-8 h-8 rounded-full bg-gold-gradient text-[#faf8f3] flex items-center justify-center shadow-[0_6px_18px_rgba(97,73,41,0.5)] -translate-x-1/2 -translate-y-1/2"
+        className="absolute w-8 h-8 rounded-full bg-[#D4A94D] text-[#292725] flex items-center justify-center shadow-[0_6px_18px_rgba(212,169,77,0.45)] -translate-x-1/2 -translate-y-1/2"
         initial={{ left: "16%", top: "55%", rotate: -14 }}
         animate={{
           left: ["16%", "46%", "76%", "16%"],

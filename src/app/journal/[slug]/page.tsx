@@ -24,14 +24,14 @@ async function JournalArticleContent({
   }
 
   return (
-    <article className="bg-[#f1eee6] text-[#171411] pt-32 sm:pt-36 pb-20">
+    <article className="bg-[#F2E9D8] text-[#292725] pt-32 sm:pt-36 pb-20">
       <div className="max-w-[780px] mx-auto px-5 sm:px-8 space-y-8">
         <div>
           <AccentLink href="/journal">Back to the Journal</AccentLink>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665e54]">
-          <Clock className="w-3.5 h-3.5 text-[#9b7746]" />
+        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70">
+          <Clock className="w-3.5 h-3.5 text-[#D4A94D]" />
           <span>
             {post.category} · {post.readTime}
           </span>
@@ -41,17 +41,17 @@ async function JournalArticleContent({
           {post.title}
         </h1>
 
-        <p className="text-[18px] sm:text-[20px] text-[#665e54] leading-[1.5]">
+        <p className="text-[18px] sm:text-[20px] text-[#292725]/70 leading-[1.5]">
           {post.excerpt}
         </p>
 
-        <div className="flex items-center gap-4 pt-2 border-t border-[#171411]/12 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665e54]">
-          <span className="text-[#614929] font-medium">{post.author}</span>
+        <div className="flex items-center gap-4 pt-2 border-t border-[#292725]/12 font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70">
+          <span className="text-[#8D3038] font-medium">{post.author}</span>
           <span>·</span>
           <span>{post.date}</span>
         </div>
 
-        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#171411] shadow-lg">
+        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#243D35] shadow-lg">
           <Image
             src={post.image}
             alt={post.title}
@@ -62,17 +62,17 @@ async function JournalArticleContent({
           />
         </div>
 
-        <p className="text-[18px] sm:text-[20px] font-medium leading-[1.55] text-[#171411]">
+        <p className="text-[18px] sm:text-[20px] font-medium leading-[1.55] text-[#292725]">
           {post.intro}
         </p>
 
         <div className="space-y-9 pt-4">
           {post.sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#614929]">
+              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#8D3038]">
                 {section.heading}
               </h2>
-              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.7]">
+              <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.7]">
                 {section.body}
               </p>
             </section>
@@ -89,7 +89,7 @@ export default function JournalArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f1eee6]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F2E9D8]" />}>
       <JournalArticleContent params={params} />
     </Suspense>
   );

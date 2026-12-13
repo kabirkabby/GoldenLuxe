@@ -19,9 +19,9 @@ export function FilmShowcaseSection() {
             plain="See where"
             italic="our journeys take you."
             as="h2"
-            className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
+            className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
           />
-          <p className="mt-4 text-[17px] sm:text-[18px] text-[#665e54] leading-[1.55]">
+          <p className="mt-4 text-[17px] sm:text-[18px] text-[#292725]/70 leading-[1.55]">
             Whether it is your very first glimpse of the Golden Temple or a
             warm evening at our family table, every moment is unhurried and
             deeply personal.
@@ -34,7 +34,7 @@ export function FilmShowcaseSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-12 h-[380px] sm:h-[560px] lg:h-[640px] w-full rounded-[26px] overflow-hidden bg-[#171411] shadow-[0_24px_60px_rgba(23,20,17,0.18)] group cursor-pointer"
+          className="relative mt-12 h-[380px] sm:h-[560px] lg:h-[640px] w-full rounded-[26px] overflow-hidden bg-[#243D35] shadow-[0_24px_60px_rgba(41,39,37,0.18)] group cursor-pointer"
           onClick={() => setFilmOpen(true)}
           role="button"
           tabIndex={0}
@@ -57,7 +57,7 @@ export function FilmShowcaseSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(23,20,17,0.16) 0%, rgba(23,20,17,0.28) 60%, rgba(23,20,17,0.78) 100%)",
+                "linear-gradient(180deg, rgba(41,39,37,0.16) 0%, rgba(41,39,37,0.28) 60%, rgba(36,61,53,0.82) 100%)",
             }}
           />
 
@@ -74,24 +74,24 @@ export function FilmShowcaseSection() {
           </div>
 
           {/* Bottom Left Stat HUD */}
-          <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 max-w-[280px] rounded-[18px] bg-[#171411]/60 backdrop-blur-xl border border-[#debf85]/25 p-4 sm:p-5 text-[#faf8f3]">
-            <div className="font-led text-[40px] sm:text-[52px] leading-none text-[#debf85]">
+          <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 max-w-[280px] rounded-[18px] bg-[#243D35]/80 backdrop-blur-xl border border-[#D4A94D]/35 p-4 sm:p-5 text-[#F2E9D8]">
+            <div className="font-led text-[40px] sm:text-[52px] leading-none text-[#D4A94D]">
               500+
             </div>
-            <p className="mt-2 text-[13px] sm:text-[14px] text-[#faf8f3]/85 leading-[1.45]">
+            <p className="mt-2 text-[13px] sm:text-[14px] text-[#F2E9D8]/85 leading-[1.45]">
               international & NRI guests welcomed across Amritsar with 5-star care.
             </p>
           </div>
 
           {/* Bottom Right Metadata */}
-          <div className="hidden sm:flex items-center gap-2 absolute bottom-7 right-7 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/90">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold-gradient" />
+          <div className="hidden sm:flex items-center gap-2 absolute bottom-7 right-7 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#F2E9D8]/90">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A94D]" />
             <span>GOLDEN TEMPLE → WAGAH → KUCH KHAAS</span>
           </div>
         </motion.div>
 
         {/* Closing Editorial Quote */}
-        <p className="mt-10 text-center font-editorial text-[26px] sm:text-[32px] text-[#614929]">
+        <p className="mt-10 text-center font-editorial text-[26px] sm:text-[32px] text-[#8D3038]">
           Some places are better experienced than explained.
         </p>
       </div>
@@ -103,7 +103,7 @@ export function FilmShowcaseSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#171411]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#292725]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             onClick={() => setFilmOpen(false)}
           >
             <motion.div
@@ -112,30 +112,30 @@ export function FilmShowcaseSection() {
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-[26px] bg-[#171411] border border-[#debf85]/25 overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full rounded-[26px] bg-[#243D35] border border-[#D4A94D]/30 overflow-hidden shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setFilmOpen(false)}
                 aria-label="Close preview modal"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#171411]/70 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#292725]/70 text-[#F2E9D8] hover:bg-[#D4A94D] hover:text-[#292725] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <div className="relative h-[280px] sm:h-[440px]">
                 <Image
-                  src="/images/hero/golden-temple-arch.jpg"
+                  src="/images/hero/golden-temple-sunset-hd.jpg"
                   alt="Golden Luxe Tours Amritsar"
                   fill
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#243D35] via-[#243D35]/30 to-transparent" />
               </div>
 
-              <div className="p-6 sm:p-9 text-[#faf8f3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="p-6 sm:p-9 text-[#F2E9D8] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#debf85]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D4A94D]">
                     SHORT FILM COMING SOON
                   </span>
                   <h3 className="mt-1.5 text-[24px] sm:text-[28px] font-medium tracking-[-0.02em]">

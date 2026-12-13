@@ -61,8 +61,8 @@ export const HERO_CONTENT = {
   slides: [
     {
       id: "golden-temple",
-      image: "/images/hero/golden-temple-arch.jpg",
-      alt: "Sri Harmandir Sahib (Golden Temple) framed through historic archway",
+      image: "/images/hero/golden-temple-sunset-hd.jpg",
+      alt: "Sri Harmandir Sahib (Golden Temple) reflecting in the sacred sarovar at sunset",
       tag: "Sri Harmandir Sahib • Amritsar",
     },
     {

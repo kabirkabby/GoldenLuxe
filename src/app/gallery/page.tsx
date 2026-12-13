@@ -33,27 +33,27 @@ export default function GalleryPage() {
       : GOLDEN_LUXE_GALLERY.filter((item) => item.category === filter);
 
   return (
-    <div className="bg-[#f1eee6] text-[#171411]">
+    <div className="bg-[#F2E9D8] text-[#292725]">
       {/* Dark Obsidian Rounded Hero */}
       <section className="p-2.5 sm:p-4">
-        <div className="rounded-[28px] bg-[#171411] text-[#faf8f3] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
+        <div className="rounded-[28px] bg-[#243D35] text-[#F2E9D8] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
           <div className="max-w-[1120px] mx-auto space-y-6">
             <BlurRevealText
               plain="Moments worth"
               italic="keeping."
               as="h1"
               immediate
-              italicClassName="text-[#debf85]"
-              className="text-[44px] sm:text-[66px] lg:text-[78px] font-medium leading-[1.02] tracking-[-0.045em] text-[#faf8f3]"
+              italicClassName="text-[#D4A94D]"
+              className="text-[44px] sm:text-[66px] lg:text-[78px] font-medium leading-[1.02] tracking-[-0.045em] text-[#F2E9D8]"
             />
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <p className="text-[16px] sm:text-[18px] text-[#faf8f3]/78 max-w-md leading-[1.55]">
+              <p className="text-[16px] sm:text-[18px] text-[#F2E9D8]/78 max-w-md leading-[1.55]">
                 Sacred dawn reflections, Kuch Khaas family feasts, old-city
                 culinary lanes, and warm guest moments across Amritsar.
               </p>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#faf8f3]/10 border border-[#debf85]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#faf8f3] w-fit shrink-0">
-                <Compass className="w-3.5 h-3.5 text-[#debf85]" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F2E9D8]/10 border border-[#D4A94D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F2E9D8] w-fit shrink-0">
+                <Compass className="w-3.5 h-3.5 text-[#D4A94D]" />
                 <span>GOLDEN LUXE / GALLERY</span>
               </span>
             </div>
@@ -74,15 +74,15 @@ export default function GalleryPage() {
                   onClick={() => setFilter(cat)}
                   className={`relative px-4 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[#faf8f3]"
-                      : "text-[#665e54] hover:text-[#171411] bg-white border border-[#171411]/12"
+                      ? "text-[#F2E9D8]"
+                      : "text-[#292725]/70 hover:text-[#292725] bg-white border border-[#292725]/12"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="galleryFilterPill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#171411]"
+                      className="absolute inset-0 rounded-full bg-[#243D35]"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -110,7 +110,7 @@ export default function GalleryPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4 }}
                   onClick={() => setActivePhoto(item)}
-                  className={`relative break-inside-avoid rounded-[20px] overflow-hidden bg-[#171411] group cursor-pointer shadow-sm hover:shadow-xl transition-shadow ${heightClass}`}
+                  className={`relative break-inside-avoid rounded-[20px] overflow-hidden bg-[#243D35] group cursor-pointer shadow-sm hover:shadow-xl transition-shadow ${heightClass}`}
                 >
                   <Image
                     src={item.image}
@@ -123,17 +123,17 @@ export default function GalleryPage() {
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(23,20,17,0.08) 40%, rgba(23,20,17,0.75) 100%)",
+                        "linear-gradient(180deg, rgba(36,61,53,0.08) 40%, rgba(36,61,53,0.75) 100%)",
                     }}
                   />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#171411]/60 backdrop-blur-md border border-[#debf85]/25 font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]">
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#243D35]/60 backdrop-blur-md border border-[#D4A94D]/25 font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]">
                     {item.category}
                   </span>
-                  <div className="absolute bottom-4 left-4 right-4 text-[#faf8f3]">
+                  <div className="absolute bottom-4 left-4 right-4 text-[#F2E9D8]">
                     <div className="text-[17px] font-medium leading-tight">
                       {item.title}
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#faf8f3]/75 mt-1">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#F2E9D8]/75 mt-1">
                       {item.location}
                     </div>
                   </div>
@@ -152,20 +152,20 @@ export default function GalleryPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-50 bg-[#171411]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#243D35]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-[24px] overflow-hidden bg-[#171411] shadow-2xl"
+              className="relative max-w-4xl w-full rounded-[24px] overflow-hidden bg-[#243D35] shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close photo preview"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#171411]/70 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#243D35]/70 text-[#F2E9D8] hover:bg-[#D4A94D] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -177,14 +177,14 @@ export default function GalleryPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="p-5 sm:p-6 flex items-center justify-between text-[#faf8f3]">
+              <div className="p-5 sm:p-6 flex items-center justify-between text-[#F2E9D8]">
                 <div>
                   <h3 className="text-[20px] font-medium">{activePhoto.title}</h3>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#debf85] mt-0.5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#D4A94D] mt-0.5">
                     {activePhoto.location}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#faf8f3]/75">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#F2E9D8]/75">
                   {activePhoto.category}
                 </span>
               </div>

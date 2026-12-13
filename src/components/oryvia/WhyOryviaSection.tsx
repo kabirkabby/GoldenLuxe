@@ -77,10 +77,10 @@ export function WhyOryviaSection() {
               plain="Why people travel with"
               italic="Golden Luxe Tours."
               as="h2"
-              className="text-[38px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
+              className="text-[38px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
             />
 
-            <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.55] max-w-sm">
+            <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55] max-w-sm">
               Welcoming over 500 international travelers and first-time visitors
               from the UK, USA, Canada, and Australia like family.
             </p>
@@ -93,7 +93,7 @@ export function WhyOryviaSection() {
           </div>
 
           {/* Right 01–06 Promise Rows */}
-          <div className="lg:col-span-7 divide-y divide-[#171411]/12 border-y border-[#171411]/12">
+          <div className="lg:col-span-7 divide-y divide-[#292725]/12 border-y border-[#292725]/12">
             {GOLDEN_LUXE_PROMISES.map((item, idx) => {
               const isActive = activeIndex === idx;
               const Icon = item.icon;
@@ -111,7 +111,7 @@ export function WhyOryviaSection() {
                 >
                   <span
                     className={`font-mono text-[11px] font-medium tracking-[0.08em] transition-colors ${
-                      isActive ? "text-[#9b7746]" : "text-[#9e9589]"
+                      isActive ? "text-[#8D3038]" : "text-[#292725]/45"
                     }`}
                   >
                     {item.number}
@@ -120,18 +120,18 @@ export function WhyOryviaSection() {
                   <span
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                       isActive
-                        ? "bg-[#ede3cf] text-[#614929]"
-                        : "bg-white text-[#171411] border border-[#171411]/8 group-hover:bg-[#ede3cf]"
+                        ? "bg-[#243D35] text-[#D4A94D]"
+                        : "bg-white text-[#292725] border border-[#292725]/10 group-hover:bg-[#243D35] group-hover:text-[#D4A94D]"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </span>
 
                   <div>
-                    <h3 className="text-[20px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.3]">
+                    <h3 className="text-[20px] font-medium text-[#292725] tracking-[-0.015em] leading-[1.3]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[15px] text-[#665e54] leading-[1.5]">
+                    <p className="mt-1 text-[15px] text-[#292725]/70 leading-[1.5]">
                       {item.description}
                     </p>
                   </div>
