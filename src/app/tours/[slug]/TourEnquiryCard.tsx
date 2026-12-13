@@ -49,33 +49,45 @@ Hello! I would like to inquire about availability and a custom quote for this to
     setSent(true);
   };
 
-  const renderFormBody = () =>
+  const renderFormBody = (lightPopup = false) =>
     sent ? (
       <div className="py-5 text-center space-y-3">
         <span className="w-11 h-11 rounded-full bg-[#DAB46D] text-[#171411] mx-auto flex items-center justify-center">
           <Check className="w-5 h-5" />
         </span>
-        <p className="text-[16px] font-medium">Inquiry Ready on WhatsApp</p>
-        <p className="text-[13px] text-[#FDFBF9]/75">
+        <p className={`text-[16px] font-medium ${lightPopup ? "text-[#171411]" : ""}`}>
+          Inquiry Ready on WhatsApp
+        </p>
+        <p className={`text-[13px] ${lightPopup ? "text-[#171411]/70" : "text-[#FDFBF9]/75"}`}>
           Our Amritsar concierge will respond promptly with your customized
           private quote.
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D] underline cursor-pointer"
+          className={`font-mono text-[10px] uppercase tracking-[0.08em] underline cursor-pointer ${
+            lightPopup ? "text-[#620003]" : "text-[#DAB46D]"
+          }`}
         >
           Send another inquiry
         </button>
       </div>
     ) : (
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#DAB46D]">
+        <div
+          className={`font-mono text-[10px] uppercase tracking-[0.1em] ${
+            lightPopup ? "text-[#9C752A]" : "text-[#DAB46D]"
+          }`}
+        >
           QUICK CONCIERGE ENQUIRY
         </div>
 
         <div>
-          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+          <label
+            className={`block font-mono text-[10px] uppercase tracking-[0.08em] mb-1.5 ${
+              lightPopup ? "text-[#171411]/70" : "text-[#FDFBF9]/75"
+            }`}
+          >
             Name
           </label>
           <input
@@ -84,12 +96,20 @@ Hello! I would like to inquire about availability and a custom quote for this to
             placeholder="Your full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+            className={`w-full bg-white px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:outline-none ${
+              lightPopup
+                ? "rounded-lg border border-[#171411]/20 focus:border-[#171411]"
+                : "rounded-xl border border-white/80 focus:border-[#DAB46D]"
+            }`}
           />
         </div>
 
         <div>
-          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+          <label
+            className={`block font-mono text-[10px] uppercase tracking-[0.08em] mb-1.5 ${
+              lightPopup ? "text-[#171411]/70" : "text-[#FDFBF9]/75"
+            }`}
+          >
             Phone Number
           </label>
           <input
@@ -98,12 +118,20 @@ Hello! I would like to inquire about availability and a custom quote for this to
             placeholder="+91 / +44 / +1..."
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+            className={`w-full bg-white px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:outline-none ${
+              lightPopup
+                ? "rounded-lg border border-[#171411]/20 focus:border-[#171411]"
+                : "rounded-xl border border-white/80 focus:border-[#DAB46D]"
+            }`}
           />
         </div>
 
         <div>
-          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+          <label
+            className={`block font-mono text-[10px] uppercase tracking-[0.08em] mb-1.5 ${
+              lightPopup ? "text-[#171411]/70" : "text-[#FDFBF9]/75"
+            }`}
+          >
             Email Address
           </label>
           <input
@@ -112,18 +140,36 @@ Hello! I would like to inquire about availability and a custom quote for this to
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+            className={`w-full bg-white px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:outline-none ${
+              lightPopup
+                ? "rounded-lg border border-[#171411]/20 focus:border-[#171411]"
+                : "rounded-xl border border-white/80 focus:border-[#DAB46D]"
+            }`}
           />
         </div>
 
         <button
           type="submit"
-          className="w-full mt-2 inline-flex items-center justify-between gap-3 rounded-2xl bg-[#DAB46D] hover:bg-[#c8a258] text-[#171411] pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group"
+          className={`w-full mt-2 inline-flex items-center justify-between gap-3 pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group ${
+            lightPopup
+              ? "rounded-xl bg-[#171411] hover:bg-[#620003] text-white"
+              : "rounded-2xl bg-[#DAB46D] hover:bg-[#c8a258] text-[#171411]"
+          }`}
         >
           <span>Inquire via WhatsApp</span>
           <span className="flex items-center gap-2.5">
-            <span className="h-6 border-l border-dashed border-[#171411]/25" />
-            <span className="w-9 h-9 rounded-xl bg-[#620003] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
+            <span
+              className={`h-6 border-l border-dashed ${
+                lightPopup ? "border-white/25" : "border-[#171411]/25"
+              }`}
+            />
+            <span
+              className={`w-9 h-9 flex items-center justify-center group-hover:scale-105 transition-transform ${
+                lightPopup
+                  ? "rounded-lg bg-white/10 text-[#25D366]"
+                  : "rounded-xl bg-[#620003] text-[#25D366]"
+              }`}
+            >
               <WhatsAppIconSvg className="w-4 h-4" />
             </span>
           </span>
@@ -171,30 +217,30 @@ Hello! I would like to inquire about availability and a custom quote for this to
         </div>
 
         <div className="border-t border-dashed border-[#DAB46D]/22 pt-4">
-          {renderFormBody()}
+          {renderFormBody(false)}
         </div>
       </div>
 
-      {/* Mobile Floating Bottom Enquire Now Bar */}
-      <div className="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#0B0B0B]/95 backdrop-blur-xl border border-[#DAB46D]/40 px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+      {/* Mobile Floating Bottom Enquire Now Bar (White + Black Text) */}
+      <div className="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-xl bg-white border border-[#171411]/12 px-4 py-2.5 shadow-[0_12px_36px_rgba(23,20,17,0.16)] flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#171411]/65">
             {code} · {durationLabel}
           </div>
-          <div className="text-[13px] font-medium text-[#FDFBF9] truncate">
+          <div className="text-[13px] font-medium text-[#171411] truncate">
             {tourTitle}
           </div>
         </div>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="shrink-0 rounded-xl bg-[#DAB46D] text-[#171411] font-medium text-[13.5px] px-4 py-2 shadow-md active:scale-95 transition-transform cursor-pointer"
+          className="shrink-0 rounded-lg bg-[#171411] text-white font-medium text-[13px] px-4 py-2 active:scale-95 transition-transform cursor-pointer"
         >
           Enquire Now
         </button>
       </div>
 
-      {/* Mobile Enquire Popup Modal */}
+      {/* Mobile White Enquire Popup Modal (Reduced Border Radius) */}
       <AnimatePresence>
         {modalOpen && (
           <motion.div
@@ -210,27 +256,27 @@ Hello! I would like to inquire about availability and a custom quote for this to
               exit={{ opacity: 0, y: 24, scale: 0.96 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-[24px] bg-[#620003] text-[#FDFBF9] p-6 shadow-2xl border border-[#DAB46D]/35 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-md rounded-xl bg-white text-[#171411] p-5 shadow-2xl border border-[#171411]/12 max-h-[90vh] overflow-y-auto"
             >
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close enquiry form"
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/35 text-[#FDFBF9] flex items-center justify-center cursor-pointer"
+                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#171411]/8 text-[#171411] hover:bg-[#171411]/15 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <div className="mb-4 pr-8">
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#DAB46D]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#9C752A]">
                   {code} · {durationLabel}
                 </span>
-                <h3 className="mt-1 text-[18px] font-medium text-[#FDFBF9] leading-snug">
+                <h3 className="mt-1 text-[18px] font-medium text-[#171411] leading-snug">
                   {tourTitle}
                 </h3>
               </div>
 
-              {renderFormBody()}
+              {renderFormBody(true)}
             </motion.div>
           </motion.div>
         )}

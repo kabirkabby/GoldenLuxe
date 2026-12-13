@@ -449,7 +449,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 3 Interactive Taped Polaroid Cards (Hover-reactive & Touch-draggable) */}
+            {/* 3 Taped Polaroid Cards */}
             <motion.div
               style={{ y: polaroidParallax }}
               className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6"
@@ -457,27 +457,11 @@ export default function HomePage() {
               {EXPERIENCE_POLAROIDS.map((card, idx) => (
                 <motion.div
                   key={card.number}
-                  drag
-                  dragSnapToOrigin
-                  dragElastic={0.42}
-                  dragTransition={{ bounceStiffness: 220, bounceDamping: 18 }}
                   initial={{ opacity: 0, y: 36, rotate: card.rotation }}
                   whileInView={{
                     opacity: 1,
                     y: card.offsetY,
                     rotate: card.rotation,
-                  }}
-                  whileHover={{
-                    rotate: idx % 2 === 0 ? 1.8 : -1.8,
-                    x: idx === 0 ? -8 : idx === 2 ? 8 : 0,
-                    scale: 1.03,
-                    zIndex: 20,
-                    transition: { type: "spring", stiffness: 260, damping: 18 },
-                  }}
-                  whileDrag={{
-                    scale: 1.05,
-                    rotate: 0,
-                    zIndex: 30,
                   }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
@@ -485,7 +469,7 @@ export default function HomePage() {
                     delay: idx * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full cursor-grab active:cursor-grabbing select-none"
+                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
                 >
                   <div
                     className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20 pointer-events-none"
@@ -497,9 +481,8 @@ export default function HomePage() {
                       src={card.image}
                       alt={card.title}
                       fill
-                      draggable={false}
                       sizes="(max-width: 768px) 90vw, 330px"
-                      className="object-cover pointer-events-none"
+                      className="object-cover"
                     />
                   </div>
 
