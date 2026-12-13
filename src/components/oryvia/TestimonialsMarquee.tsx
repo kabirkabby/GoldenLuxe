@@ -30,15 +30,15 @@ export function TestimonialsSection() {
           plain="Loved by NRIs &"
           italic="discerning visitors."
           as="h2"
-          className="text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+          className="text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
         />
-        <p className="mt-4 text-[17px] sm:text-[19px] text-[#292725]/70 tracking-[-0.01em] max-w-xl mx-auto">
+        <p className="mt-4 text-[17px] sm:text-[19px] text-[#171411]/70 tracking-[-0.01em] max-w-xl mx-auto">
           From first-time visitors from overseas to multi-generation NRI families,
           here is how it feels to explore Amritsar with a friend by your side.
         </p>
 
         {/* Split-Flap Stats Row */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-[#292725]/16">
+        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-[#171411]/16">
           {TRUST_STATS.map((stat) => (
             <div key={stat.label} className="lg:px-4">
               <SplitFlapStat value={stat.value} label={stat.label} />
@@ -59,7 +59,7 @@ export function TestimonialsSection() {
               {GOLDEN_LUXE_TESTIMONIALS.map((t, idx) => (
                 <article
                   key={`${dup}-${t.name}`}
-                  className="w-[340px] sm:w-[540px] rounded-[22px] bg-white p-6 sm:p-7 border border-[#292725]/8 shadow-[0_10px_34px_rgba(41,39,37,0.05)] grid grid-cols-1 sm:grid-cols-12 gap-5 shrink-0"
+                  className="w-[340px] sm:w-[540px] rounded-[22px] bg-white p-6 sm:p-7 border border-[#171411]/8 shadow-[0_10px_34px_rgba(23,20,17,0.05)] grid grid-cols-1 sm:grid-cols-12 gap-5 shrink-0"
                 >
                   {/* Left Quote */}
                   <div className="sm:col-span-7 flex flex-col justify-between gap-5">
@@ -67,7 +67,7 @@ export function TestimonialsSection() {
                       <svg
                         viewBox="0 0 32 24"
                         fill="none"
-                        className="w-7 h-5 text-[#D4A94D] mb-3"
+                        className="w-7 h-5 text-[#DAB46D] mb-3"
                         aria-hidden="true"
                       >
                         <path
@@ -76,12 +76,12 @@ export function TestimonialsSection() {
                           strokeWidth="1.4"
                         />
                       </svg>
-                      <p className="text-[15px] sm:text-[17px] font-medium text-[#292725] tracking-[-0.015em] leading-[1.4]">
+                      <p className="text-[15px] sm:text-[17px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.4]">
                         {t.quote}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-1 text-[#D4A94D]">
+                    <div className="flex items-center gap-1 text-[#DAB46D]">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
@@ -89,16 +89,16 @@ export function TestimonialsSection() {
                   </div>
 
                   {/* Right Postcard Stamp & Address */}
-                  <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#292725]/16 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
+                  <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#171411]/16 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="w-12 h-12 rounded-full border border-[#8D3038]/45 flex flex-col items-center justify-center -rotate-12 text-[#8D3038] font-mono text-[8px] leading-tight shrink-0">
+                      <div className="w-12 h-12 rounded-full border border-[#950005]/45 flex flex-col items-center justify-center -rotate-12 text-[#950005] font-mono text-[8px] leading-tight shrink-0">
                         <span>AMRITSAR</span>
-                        <span className="border-t border-[#8D3038]/35 pt-0.5 mt-0.5">
+                        <span className="border-t border-[#950005]/35 pt-0.5 mt-0.5">
                           2026
                         </span>
                       </div>
 
-                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#F2E9D8] p-1 border border-dashed border-[#292725]/20 shadow-xs rotate-2 shrink-0">
+                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#FAF5F2] p-1 border border-dashed border-[#171411]/20 shadow-xs rotate-2 shrink-0">
                         <div className="relative w-full h-full overflow-hidden rounded-[2px]">
                           <Image
                             src={AVATAR_MAP[idx % AVATAR_MAP.length]}
@@ -111,14 +111,14 @@ export function TestimonialsSection() {
                       </div>
                     </div>
 
-                    <div className="divide-y divide-[#292725]/12 text-left">
-                      <div className="pb-1.5 text-[14px] font-medium text-[#292725]">
+                    <div className="divide-y divide-[#171411]/12 text-left">
+                      <div className="pb-1.5 text-[14px] font-medium text-[#171411]">
                         {t.name}
                       </div>
-                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#8D3038]">
+                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#950005]">
                         {t.date}
                       </div>
-                      <div className="pt-1.5 text-[11px] text-[#292725]/65 leading-snug">
+                      <div className="pt-1.5 text-[11px] text-[#171411]/65 leading-snug">
                         {t.location}
                       </div>
                     </div>
@@ -135,7 +135,7 @@ export function TestimonialsSection() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume guest stories" : "Pause guest stories"}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#292725]/12 font-mono text-[10px] uppercase tracking-[0.08em] text-[#292725]/70 hover:text-[#292725] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#171411]/12 font-mono text-[10px] uppercase tracking-[0.08em] text-[#171411]/70 hover:text-[#171411] cursor-pointer"
           >
             {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
             <span>{paused ? "Play" : "Pause"}</span>

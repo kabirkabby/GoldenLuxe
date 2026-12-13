@@ -34,7 +34,7 @@ export function WavyRoute() {
         <path
           d="M 0 150 C 140 150 170 60 300 70 S 470 190 600 150 S 760 40 900 70 S 1100 170 1200 120"
           fill="none"
-          stroke="rgba(36, 61, 53, 0.22)"
+          stroke="rgba(149, 0, 5, 0.22)"
           strokeWidth="1.5"
           strokeDasharray="3 8"
           strokeLinecap="round"
@@ -44,7 +44,7 @@ export function WavyRoute() {
         <motion.path
           d="M 0 150 C 140 150 170 60 300 70 S 470 190 600 150 S 760 40 900 70 S 1100 170 1200 120"
           fill="none"
-          stroke="rgba(212, 169, 77, 0.72)"
+          stroke="rgba(218, 180, 109, 0.72)"
           strokeWidth="2.2"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -63,11 +63,11 @@ export function WavyRoute() {
           style={{ left: pin.left, top: pin.top }}
           className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
         >
-          <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#243D35]/15 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
-            <span className="text-[#8D3038] mr-1.5">{pin.number}</span>
-            <span className="text-[#292725]">{pin.label}</span>
+          <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#950005]/15 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
+            <span className="text-[#950005] mr-1.5">{pin.number}</span>
+            <span className="text-[#171411]">{pin.label}</span>
           </span>
-          <span className="w-6 h-6 rounded-full bg-[#D4A94D] text-[#292725] flex items-center justify-center shadow-sm">
+          <span className="w-6 h-6 rounded-full bg-[#DAB46D] text-[#171411] flex items-center justify-center shadow-sm">
             <MapPin className="w-3.5 h-3.5" />
           </span>
         </motion.div>

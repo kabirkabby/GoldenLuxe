@@ -14,19 +14,19 @@
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-led: "LED Dot-Matrix", var(--font-geist-mono), monospace;
 
-  --color-cream: #F2E9D8;
+  --color-cream: #FAF5F2;
   --color-paper: #FFFFFF;
-  --color-gold: #D4A94D;
-  --color-maroon: #8D3038;
-  --color-deep-green: #243D35;
-  --color-charcoal: #292725;
+  --color-gold: #DAB46D;
+  --color-maroon: #950005;
+  --color-deep-green: #950005;
+  --color-charcoal: #171411;
   --color-taupe: #5C5751;
   --color-stone: #8F887F;
 }
 
 :root {
-  --background: #F2E9D8;
-  --foreground: #292725;
+  --background: #FAF5F2;
+  --foreground: #171411;
 }
 
 html {
@@ -54,11 +54,11 @@ body {
 
 /* Temple Gold helpers */
 .text-temple-gold {
-  color: #D4A94D;
+  color: #DAB46D;
 }
 
 .bg-temple-gold {
-  background-color: #D4A94D;
+  background-color: #DAB46D;
 }
 
 /* Marquee infinite scroll */
@@ -127,7 +127,7 @@ body {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: rgba(41, 39, 37, 0.2);
+  background: rgba(23, 20, 17, 0.2);
 }
 
 .accent-underline::after {
@@ -137,7 +137,7 @@ body {
   left: 0;
   width: 26%;
   height: 1.5px;
-  background: #D4A94D;
+  background: #DAB46D;
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -147,9 +147,9 @@ body {
 
 /* Masking tape strip for Polaroids */
 .polaroid-tape {
-  background: rgba(212, 169, 77, 0.52);
+  background: rgba(218, 180, 109, 0.52);
   backdrop-filter: blur(4px);
-  box-shadow: 0 2px 6px rgba(41, 39, 37, 0.16);
+  box-shadow: 0 2px 6px rgba(23, 20, 17, 0.16);
 }
 
 /* Custom scrollbar */
@@ -159,14 +159,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F2E9D8;
+  background: #FAF5F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4A94D;
+  background: #DAB46D;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #243D35;
+  background: #950005;
 }

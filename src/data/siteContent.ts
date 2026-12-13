@@ -60,22 +60,10 @@ export const HERO_CONTENT = {
   ],
   slides: [
     {
-      id: "golden-temple",
-      image: "/images/hero/golden-temple-sunset-hd.jpg",
-      alt: "Sri Harmandir Sahib (Golden Temple) reflecting in the sacred sarovar at sunset",
+      id: "golden-temple-guests",
+      image: "/images/hero/golden-temple-guests-banner.jpg",
+      alt: "International guests gathered warmly in front of the illuminated Golden Temple (Sri Harmandir Sahib) at night",
       tag: "Sri Harmandir Sahib • Amritsar",
-    },
-    {
-      id: "wagah-border",
-      image: "/images/hero/wagah-border-soldiers.jpg",
-      alt: "Wagah Border Beating Retreat ceremony with marching soldiers",
-      tag: "Attari-Wagah Border • VIP Coordination",
-    },
-    {
-      id: "punjabi-feast",
-      image: "/images/hero/punjabi-royal-thali.jpg",
-      alt: "Authentic Punjabi Royal Thali and Kulcha culinary heritage",
-      tag: "Heritage Dining & Culinary Trails",
     },
   ] as HeroSlideData[],
 };

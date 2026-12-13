@@ -31,9 +31,9 @@ export function InteractiveCompass({
       <svg viewBox="0 0 240 240" className="w-full h-full" aria-hidden="true">
         <defs>
           <linearGradient id="goldCompassNeedle" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8D3038" />
-            <stop offset="50%" stopColor="#D4A94D" />
-            <stop offset="100%" stopColor="#F2E9D8" />
+            <stop offset="0%" stopColor="#950005" />
+            <stop offset="50%" stopColor="#DAB46D" />
+            <stop offset="100%" stopColor="#FAF5F2" />
           </linearGradient>
         </defs>
 
@@ -43,7 +43,7 @@ export function InteractiveCompass({
           cy="120"
           r="112"
           fill="rgba(255, 255, 255, 0.7)"
-          stroke="rgba(36, 61, 53, 0.18)"
+          stroke="rgba(149, 0, 5, 0.18)"
           strokeWidth="1"
         />
 
@@ -102,7 +102,7 @@ export function InteractiveCompass({
           x="120"
           y="33"
           textAnchor="middle"
-          fill="#D4A94D"
+          fill="#DAB46D"
           fontSize="11"
           fontWeight="700"
           style={{ fontFamily: "var(--font-mono)" }}
@@ -153,16 +153,16 @@ export function InteractiveCompass({
       >
         <defs>
           <linearGradient id="goldNeedleFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8D3038" />
-            <stop offset="50%" stopColor="#D4A94D" />
-            <stop offset="100%" stopColor="#F2E9D8" />
+            <stop offset="0%" stopColor="#950005" />
+            <stop offset="50%" stopColor="#DAB46D" />
+            <stop offset="100%" stopColor="#FAF5F2" />
           </linearGradient>
         </defs>
         <polygon points="120,115 170,120 120,125" fill="rgba(22, 13, 15, 0.08)" />
         <polygon points="120,115 70,120 120,125" fill="rgba(22, 13, 15, 0.08)" />
-        <polygon points="120,38 113,120 127,120" fill="#D4A94D" />
-        <polygon points="120,202 113,120 127,120" fill="#243D35" />
-        <circle cx="120" cy="120" r="7" fill="#ffffff" stroke="#243D35" strokeWidth="2.5" />
+        <polygon points="120,38 113,120 127,120" fill="#DAB46D" />
+        <polygon points="120,202 113,120 127,120" fill="#950005" />
+        <circle cx="120" cy="120" r="7" fill="#ffffff" stroke="#950005" strokeWidth="2.5" />
       </motion.svg>
     </div>
   );

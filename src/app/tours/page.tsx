@@ -25,28 +25,28 @@ export default function ToursPage() {
       : TOURS_DATA.filter((t) => t.category === selected);
 
   return (
-    <div className="bg-[#F2E9D8] text-[#292725]">
+    <div className="bg-[#FAF5F2] text-[#171411]">
       {/* Dark Obsidian Rounded Hero Banner */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative rounded-[28px] bg-[#243D35] text-[#F2E9D8] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18 overflow-hidden">
+        <div className="relative rounded-[28px] bg-[#950005] text-[#FAF5F2] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18 overflow-hidden">
           <div className="max-w-[1180px] mx-auto">
             <BlurRevealText
               plain="Private Amritsar tours crafted"
               italic="around your pace."
               as="h1"
               immediate
-              italicClassName="text-[#D4A94D]"
-              className="text-[40px] sm:text-[62px] lg:text-[74px] font-medium leading-[1.02] tracking-[-0.045em] text-[#F2E9D8] max-w-3xl"
+              italicClassName="text-[#DAB46D]"
+              className="text-[40px] sm:text-[62px] lg:text-[74px] font-medium leading-[1.02] tracking-[-0.045em] text-[#FAF5F2] max-w-3xl"
             />
 
             <div className="mt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <p className="text-[16px] sm:text-[18px] text-[#F2E9D8]/78 leading-[1.55] max-w-md">
+              <p className="text-[16px] sm:text-[18px] text-[#FAF5F2]/78 leading-[1.55] max-w-md">
                 From Golden Temple Amrit Vela darshans and Wagah Border VIP
                 coordination to sacred Gurudwara circuits and old-city food walks.
               </p>
 
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F2E9D8]/10 border border-[#D4A94D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F2E9D8]/90 w-fit">
-                <Compass className="w-3.5 h-3.5 text-[#D4A94D]" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5F2]/10 border border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FAF5F2]/90 w-fit">
+                <Compass className="w-3.5 h-3.5 text-[#DAB46D]" />
                 <span>GOLDEN LUXE / TOURS</span>
               </span>
             </div>
@@ -62,8 +62,8 @@ export default function ToursPage() {
               plain="Signature Amritsar"
               italic="itineraries."
               as="h2"
-              italicClassName="text-[#D4A94D]"
-              className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+              italicClassName="text-[#DAB46D]"
+              className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
             />
           </div>
 
@@ -78,15 +78,15 @@ export default function ToursPage() {
                   onClick={() => setSelected(tab)}
                   className={`relative px-4 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[#F2E9D8]"
-                      : "text-[#292725]/70 hover:text-[#292725] bg-white border border-[#292725]/12"
+                      ? "text-[#FAF5F2]"
+                      : "text-[#171411]/70 hover:text-[#171411] bg-white border border-[#171411]/12"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="tourFilterPill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#243D35]"
+                      className="absolute inset-0 rounded-full bg-[#950005]"
                     />
                   )}
                   <span className="relative z-10">{tab}</span>

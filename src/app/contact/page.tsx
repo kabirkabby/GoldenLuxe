@@ -39,7 +39,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
   };
 
   return (
-    <div className="bg-[#F2E9D8] text-[#292725] pt-32 sm:pt-40 pb-20">
+    <div className="bg-[#FAF5F2] text-[#171411] pt-32 sm:pt-40 pb-20">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column */}
@@ -48,29 +48,29 @@ Hello! I would like to plan a private journey in Amritsar.`;
               plain="Tell us how you want to travel."
               italic="We’ll craft the rest."
               as="h1"
-              className="text-[38px] sm:text-[50px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+              className="text-[38px] sm:text-[50px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
             />
 
-            <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55]">
+            <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55]">
               Visiting Amritsar for the first time, traveling with elderly
               parents, or reserving a seat at Kuch Khaas? Our local concierge
               is ready to help.
             </p>
 
             {/* Info Rows */}
-            <div className="pt-2 divide-y divide-[#292725]/12 border-y border-[#292725]/12">
+            <div className="pt-2 divide-y divide-[#171411]/12 border-y border-[#171411]/12">
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#F2E9D8] text-[#8D3038] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
                     EMAIL
                   </span>
                 </div>
                 <a
                   href="mailto:hello@goldenluxetours.com"
-                  className="text-[15px] sm:text-[16px] font-medium text-[#292725] border-b border-[#D4A94D] pb-0.5 hover:text-[#8D3038] transition-colors"
+                  className="text-[15px] sm:text-[16px] font-medium text-[#171411] border-b border-[#DAB46D] pb-0.5 hover:text-[#950005] transition-colors"
                 >
                   hello@goldenluxetours.com
                 </a>
@@ -78,28 +78,28 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#F2E9D8] text-[#8D3038] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
                     <Headphones className="w-4 h-4" />
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
                     ASSISTANCE
                   </span>
                 </div>
-                <span className="text-[15px] sm:text-[16px] font-medium text-[#292725]">
+                <span className="text-[15px] sm:text-[16px] font-medium text-[#171411]">
                   English & Punjabi • 24/7
                 </span>
               </div>
 
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#F2E9D8] text-[#8D3038] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
                     RESPONSE TIME
                   </span>
                 </div>
-                <span className="text-[15px] sm:text-[16px] font-medium text-[#292725]">
+                <span className="text-[15px] sm:text-[16px] font-medium text-[#171411]">
                   Within 24 hours
                 </span>
               </div>
@@ -107,7 +107,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
             {/* Bottom Photo with Rotating Seal */}
             <div className="relative pt-4">
-              <div className="relative h-56 w-full rounded-[22px] overflow-hidden bg-[#243D35] shadow-md">
+              <div className="relative h-56 w-full rounded-[22px] overflow-hidden bg-[#950005] shadow-md">
                 <Image
                   src="/images/tours/itinerary-06.jpg"
                   alt="Old City Amritsar Food & Heritage Walk"
@@ -128,23 +128,23 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-[24px] bg-white p-6 sm:p-10 border border-[#292725]/10 shadow-[0_14px_44px_rgba(36,61,53,0.06)]">
+            <div className="rounded-[24px] bg-white p-6 sm:p-10 border border-[#171411]/10 shadow-[0_14px_44px_rgba(149,0,5,0.06)]">
               {submitted ? (
                 <div className="py-12 text-center space-y-5">
-                  <span className="w-14 h-14 rounded-full bg-[#243D35] text-[#D4A94D] mx-auto flex items-center justify-center">
+                  <span className="w-14 h-14 rounded-full bg-[#950005] text-[#DAB46D] mx-auto flex items-center justify-center">
                     <Check className="w-6 h-6" />
                   </span>
                   <h2 className="text-[30px] font-medium tracking-[-0.03em]">
                     Concierge Request Opened in WhatsApp
                   </h2>
-                  <p className="text-[16px] text-[#292725]/70 max-w-md mx-auto leading-[1.55]">
+                  <p className="text-[16px] text-[#171411]/70 max-w-md mx-auto leading-[1.55]">
                     Thank you, {formState.fullName || "guest"}. Our Amritsar
                     specialist will reply shortly with a tailored private quote.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8D3038] underline cursor-pointer"
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#950005] underline cursor-pointer"
                   >
                     Send another request
                   </button>
@@ -155,14 +155,14 @@ Hello! I would like to plan a private journey in Amritsar.`;
                     <h2 className="text-[26px] font-medium tracking-[-0.025em]">
                       Concierge Enquiry
                     </h2>
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#D4A94D]">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#DAB46D]">
                       FORM · 01
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                         FULL NAME
                       </label>
                       <input
@@ -173,11 +173,11 @@ Hello! I would like to plan a private journey in Amritsar.`;
                         onChange={(e) =>
                           setFormState({ ...formState, fullName: e.target.value })
                         }
-                        className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                         PHONE / WHATSAPP
                       </label>
                       <input
@@ -188,13 +188,13 @@ Hello! I would like to plan a private journey in Amritsar.`;
                         onChange={(e) =>
                           setFormState({ ...formState, phone: e.target.value })
                         }
-                        className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                       EMAIL ADDRESS
                     </label>
                     <input
@@ -205,12 +205,12 @@ Hello! I would like to plan a private journey in Amritsar.`;
                       onChange={(e) =>
                         setFormState({ ...formState, email: e.target.value })
                       }
-                      className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                       INTERESTED IN
                     </label>
                     <select
@@ -221,7 +221,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                           interest: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] focus:border-[#8D3038] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] focus:border-[#950005] focus:outline-none"
                     >
                       {HERO_CONTENT.interestOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -233,7 +233,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                         TRAVEL DATES
                       </label>
                       <input
@@ -246,11 +246,11 @@ Hello! I would like to plan a private journey in Amritsar.`;
                             travelDates: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                      <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                         TRAVELERS
                       </label>
                       <input
@@ -263,13 +263,13 @@ Hello! I would like to plan a private journey in Amritsar.`;
                             travelers: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/70 mb-2">
+                    <label className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70 mb-2">
                       SPECIAL REQUESTS / PACING NOTES
                     </label>
                     <textarea
@@ -279,7 +279,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                       onChange={(e) =>
                         setFormState({ ...formState, message: e.target.value })
                       }
-                      className="w-full rounded-xl bg-[#F2E9D8] border border-[#292725]/12 px-4 py-3 text-[15px] text-[#292725] placeholder:text-[#292725]/50 focus:border-[#8D3038] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
                     />
                   </div>
 
@@ -292,7 +292,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                     Inquire via WhatsApp
                   </OryviaButton>
 
-                  <p className="text-center text-[13px] text-[#292725]/70">
+                  <p className="text-center text-[13px] text-[#171411]/70">
                     Transparent private quotes • Zero spam, ever.
                   </p>
                 </form>

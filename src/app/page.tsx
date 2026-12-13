@@ -132,10 +132,10 @@ export default function HomePage() {
   ).slice(0, 3);
 
   return (
-    <div className="bg-[#F2E9D8] text-[#292725]">
+    <div className="bg-[#FAF5F2] text-[#171411]">
       {/* 1. HERO SECTION (3-SECOND SLIDESHOW + SLIGHT BLACK OVERLAY + DESKTOP VH FIT) */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[700px] lg:h-[calc(100svh-2rem)] lg:min-h-[620px] lg:max-h-[820px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#292725] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-24 pb-5 sm:pb-7">
+        <div className="relative min-h-[700px] lg:h-[calc(100svh-2rem)] lg:min-h-[620px] lg:max-h-[820px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-24 pb-5 sm:pb-7">
           {/* 3-Second Crossfade Slideshow */}
           <div className="absolute inset-0 z-0">
             {HERO_CONTENT.slides.map((slide, idx) => {
@@ -170,7 +170,7 @@ export default function HomePage() {
                 italic="Feel at Home."
                 as="h1"
                 immediate
-                italicClassName="text-[#D4A94D] block mt-1"
+                italicClassName="text-[#DAB46D] block mt-1"
                 className="text-[44px] sm:text-[64px] lg:text-[78px] font-medium leading-[1.0] tracking-[-0.04em] text-white"
               />
 
@@ -194,13 +194,13 @@ export default function HomePage() {
           {/* Bottom Stats Bar + Kuch Khaas Floating Card */}
           <div className="relative z-20 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
             {/* Stats Glass Strip */}
-            <div className="lg:col-span-8 rounded-[20px] bg-[#243D35]/78 backdrop-blur-xl border border-[#D4A94D]/30 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#D4A94D]/22">
+            <div className="lg:col-span-8 rounded-[20px] bg-[#950005]/78 backdrop-blur-xl border border-[#DAB46D]/30 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#DAB46D]/22">
               {HERO_STATS.map((stat, idx) => (
                 <div key={stat.label} className={idx > 0 ? "sm:pl-6" : ""}>
-                  <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#D4A94D]">
+                  <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#DAB46D]">
                     {stat.value}
                   </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#F2E9D8]/85">
+                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#FAF5F2]/85">
                     {stat.label}
                   </div>
                 </div>
@@ -210,9 +210,9 @@ export default function HomePage() {
             {/* Kuch Khaas Signature Floating Card */}
             <Link
               href="/kuch-khaas"
-              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#D4A94D]/45"
+              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#DAB46D]/45"
             >
-              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#243D35] shrink-0">
+              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#950005] shrink-0">
                 <Image
                   src="/images/kuch-khaas/chaat-platter.jpg"
                   alt="Kuch Khaas authentic home-cooked feast"
@@ -222,20 +222,20 @@ export default function HomePage() {
                 />
               </div>
               <div className="flex-1 min-w-0 pr-2">
-                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#8D3038]">
+                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#950005]">
                   SIGNATURE LIVING EXPERIENCE
                 </div>
-                <div className="mt-0.5 text-[18px] font-medium text-[#292725] tracking-[-0.02em] truncate">
+                <div className="mt-0.5 text-[18px] font-medium text-[#171411] tracking-[-0.02em] truncate">
                   Kuch Khaas Home Feast
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#292725]/65">
-                  <span className="font-medium text-[#292725]">ATQ</span>
-                  <span className="flex-1 border-t border-dashed border-[#8D3038]/30" />
-                  <PlaneSvg className="w-3 h-3 text-[#D4A94D]" />
-                  <span className="flex-1 border-t border-dashed border-[#8D3038]/30" />
-                  <span className="font-medium text-[#292725]">HOME</span>
+                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#171411]/65">
+                  <span className="font-medium text-[#171411]">ATQ</span>
+                  <span className="flex-1 border-t border-dashed border-[#950005]/30" />
+                  <PlaneSvg className="w-3 h-3 text-[#DAB46D]" />
+                  <span className="flex-1 border-t border-dashed border-[#950005]/30" />
+                  <span className="font-medium text-[#171411]">HOME</span>
                 </div>
-                <div className="mt-1 text-[12px] text-[#292725]/65 truncate">
+                <div className="mt-1 text-[12px] text-[#171411]/65 truncate">
                   3.5–4 hrs · Max 8 Guests · Family Table
                 </div>
               </div>
@@ -256,13 +256,13 @@ export default function HomePage() {
                 plain="Signature Amritsar"
                 italic="itineraries."
                 as="h2"
-                italicClassName="text-[#D4A94D]"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+                italicClassName="text-[#DAB46D]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4 lg:pb-1">
-              <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55]">
                 Explore our private 2-Night and 3-Night journeys thoughtfully
                 crafted around sacred pilgrimage, heritage, and culinary depth.
               </p>
@@ -280,7 +280,7 @@ export default function HomePage() {
 
       {/* 4. BEST & SAFEST EXPERIENCE (DARK OBSIDIAN SECTION WITH POLAROIDS) */}
       <section className="px-2.5 sm:px-4 my-8">
-        <div className="rounded-[28px] bg-[#243D35] text-[#F2E9D8] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
+        <div className="rounded-[28px] bg-[#950005] text-[#FAF5F2] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1120px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
               <div className="lg:col-span-7">
@@ -288,13 +288,13 @@ export default function HomePage() {
                   plain="We ensure the best"
                   italic="and safest experience."
                   as="h2"
-                  italicClassName="text-[#D4A94D] block mt-1"
-                  className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#F2E9D8]"
+                  italicClassName="text-[#DAB46D] block mt-1"
+                  className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#FAF5F2]"
                 />
               </div>
 
               <div className="lg:col-span-5 space-y-5">
-                <p className="text-[16px] sm:text-[17px] text-[#F2E9D8]/82 leading-[1.55]">
+                <p className="text-[16px] sm:text-[17px] text-[#FAF5F2]/82 leading-[1.55]">
                   New to Punjab? With verified private chauffeurs, respectful
                   temple guidance, and trusted local kitchens, your family is
                   cared for at every step.
@@ -323,14 +323,14 @@ export default function HomePage() {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative bg-white text-[#292725] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
+                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
                 >
                   <div
                     className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20"
                     aria-hidden="true"
                   />
 
-                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#292725]">
+                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#171411]">
                     <Image
                       src={card.image}
                       alt={card.title}
@@ -342,14 +342,14 @@ export default function HomePage() {
 
                   <div className="mt-4 px-1">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-[11px] font-medium text-[#8D3038]">
+                      <span className="font-mono text-[11px] font-medium text-[#950005]">
                         {card.number}
                       </span>
-                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#292725]">
+                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#171411]">
                         {card.title}
                       </h3>
                     </div>
-                    <p className="mt-1 text-[14px] text-[#292725]/70">
+                    <p className="mt-1 text-[14px] text-[#171411]/70">
                       {card.caption}
                     </p>
                   </div>
@@ -372,12 +372,12 @@ export default function HomePage() {
                 plain="Thoughtful touches."
                 italic="Zero stress."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55]">
                 From the moment your flight lands in Amritsar to your final
                 farewell, here is what we do to make your trip effortless.
               </p>
@@ -389,7 +389,7 @@ export default function HomePage() {
 
           <div className="relative pt-2">
             <div
-              className="hidden lg:block w-full h-[1.5px] bg-[#8D3038]/25"
+              className="hidden lg:block w-full h-[1.5px] bg-[#950005]/25"
               aria-hidden="true"
             />
 
@@ -417,24 +417,24 @@ export default function HomePage() {
                     className="flex flex-col items-center origin-top"
                   >
                     <div
-                      className="hidden lg:block w-[1.5px] bg-[#8D3038]/25"
+                      className="hidden lg:block w-[1.5px] bg-[#950005]/25"
                       style={{ height: tag.wireHeight }}
                       aria-hidden="true"
                     />
 
                     <div
-                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(41,39,37,0.06)] border ${
+                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(23,20,17,0.06)] border ${
                         isDark
-                          ? "bg-[#243D35] text-[#F2E9D8] border-[#243D35]"
-                          : "bg-white text-[#292725] border-[#292725]/10"
+                          ? "bg-[#950005] text-[#FAF5F2] border-[#950005]"
+                          : "bg-white text-[#171411] border-[#171411]/10"
                       }`}
                     >
                       <div className="flex justify-center mb-4">
                         <span
                           className={`w-3.5 h-3.5 rounded-full border-2 ${
                             isDark
-                              ? "bg-[#F2E9D8] border-[#D4A94D]/60"
-                              : "bg-[#F2E9D8] border-[#8D3038]/30"
+                              ? "bg-[#FAF5F2] border-[#DAB46D]/60"
+                              : "bg-[#FAF5F2] border-[#950005]/30"
                           }`}
                           aria-hidden="true"
                         />
@@ -443,12 +443,12 @@ export default function HomePage() {
                       <div className="flex justify-center">
                         <span
                           className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            isDark ? "bg-[#D4A94D]" : "bg-[#F2E9D8]"
+                            isDark ? "bg-[#DAB46D]" : "bg-[#FAF5F2]"
                           }`}
                         >
                           <Icon
                             className={`w-5 h-5 ${
-                              isDark ? "text-[#292725]" : "text-[#8D3038]"
+                              isDark ? "text-[#171411]" : "text-[#950005]"
                             }`}
                           />
                         </span>
@@ -459,7 +459,7 @@ export default function HomePage() {
                       </h3>
                       <p
                         className={`mt-2 text-center text-[13px] leading-[1.45] ${
-                          isDark ? "text-[#F2E9D8]/80" : "text-[#292725]/70"
+                          isDark ? "text-[#FAF5F2]/80" : "text-[#171411]/70"
                         }`}
                       >
                         {tag.description}
@@ -468,8 +468,8 @@ export default function HomePage() {
                       <div
                         className={`mt-6 pt-3.5 border-t border-dashed text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
                           isDark
-                            ? "border-[#D4A94D]/30 text-[#D4A94D]/85"
-                            : "border-[#292725]/15 text-[#292725]/50"
+                            ? "border-[#DAB46D]/30 text-[#DAB46D]/85"
+                            : "border-[#171411]/15 text-[#171411]/50"
                         }`}
                       >
                         {tag.tagLabel}
@@ -498,12 +498,12 @@ export default function HomePage() {
                 plain="A seat at our"
                 italic="Kuch Khaas table."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55]">
                 Step inside our welcoming Amritsar family home—not a commercial
                 restaurant, but an intimate kitchen where spices, stories, and
                 meals are shared together.
@@ -517,15 +517,15 @@ export default function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[26px] bg-[#243D35] text-[#F2E9D8] p-6 sm:p-10 shadow-[0_24px_60px_rgba(41,39,37,0.2)] overflow-hidden"
+            className="relative rounded-[26px] bg-[#950005] text-[#FAF5F2] p-6 sm:p-10 shadow-[0_24px_60px_rgba(23,20,17,0.2)] overflow-hidden"
           >
-            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#D4A94D]/25 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D4A94D]/85">
+            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.12em] text-[#DAB46D]/85">
               <span>HOME KITCHEN · HOSPITALITY</span>
               <span>KUCH KHAAS</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#292725]">
+              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#171411]">
                 <Image
                   src="/images/kuch-khaas/kitchen-service-counter.jpg"
                   alt="Kuch Khaas welcoming Amritsar home kitchen"
@@ -538,7 +538,7 @@ export default function HomePage() {
               <div className="lg:col-span-8 space-y-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       EXPERIENCE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -546,7 +546,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       SETTING
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -554,7 +554,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       LOCATION
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -563,7 +563,7 @@ export default function HomePage() {
                   </div>
 
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       SESSIONS
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -571,7 +571,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       GROUP SIZE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -579,7 +579,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D4A94D]/75">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/75">
                       CUISINE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
@@ -588,8 +588,8 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="border-t border-dashed border-[#D4A94D]/25 pt-6">
-                  <p className="text-[19px] sm:text-[23px] font-medium leading-[1.38] tracking-[-0.02em] text-[#F2E9D8]/95 max-w-2xl">
+                <div className="border-t border-dashed border-[#DAB46D]/25 pt-6">
+                  <p className="text-[19px] sm:text-[23px] font-medium leading-[1.38] tracking-[-0.02em] text-[#FAF5F2]/95 max-w-2xl">
                     &ldquo;Every dish is prepared fresh, by hand, and shared
                     together around our family dining table with genuine laughter
                     and warmth.&rdquo;
@@ -597,7 +597,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
-                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#D4A94D]/45 leading-relaxed break-all">
+                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#DAB46D]/45 leading-relaxed break-all">
                     <div>P&lt;GLTKUCH&lt;&lt;KHAAS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
                     <div>ASR2018&lt;&lt;HOME&lt;&lt;KITCHEN&lt;&lt;FAMILY&lt;&lt;TABLE&lt;&lt;&lt;&lt;&lt;&lt;08</div>
                   </div>
@@ -626,12 +626,12 @@ export default function HomePage() {
                 plain="Stories worth"
                 italic="traveling for."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55]">
                 Insider guides to Golden Temple etiquette, walled-city culinary
                 lanes, and planning peaceful family visits to Amritsar.
               </p>
@@ -645,7 +645,7 @@ export default function HomePage() {
               href={`/journal/${featuredPost.slug}`}
               className="lg:col-span-6 group block"
             >
-              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#243D35]">
+              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#950005]">
                 <Image
                   src={featuredPost.image}
                   alt={featuredPost.title}
@@ -656,22 +656,22 @@ export default function HomePage() {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#292725]/50">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{featuredPost.readTime}</span>
                 </div>
 
-                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#292725] tracking-[-0.025em] leading-[1.2] group-hover:text-[#8D3038] transition-colors">
+                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#171411] tracking-[-0.025em] leading-[1.2] group-hover:text-[#950005] transition-colors">
                   {featuredPost.title}
                 </h3>
 
-                <p className="text-[15px] text-[#292725]/70 leading-[1.5]">
+                <p className="text-[15px] text-[#171411]/70 leading-[1.5]">
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#292725]">
+                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#171411]">
                   <span>Read story</span>
-                  <span className="w-7 h-7 rounded-lg bg-[#F2E9D8] text-[#8D3038] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#243D35] group-hover:text-[#D4A94D]">
+                  <span className="w-7 h-7 rounded-lg bg-[#FAF5F2] text-[#950005] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#950005] group-hover:text-[#DAB46D]">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -679,7 +679,7 @@ export default function HomePage() {
             </Link>
 
             {/* Right 3 Stacked Articles */}
-            <div className="lg:col-span-6 divide-y divide-[#292725]/12">
+            <div className="lg:col-span-6 divide-y divide-[#171411]/12">
               {secondaryPosts.map((post, idx) => (
                 <Link
                   key={post.id}
@@ -688,7 +688,7 @@ export default function HomePage() {
                     idx === 0 ? "pb-6" : "py-6"
                   }`}
                 >
-                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#243D35] shrink-0">
+                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#950005] shrink-0">
                     <Image
                       src={post.image}
                       alt={post.title}
@@ -698,11 +698,11 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#292725]/50">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#292725] tracking-[-0.015em] leading-[1.3] group-hover:text-[#8D3038] transition-colors">
+                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.3] group-hover:text-[#950005] transition-colors">
                       {post.title}
                     </h3>
                   </div>
@@ -719,7 +719,7 @@ export default function HomePage() {
       {/* 12. START EXPLORING CTA BANNER */}
       <section className="py-12 sm:py-16">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#243D35] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#950005] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
             <Image
               src="/images/hero/punjabi-royal-thali.jpg"
               alt="Authentic Punjabi hospitality in Amritsar"
@@ -741,12 +741,12 @@ export default function HomePage() {
             </div>
 
             {/* Right Frosted Glass CTA Card */}
-            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#243D35]/78 backdrop-blur-xl border border-[#D4A94D]/30 p-7 sm:p-10 text-[#F2E9D8] space-y-5">
-              <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#F2E9D8]">
+            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#950005]/78 backdrop-blur-xl border border-[#DAB46D]/30 p-7 sm:p-10 text-[#FAF5F2] space-y-5">
+              <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#FAF5F2]">
                 First time in Amritsar? Welcome home.
               </h2>
 
-              <p className="text-[15px] sm:text-[16px] text-[#F2E9D8]/85 leading-[1.55]">
+              <p className="text-[15px] sm:text-[16px] text-[#FAF5F2]/85 leading-[1.55]">
                 Whether you are visiting from overseas for the first time,
                 traveling with elderly parents, or craving an authentic family
                 meal, we will craft your journey with warmth and care.

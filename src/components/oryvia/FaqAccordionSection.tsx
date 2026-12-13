@@ -20,10 +20,10 @@ export function FaqAccordionSection() {
               plain="Everything you need"
               italic="before you go."
               as="h2"
-              className="text-[40px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#292725]"
+              className="text-[40px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
             />
 
-            <p className="text-[16px] sm:text-[17px] text-[#292725]/70 leading-[1.55] max-w-sm">
+            <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.55] max-w-sm">
               {FAQ_SECTION_META.subtitle}
             </p>
 
@@ -33,7 +33,7 @@ export function FaqAccordionSection() {
           </div>
 
           {/* Right Interactive Accordions */}
-          <div className="lg:col-span-7 divide-y divide-[#292725]/12 border-y border-[#292725]/12">
+          <div className="lg:col-span-7 divide-y divide-[#171411]/12 border-y border-[#171411]/12">
             {FAQ_DATA.map((faq, idx) => {
               const isOpen = openIdx === idx;
               const numLabel = `Q.${String(idx + 1).padStart(2, "0")}`;
@@ -46,10 +46,10 @@ export function FaqAccordionSection() {
                     className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
                     <div className="flex items-baseline gap-5 sm:gap-8">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#8D3038] shrink-0">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#950005] shrink-0">
                         {numLabel}
                       </span>
-                      <span className="text-[18px] sm:text-[20px] font-medium text-[#292725] tracking-[-0.015em] group-hover:text-[#243D35] transition-colors">
+                      <span className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] group-hover:text-[#950005] transition-colors">
                         {faq.question}
                       </span>
                     </div>
@@ -57,8 +57,8 @@ export function FaqAccordionSection() {
                     <span
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                         isOpen
-                          ? "bg-[#243D35] text-[#D4A94D]"
-                          : "bg-white text-[#292725] border border-[#292725]/12 group-hover:bg-[#243D35] group-hover:text-[#D4A94D]"
+                          ? "bg-[#950005] text-[#DAB46D]"
+                          : "bg-white text-[#171411] border border-[#171411]/12 group-hover:bg-[#950005] group-hover:text-[#DAB46D]"
                       }`}
                     >
                       {isOpen ? (
@@ -78,7 +78,7 @@ export function FaqAccordionSection() {
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pl-[46px] sm:pl-[62px] pr-12 pt-3.5 text-[15px] sm:text-[16px] text-[#292725]/75 leading-[1.6]">
+                        <p className="pl-[46px] sm:pl-[62px] pr-12 pt-3.5 text-[15px] sm:text-[16px] text-[#171411]/75 leading-[1.6]">
                           {faq.answer}
                         </p>
                       </motion.div>
