@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   Car,
@@ -117,6 +117,21 @@ const HERO_STATS = [
 
 export default function HomePage() {
   const [heroSlide, setHeroSlide] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const polaroidSectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroBgScale = useTransform(heroScroll, [0, 1], [1, 1.08]);
+  const heroBgY = useTransform(heroScroll, [0, 1], [0, 42]);
+
+  const { scrollYProgress: polaroidScroll } = useScroll({
+    target: polaroidSectionRef,
+    offset: ["start end", "end start"],
+  });
+  const polaroidParallax = useTransform(polaroidScroll, [0, 1], [24, -24]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -133,11 +148,14 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#FDFBF9] text-[#171411]">
-      {/* 1. HERO SECTION (3-SECOND SLIDESHOW + SLIGHT BLACK OVERLAY + DESKTOP VH FIT) */}
-      <section className="p-2.5 sm:p-4">
+      {/* 1. HERO SECTION (FULL-RES BANNER + SCROLL PARALLAX + DESKTOP VH FIT) */}
+      <section ref={heroRef} className="p-2.5 sm:p-4">
         <div className="relative min-h-[700px] lg:h-[calc(100svh-2rem)] lg:min-h-[620px] lg:max-h-[820px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-24 sm:pt-28 lg:pt-24 pb-5 sm:pb-7">
-          {/* 3-Second Crossfade Slideshow */}
-          <div className="absolute inset-0 z-0">
+          {/* Scroll-Parallax Background */}
+          <motion.div
+            style={{ scale: heroBgScale, y: heroBgY }}
+            className="absolute inset-0 z-0"
+          >
             {HERO_CONTENT.slides.map((slide, idx) => {
               const isActive = idx === heroSlide;
               return (
@@ -161,7 +179,7 @@ export default function HomePage() {
             })}
             {/* Slight Black Overlay for crisp text readability */}
             <div className="absolute inset-0 z-10 bg-black/45 pointer-events-none" />
-          </div>
+          </motion.div>
 
           {/* Main Hero Copy (No subheading, no WORLD-ATQ FlightArc) */}
           <div className="relative z-20 max-w-[1280px] w-full mx-auto my-auto py-8 sm:py-10">
@@ -226,7 +244,7 @@ export default function HomePage() {
             {/* Kuch Khaas Signature Floating Card */}
             <Link
               href="/kuch-khaas"
-              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#DAB46D]/45"
+              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl border border-[#DAB46D]/45"
             >
               <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#620003] shrink-0">
                 <Image
@@ -234,7 +252,7 @@ export default function HomePage() {
                   alt="Kuch Khaas authentic home-cooked feast"
                   fill
                   sizes="90px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                 />
               </div>
               <div className="flex-1 min-w-0 pr-2">
@@ -294,8 +312,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. BEST & SAFEST EXPERIENCE (DARK OBSIDIAN SECTION WITH POLAROIDS) */}
-      <section className="px-2.5 sm:px-4 my-8">
+      {/* 4. BEST & SAFEST EXPERIENCE (MAROON SECTION WITH SCROLL-PARALLAX POLAROIDS) */}
+      <section ref={polaroidSectionRef} className="px-2.5 sm:px-4 my-8">
         <div className="rounded-[28px] bg-[#620003] text-[#FDFBF9] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1120px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
@@ -322,21 +340,23 @@ export default function HomePage() {
             </div>
 
             {/* 3 Taped Polaroid Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6">
+            <motion.div
+              style={{ y: polaroidParallax }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6"
+            >
               {EXPERIENCE_POLAROIDS.map((card, idx) => (
                 <motion.div
                   key={card.number}
-                  initial={{ opacity: 0, y: 24, rotate: card.rotation }}
+                  initial={{ opacity: 0, y: 36, rotate: card.rotation }}
                   whileInView={{
                     opacity: 1,
                     y: card.offsetY,
                     rotate: card.rotation,
                   }}
-                  whileHover={{ rotate: 0, y: card.offsetY - 8, scale: 1.02 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.55,
-                    delay: idx * 0.08,
+                    duration: 0.65,
+                    delay: idx * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
@@ -371,7 +391,7 @@ export default function HomePage() {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -404,8 +424,12 @@ export default function HomePage() {
           </div>
 
           <div className="relative pt-2">
-            <div
-              className="hidden lg:block w-full h-[1.5px] bg-[#620003]/25"
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:block w-full h-[1.5px] bg-[#620003]/25 origin-left"
               aria-hidden="true"
             />
 
@@ -423,7 +447,6 @@ export default function HomePage() {
                       rotate: tag.rotation,
                     }}
                     viewport={{ once: true, amount: 0.2 }}
-                    whileHover={{ y: -6, rotate: 0, scale: 1.02 }}
                     transition={{
                       type: "spring",
                       stiffness: 180,
@@ -657,72 +680,87 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Featured Article */}
-            <Link
-              href={`/journal/${featuredPost.slug}`}
-              className="lg:col-span-6 group block"
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
             >
-              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#620003]">
-                <Image
-                  src={featuredPost.image}
-                  alt={featuredPost.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 550px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <div className="mt-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{featuredPost.readTime}</span>
+              <Link
+                href={`/journal/${featuredPost.slug}`}
+                className="group block"
+              >
+                <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#620003]">
+                  <Image
+                    src={featuredPost.image}
+                    alt={featuredPost.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 550px"
+                    className="object-cover"
+                  />
                 </div>
 
-                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#171411] tracking-[-0.025em] leading-[1.2] group-hover:text-[#620003] transition-colors">
-                  {featuredPost.title}
-                </h3>
+                <div className="mt-5 space-y-2.5">
+                  <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{featuredPost.readTime}</span>
+                  </div>
 
-                <p className="text-[15px] text-[#171411]/70 leading-[1.5]">
-                  {featuredPost.excerpt}
-                </p>
+                  <h3 className="text-[24px] sm:text-[26px] font-medium text-[#171411] tracking-[-0.025em] leading-[1.2] group-hover:text-[#620003] transition-colors">
+                    {featuredPost.title}
+                  </h3>
 
-                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#171411]">
-                  <span>Read story</span>
-                  <span className="w-7 h-7 rounded-lg bg-[#FDFBF9] text-[#620003] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#620003] group-hover:text-[#DAB46D]">
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
+                  <p className="text-[15px] text-[#171411]/70 leading-[1.5]">
+                    {featuredPost.excerpt}
+                  </p>
+
+                  <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#171411]">
+                    <span>Read story</span>
+                    <span className="w-7 h-7 rounded-lg bg-[#FDFBF9] text-[#620003] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#620003] group-hover:text-[#DAB46D]">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
 
             {/* Right 3 Stacked Articles */}
             <div className="lg:col-span-6 divide-y divide-[#171411]/12">
               {secondaryPosts.map((post, idx) => (
-                <Link
+                <motion.div
                   key={post.id}
-                  href={`/journal/${post.slug}`}
-                  className={`group flex items-center gap-5 ${
-                    idx === 0 ? "pb-6" : "py-6"
-                  }`}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#620003] shrink-0">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      sizes="150px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>{post.readTime}</span>
+                  <Link
+                    href={`/journal/${post.slug}`}
+                    className={`group flex items-center gap-5 ${
+                      idx === 0 ? "pb-6" : "py-6"
+                    }`}
+                  >
+                    <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#620003] shrink-0">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="150px"
+                        className="object-cover"
+                      />
                     </div>
-                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.3] group-hover:text-[#620003] transition-colors">
-                      {post.title}
-                    </h3>
-                  </div>
-                </Link>
+                    <div className="space-y-1.5">
+                      <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#171411]/50">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>{post.readTime}</span>
+                      </div>
+                      <h3 className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.3] group-hover:text-[#620003] transition-colors">
+                        {post.title}
+                      </h3>
+                    </div>
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>

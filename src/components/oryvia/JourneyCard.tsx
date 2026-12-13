@@ -23,7 +23,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 shadow-[0_8px_30px_rgba(23,20,17,0.04)] hover:shadow-[0_20px_48px_rgba(98,0,3,0.14)] transition-all duration-500"
+      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 shadow-[0_8px_30px_rgba(23,20,17,0.04)]"
     >
       {/* Top Photo Frame */}
       <Link
@@ -35,7 +35,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
           alt={tour.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover"
         />
         <div
           className="absolute inset-0 pointer-events-none"

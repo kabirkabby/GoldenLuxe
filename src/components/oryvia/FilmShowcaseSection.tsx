@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { Maximize2, Volume2, VolumeX, X } from "lucide-react";
 import { BlurRevealText } from "./BlurRevealText";
 import { OryviaButton } from "./OryviaButton";
@@ -10,6 +10,12 @@ export function FilmShowcaseSection() {
   const [muted, setMuted] = useState(true);
   const [filmOpen, setFilmOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const reelY = useTransform(scrollYProgress, [0, 1], [28, -28]);
 
   const toggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -21,11 +27,12 @@ export function FilmShowcaseSection() {
   };
 
   return (
-    <section className="py-20 sm:py-28">
+    <section ref={sectionRef} className="py-20 sm:py-28 overflow-hidden">
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left: Vertical 9:16 Journey Reel */}
           <motion.div
+            style={{ y: reelY }}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -126,9 +133,7 @@ export function FilmShowcaseSection() {
             </p>
 
             {/* Maroon Stat Card */}
-            <motion.div
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.25 }}
+            <div
               className="rounded-[22px] bg-[#620003] text-[#FDFBF9] p-6 sm:p-7 border border-[#DAB46D]/35 shadow-[0_18px_45px_rgba(98,0,3,0.18)] flex flex-col sm:flex-row sm:items-center justify-between gap-5"
             >
               <div>
@@ -150,7 +155,7 @@ export function FilmShowcaseSection() {
                   Explore Our Tours
                 </OryviaButton>
               </div>
-            </motion.div>
+            </div>
 
             <p className="font-editorial text-[26px] sm:text-[32px] text-[#620003]">
               Some places are better experienced than explained.
