@@ -62,13 +62,13 @@ export default function ToursPage() {
               plain="Signature Amritsar"
               italic="itineraries."
               as="h2"
-              italicClassName="text-[#DAB46D]"
+              italicClassName="text-[#9C752A]"
               className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
             />
           </div>
 
-          {/* Filter Pills */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          {/* Filter Pills (1-line horizontally scrollable) */}
+          <div className="mt-10 flex flex-nowrap items-center justify-start md:justify-center gap-2 overflow-x-auto pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TOUR_CATEGORIES.map((tab) => {
               const isActive = selected === tab;
               return (
@@ -76,7 +76,7 @@ export default function ToursPage() {
                   key={tab}
                   type="button"
                   onClick={() => setSelected(tab)}
-                  className={`relative px-4 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
+                  className={`relative shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "text-[#FDFBF9]"
                       : "text-[#171411]/70 hover:text-[#171411] bg-white border border-[#171411]/12"

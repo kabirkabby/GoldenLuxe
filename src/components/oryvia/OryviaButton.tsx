@@ -28,7 +28,7 @@ interface OryviaButtonProps {
   variant?: "gold" | "white-gold" | "obsidian" | "glass" | "light";
   className?: string;
   compact?: boolean;
-  iconType?: "plane" | "send";
+  iconType?: "plane" | "send" | "arrow";
 }
 
 export function OryviaButton({
@@ -97,6 +97,20 @@ export function OryviaButton({
             >
               <path d="M22 2 11 13" />
               <path d="m22 2-7 20-4-9-9-4Z" />
+            </svg>
+          ) : iconType === "arrow" ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
             </svg>
           ) : (
             <PlaneSvg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

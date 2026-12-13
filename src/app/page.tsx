@@ -320,7 +320,7 @@ export default function HomePage() {
                 transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-nowrap items-center gap-2 sm:gap-4 pt-1"
               >
-                <OryviaButton href="/tours" variant="white-gold">
+                <OryviaButton href="/tours" variant="white-gold" iconType="arrow">
                   Explore Our Tours
                 </OryviaButton>
                 <OryviaButton href="/contact" variant="glass">
@@ -351,10 +351,10 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Kuch Khaas Signature Floating Card */}
+            {/* Kuch Khaas Signature Floating Card (Desktop only) */}
             <Link
               href="/kuch-khaas"
-              className="group lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl border border-[#DAB46D]/45 hover:border-[#DAB46D] transition-colors duration-300"
+              className="hidden lg:flex group lg:col-span-4 rounded-[20px] bg-white p-2.5 items-center gap-3.5 shadow-2xl border border-[#DAB46D]/45 hover:border-[#DAB46D] transition-colors duration-300"
             >
               <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#620003] shrink-0">
                 <Image

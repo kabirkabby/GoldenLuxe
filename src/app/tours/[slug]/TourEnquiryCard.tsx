@@ -234,7 +234,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="shrink-0 rounded-lg bg-[#171411] text-white font-medium text-[13px] px-4 py-2 active:scale-95 transition-transform cursor-pointer"
+          className="shrink-0 rounded-lg bg-[#DAB46D] hover:bg-[#c8a258] text-[#171411] font-medium text-[13px] px-4 py-2 active:scale-95 transition-all cursor-pointer"
         >
           Enquire Now
         </button>

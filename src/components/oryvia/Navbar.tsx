@@ -79,17 +79,17 @@ export function OryviaNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-full sm:rounded-xl bg-[#620003] text-[#FDFBF9] flex flex-col items-center justify-center gap-1 sm:gap-1.5 cursor-pointer"
+            className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#171411]/5 border border-[#171411]/15 text-[#171411] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
             <span
-              className={`w-4 h-[1.5px] bg-[#faf8f3] transition-transform duration-200 ${
+              className={`w-4 h-[1.5px] bg-[#171411] transition-transform duration-200 ${
                 mobileOpen ? "translate-y-[3.5px] rotate-45" : ""
               }`}
             />
             <span
-              className={`w-4 h-[1.5px] bg-[#DAB46D] transition-transform duration-200 ${
+              className={`w-4 h-[1.5px] bg-[#171411] transition-transform duration-200 ${
                 mobileOpen ? "-translate-y-[3.5px] -rotate-45" : ""
               }`}
             />
