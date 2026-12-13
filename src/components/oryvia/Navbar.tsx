@@ -24,7 +24,7 @@ export function OryviaNavbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <div className="max-w-[1100px] mx-auto pointer-events-auto">
-        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-[#171411]/10 shadow-[0_8px_30px_rgba(23,20,17,0.08)]">
+        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-[#171411]/10 shadow-[0_8px_30px_rgba(23,20,17,0.08)]">
           {/* Brand */}
           <Link
             href="/"
@@ -34,11 +34,11 @@ export function OryviaNavbar() {
             <Image
               src="/images/brand/golden-luxe-logo.png"
               alt="Golden Luxe Tours"
-              width={180}
-              height={52}
+              width={240}
+              height={68}
               priority
               unoptimized
-              className="h-8 sm:h-9 w-auto object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
           </Link>
 
