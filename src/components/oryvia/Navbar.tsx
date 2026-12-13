@@ -22,9 +22,9 @@ export function OryviaNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-2.5 sm:pt-4 pointer-events-none">
       <div className="max-w-[1100px] mx-auto pointer-events-auto">
-        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-[#171411]/10 shadow-[0_8px_30px_rgba(23,20,17,0.08)]">
+        <div className="flex items-center justify-between gap-2.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-[#171411]/10 shadow-[0_8px_30px_rgba(23,20,17,0.08)]">
           {/* Brand */}
           <Link
             href="/"
@@ -38,7 +38,7 @@ export function OryviaNavbar() {
               height={68}
               priority
               unoptimized
-              className="h-11 sm:h-12 w-auto object-contain"
+              className="h-8 sm:h-12 w-auto object-contain"
             />
           </Link>
 
@@ -79,7 +79,7 @@ export function OryviaNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-xl bg-[#620003] text-[#FDFBF9] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-full sm:rounded-xl bg-[#620003] text-[#FDFBF9] flex flex-col items-center justify-center gap-1 sm:gap-1.5 cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >

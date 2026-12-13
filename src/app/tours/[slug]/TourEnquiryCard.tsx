@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, X } from "lucide-react";
 import { PlaneSvg } from "@/components/oryvia/OryviaButton";
 
 interface TourEnquiryCardProps {
@@ -31,6 +32,7 @@ export function TourEnquiryCard({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,126 +49,192 @@ Hello! I would like to inquire about availability and a custom quote for this to
     setSent(true);
   };
 
-  return (
-    <div className="rounded-[24px] bg-[#620003] text-[#FDFBF9] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#DAB46D]/22">
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#DAB46D]">
-          BOARDING PASS
+  const renderFormBody = () =>
+    sent ? (
+      <div className="py-5 text-center space-y-3">
+        <span className="w-11 h-11 rounded-full bg-[#DAB46D] text-[#171411] mx-auto flex items-center justify-center">
+          <Check className="w-5 h-5" />
         </span>
-        <PlaneSvg className="w-4 h-4 text-[#DAB46D]" />
+        <p className="text-[16px] font-medium">Inquiry Ready on WhatsApp</p>
+        <p className="text-[13px] text-[#FDFBF9]/75">
+          Our Amritsar concierge will respond promptly with your customized
+          private quote.
+        </p>
+        <button
+          type="button"
+          onClick={() => setSent(false)}
+          className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D] underline cursor-pointer"
+        >
+          Send another inquiry
+        </button>
       </div>
-
-      <div className="font-led text-[42px] sm:text-[50px] leading-none tracking-[0.04em] text-[#FDFBF9]">
-        {code}
-      </div>
-
-      <div className="border-t border-dashed border-[#DAB46D]/22" />
-
-      <div className="divide-y divide-[#DAB46D]/14 text-[14px]">
-        <div className="py-2.5 flex items-center justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70">
-            Duration
-          </span>
-          <span className="font-medium text-right">{durationLabel}</span>
+    ) : (
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#DAB46D]">
+          QUICK CONCIERGE ENQUIRY
         </div>
-        <div className="py-2.5 flex items-center justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70">
-            Category
-          </span>
-          <span className="font-medium text-right">{category}</span>
-        </div>
-        <div className="py-2.5 flex items-start justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70 shrink-0 pt-0.5">
-            Pickup
-          </span>
-          <span className="font-normal text-right text-[13px] text-[#FDFBF9]/85">
-            {pickupDrop}
-          </span>
-        </div>
-      </div>
 
-      <div className="border-t border-dashed border-[#DAB46D]/22 pt-4">
-        {sent ? (
-          <div className="py-5 text-center space-y-3">
-            <span className="w-11 h-11 rounded-full bg-[#DAB46D] text-[#FDFBF9] mx-auto flex items-center justify-center">
-              <Check className="w-5 h-5" />
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+            Name
+          </label>
+          <input
+            type="text"
+            required
+            placeholder="Your full name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+            Phone Number
+          </label>
+          <input
+            type="tel"
+            required
+            placeholder="+91 / +44 / +1..."
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/75 mb-1.5">
+            Email Address
+          </label>
+          <input
+            type="email"
+            required
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full mt-2 inline-flex items-center justify-between gap-3 rounded-2xl bg-[#DAB46D] hover:bg-[#c8a258] text-[#171411] pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group"
+        >
+          <span>Inquire via WhatsApp</span>
+          <span className="flex items-center gap-2.5">
+            <span className="h-6 border-l border-dashed border-[#171411]/25" />
+            <span className="w-9 h-9 rounded-xl bg-[#620003] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
+              <WhatsAppIconSvg className="w-4 h-4" />
             </span>
-            <p className="text-[16px] font-medium">Inquiry Ready on WhatsApp</p>
-            <p className="text-[13px] text-[#FDFBF9]/75">
-              Our Amritsar concierge will respond promptly with your customized
-              private quote.
-            </p>
-            <button
-              type="button"
-              onClick={() => setSent(false)}
-              className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D] underline cursor-pointer"
-            >
-              Send another inquiry
-            </button>
+          </span>
+        </button>
+      </form>
+    );
+
+  return (
+    <>
+      <div className="rounded-[24px] bg-[#620003] text-[#FDFBF9] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#DAB46D]/22">
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#DAB46D]">
+            BOARDING PASS
+          </span>
+          <PlaneSvg className="w-4 h-4 text-[#DAB46D]" />
+        </div>
+
+        <div className="font-led text-[42px] sm:text-[50px] leading-none tracking-[0.04em] text-[#FDFBF9]">
+          {code}
+        </div>
+
+        <div className="border-t border-dashed border-[#DAB46D]/22" />
+
+        <div className="divide-y divide-[#DAB46D]/14 text-[14px]">
+          <div className="py-2.5 flex items-center justify-between gap-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70">
+              Duration
+            </span>
+            <span className="font-medium text-right">{durationLabel}</span>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#DAB46D]">
-              QUICK CONCIERGE ENQUIRY
-            </div>
+          <div className="py-2.5 flex items-center justify-between gap-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70">
+              Category
+            </span>
+            <span className="font-medium text-right">{category}</span>
+          </div>
+          <div className="py-2.5 flex items-start justify-between gap-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70 shrink-0 pt-0.5">
+              Pickup
+            </span>
+            <span className="font-normal text-right text-[13px] text-[#FDFBF9]/85">
+              {pickupDrop}
+            </span>
+          </div>
+        </div>
 
-            <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
-                Name
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="Your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                required
-                placeholder="+91 / +44 / +1..."
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
-                Email Address
-              </label>
-              <input
-                type="email"
-                required
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-white border border-white/80 px-3.5 py-2.5 text-[14px] text-[#171411] placeholder:text-[#171411]/45 focus:border-[#DAB46D] focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full mt-2 inline-flex items-center justify-between gap-3 rounded-2xl bg-[#DAB46D] bg-[#DAB46D]-hover text-[#FDFBF9] pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group"
-            >
-              <span>Inquire via WhatsApp</span>
-              <span className="flex items-center gap-2.5">
-                <span className="h-6 border-l border-dashed border-[#FDFBF9]/35" />
-                <span className="w-9 h-9 rounded-xl bg-[#620003] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <WhatsAppIconSvg className="w-4 h-4" />
-                </span>
-              </span>
-            </button>
-          </form>
-        )}
+        <div className="border-t border-dashed border-[#DAB46D]/22 pt-4">
+          {renderFormBody()}
+        </div>
       </div>
-    </div>
+
+      {/* Mobile Floating Bottom Enquire Now Bar */}
+      <div className="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-[#0B0B0B]/95 backdrop-blur-xl border border-[#DAB46D]/40 px-4 py-2.5 shadow-2xl flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+            {code} · {durationLabel}
+          </div>
+          <div className="text-[13px] font-medium text-[#FDFBF9] truncate">
+            {tourTitle}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="shrink-0 rounded-xl bg-[#DAB46D] text-[#171411] font-medium text-[13.5px] px-4 py-2 shadow-md active:scale-95 transition-transform cursor-pointer"
+        >
+          Enquire Now
+        </button>
+      </div>
+
+      {/* Mobile Enquire Popup Modal */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalOpen(false)}
+            className="lg:hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.96 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-[24px] bg-[#620003] text-[#FDFBF9] p-6 shadow-2xl border border-[#DAB46D]/35 max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close enquiry form"
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/35 text-[#FDFBF9] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="mb-4 pr-8">
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#DAB46D]">
+                  {code} · {durationLabel}
+                </span>
+                <h3 className="mt-1 text-[18px] font-medium text-[#FDFBF9] leading-snug">
+                  {tourTitle}
+                </h3>
+              </div>
+
+              {renderFormBody()}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

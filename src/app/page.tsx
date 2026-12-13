@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   Car,
@@ -114,6 +114,105 @@ const HERO_STATS = [
   { value: "5.0★", label: "VERIFIED RATING" },
   { value: "24/7", label: "CONCIERGE CARE" },
 ];
+
+type SmartTagItem = (typeof SMART_TAGS)[number];
+
+function HangingSmartTag({ tag, idx }: { tag: SmartTagItem; idx: number }) {
+  const isDark = tag.variant === "obsidian";
+  const Icon = tag.icon;
+  const rawRotate = useMotionValue(tag.rotation);
+  const springRotate = useSpring(rawRotate, {
+    stiffness: 220,
+    damping: 14,
+    mass: 0.7,
+  });
+
+  return (
+    <div
+      className={`flex flex-col items-center ${
+        idx === 4 ? "col-span-2 max-w-[200px] mx-auto w-full lg:col-span-1 lg:max-w-none" : ""
+      }`}
+    >
+      {/* Stationary Thread (never moves when tag swings) */}
+      <div
+        className="w-[1.5px] bg-[#620003]/25 h-6 lg:hidden"
+        aria-hidden="true"
+      />
+      <div
+        className="hidden lg:block w-[1.5px] bg-[#620003]/25"
+        style={{ height: tag.wireHeight }}
+        aria-hidden="true"
+      />
+
+      {/* Swinging Tag anchored at top pinhole */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+        style={{ rotate: springRotate, transformOrigin: "50% 18px" }}
+        onHoverStart={() => rawRotate.set(tag.rotation * -1.45)}
+        onHoverEnd={() => rawRotate.set(tag.rotation)}
+        onPan={(_, info) => {
+          const next = Math.max(-18, Math.min(18, tag.rotation + info.offset.x * 0.28));
+          rawRotate.set(next);
+        }}
+        onPanEnd={() => rawRotate.set(tag.rotation)}
+        className={`w-full rounded-[20px] p-3.5 sm:p-5 lg:p-6 shadow-[0_14px_34px_rgba(23,20,17,0.06)] border touch-pan-y select-none cursor-grab active:cursor-grabbing ${
+          isDark
+            ? "bg-[#620003] text-[#FDFBF9] border-[#620003]"
+            : "bg-white text-[#171411] border-[#171411]/10"
+        }`}
+      >
+        <div className="flex justify-center mb-3 sm:mb-4">
+          <span
+            className={`w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full border-2 ${
+              isDark
+                ? "bg-[#FDFBF9] border-[#DAB46D]/60"
+                : "bg-[#FDFBF9] border-[#620003]/30"
+            }`}
+            aria-hidden="true"
+          />
+        </div>
+
+        <div className="flex justify-center">
+          <span
+            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center ${
+              isDark ? "bg-[#DAB46D]" : "bg-[#FDFBF9]"
+            }`}
+          >
+            <Icon
+              className={`w-4 h-4 sm:w-5 sm:h-5 ${
+                isDark ? "text-[#171411]" : "text-[#620003]"
+              }`}
+            />
+          </span>
+        </div>
+
+        <h3 className="mt-3.5 sm:mt-5 text-center text-[14.5px] sm:text-[18px] font-medium tracking-[-0.015em] leading-snug">
+          {tag.title}
+        </h3>
+        <p
+          className={`mt-1.5 sm:mt-2 text-center text-[11.5px] sm:text-[13px] leading-[1.45] ${
+            isDark ? "text-[#FDFBF9]/80" : "text-[#171411]/70"
+          }`}
+        >
+          {tag.description}
+        </p>
+
+        <div
+          className={`mt-4 sm:mt-6 pt-2.5 sm:pt-3.5 border-t border-dashed text-center font-mono text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.1em] ${
+            isDark
+              ? "border-[#DAB46D]/30 text-[#DAB46D]/85"
+              : "border-[#171411]/15 text-[#171411]/50"
+          }`}
+        >
+          {tag.tagLabel}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function HomePage() {
   const [heroSlide, setHeroSlide] = useState(0);
@@ -457,98 +556,14 @@ export default function HomePage() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:block w-full h-[1.5px] bg-[#620003]/25 origin-left"
+              className="block w-full h-[1.5px] bg-[#620003]/25 origin-left"
               aria-hidden="true"
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-start">
-              {SMART_TAGS.map((tag, idx) => {
-                const isDark = tag.variant === "obsidian";
-                const Icon = tag.icon;
-                return (
-                  <motion.div
-                    key={tag.id}
-                    initial={{ opacity: 0, y: 18, rotate: tag.rotation }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                      rotate: tag.rotation,
-                    }}
-                    whileHover={{
-                      rotate: tag.rotation * -1.35,
-                      transition: { type: "spring", stiffness: 240, damping: 14 },
-                    }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 180,
-                      damping: 16,
-                      delay: idx * 0.05,
-                    }}
-                    className="flex flex-col items-center origin-top"
-                  >
-                    <div
-                      className="hidden lg:block w-[1.5px] bg-[#620003]/25"
-                      style={{ height: tag.wireHeight }}
-                      aria-hidden="true"
-                    />
-
-                    <div
-                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(23,20,17,0.06)] border ${
-                        isDark
-                          ? "bg-[#620003] text-[#FDFBF9] border-[#620003]"
-                          : "bg-white text-[#171411] border-[#171411]/10"
-                      }`}
-                    >
-                      <div className="flex justify-center mb-4">
-                        <span
-                          className={`w-3.5 h-3.5 rounded-full border-2 ${
-                            isDark
-                              ? "bg-[#FDFBF9] border-[#DAB46D]/60"
-                              : "bg-[#FDFBF9] border-[#620003]/30"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <div className="flex justify-center">
-                        <span
-                          className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            isDark ? "bg-[#DAB46D]" : "bg-[#FDFBF9]"
-                          }`}
-                        >
-                          <Icon
-                            className={`w-5 h-5 ${
-                              isDark ? "text-[#171411]" : "text-[#620003]"
-                            }`}
-                          />
-                        </span>
-                      </div>
-
-                      <h3 className="mt-5 text-center text-[18px] font-medium tracking-[-0.015em]">
-                        {tag.title}
-                      </h3>
-                      <p
-                        className={`mt-2 text-center text-[13px] leading-[1.45] ${
-                          isDark ? "text-[#FDFBF9]/80" : "text-[#171411]/70"
-                        }`}
-                      >
-                        {tag.description}
-                      </p>
-
-                      <div
-                        className={`mt-6 pt-3.5 border-t border-dashed text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
-                          isDark
-                            ? "border-[#DAB46D]/30 text-[#DAB46D]/85"
-                            : "border-[#171411]/15 text-[#171411]/50"
-                        }`}
-                      >
-                        {tag.tagLabel}
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 lg:gap-4 items-start">
+              {SMART_TAGS.map((tag, idx) => (
+                <HangingSmartTag key={tag.id} tag={tag} idx={idx} />
+              ))}
             </div>
           </div>
         </div>
