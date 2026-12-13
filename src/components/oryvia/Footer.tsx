@@ -62,7 +62,7 @@ export function OryviaFooter() {
   };
 
   return (
-    <footer className="relative bg-[#4a0d16] text-[#faf8f3] rounded-t-[28px] overflow-hidden mt-12">
+    <footer className="relative bg-[#171411] text-[#faf8f3] rounded-t-[28px] overflow-hidden mt-12">
       {/* Top Destination Marquee */}
       <div
         className={`marquee-wrapper relative border-b border-[#debf85]/18 py-5 sm:py-6 overflow-hidden ${
@@ -96,7 +96,7 @@ export function OryviaFooter() {
               ? "Play destination marquee"
               : "Pause destination marquee"
           }
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#32070e]/90 border border-[#debf85]/25 text-[#faf8f3]/80 hover:text-[#debf85] flex items-center justify-center backdrop-blur-sm opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#241e18]/90 border border-[#debf85]/25 text-[#faf8f3]/80 hover:text-[#debf85] flex items-center justify-center backdrop-blur-sm opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
         >
           {marqueePaused ? (
             <Play className="w-3.5 h-3.5" />

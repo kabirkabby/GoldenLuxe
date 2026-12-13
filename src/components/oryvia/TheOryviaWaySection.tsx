@@ -3,7 +3,6 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { EyebrowPill } from "./EyebrowPill";
 import { BlurRevealText } from "./BlurRevealText";
 import { AccentLink } from "./AccentLink";
 import { WavyRoute } from "./WavyRoute";
@@ -28,7 +27,7 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: -6, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(74,13,22,0.4)] border border-[#debf85]/40 bg-[#4a0d16] -rotate-6 z-10"
+          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#debf85]/45 bg-[#171411] -rotate-6 z-10"
         >
           <Image
             src="/images/distinction/guest-golden-temple-group.jpg"
@@ -46,7 +45,7 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: 5, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(74,13,22,0.4)] border border-[#debf85]/40 bg-[#4a0d16] rotate-5 z-10"
+          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#debf85]/45 bg-[#171411] rotate-5 z-10"
         >
           <Image
             src="/images/distinction/guest-heritage-family.jpg"
@@ -57,18 +56,16 @@ export function TheOryviaWaySection() {
           />
         </motion.div>
 
-        {/* Centered Editorial Copy */}
+        {/* Centered Editorial Copy (No subheading pill) */}
         <div className="relative z-20 max-w-[680px] mx-auto text-center">
-          <EyebrowPill variant="champagne">THE GOLDEN LUXE WAY</EyebrowPill>
-
           <BlurRevealText
             plain="First time in Amritsar?"
             italic="You’re in caring hands."
             as="h2"
-            className="mt-6 text-[36px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.06] tracking-[-0.04em] text-[#160d0f]"
+            className="text-[36px] sm:text-[50px] lg:text-[56px] font-medium leading-[1.06] tracking-[-0.04em] text-[#171411]"
           />
 
-          <p className="mt-6 text-[17px] sm:text-[18px] text-[#665c58] leading-[1.55] tracking-[-0.01em] max-w-[560px] mx-auto">
+          <p className="mt-6 text-[17px] sm:text-[18px] text-[#665e54] leading-[1.55] tracking-[-0.01em] max-w-[560px] mx-auto">
             Visiting India or Punjab for the first time should feel inspiring,
             never overwhelming. We greet you at the airport, guide you gently
             through sacred traditions, and look after your family like our own.

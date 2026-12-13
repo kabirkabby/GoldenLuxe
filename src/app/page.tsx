@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -9,15 +9,14 @@ import {
   Car,
   Clock,
   Headphones,
+  PlaneLanding,
   ShieldCheck,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import { TOURS_DATA } from "@/data/tours";
 import { GOLDEN_LUXE_JOURNAL } from "@/data/goldenLuxeJournal";
-import { ORYVIA_GUIDES } from "@/data/oryvia";
+import { HERO_CONTENT } from "@/data/siteContent";
 import { BlurRevealText } from "@/components/oryvia/BlurRevealText";
-import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
 import { OryviaButton, PlaneSvg } from "@/components/oryvia/OryviaButton";
 import { AccentLink } from "@/components/oryvia/AccentLink";
 import { FlightArc } from "@/components/oryvia/FlightArc";
@@ -62,17 +61,17 @@ const SMART_TAGS = [
     tagLabel: "TAG 01",
     title: "Warm Airport Welcome",
     description: "We greet you at arrivals with chilled water & zero stress.",
-    variant: "cream" as const,
+    variant: "white" as const,
     rotation: -1.6,
     wireHeight: 42,
-    icon: Sparkles,
+    icon: PlaneLanding,
   },
   {
     id: "tag-2",
     tagLabel: "TAG 02",
     title: "Gentle Sacred Guidance",
     description: "Respectful help with scarves, footwear & temple customs.",
-    variant: "maroon" as const,
+    variant: "obsidian" as const,
     rotation: 1.4,
     wireHeight: 54,
     icon: ShieldCheck,
@@ -82,7 +81,7 @@ const SMART_TAGS = [
     tagLabel: "TAG 03",
     title: "Beat the Crowds",
     description: "Timed Golden Temple & Wagah departures skip queues.",
-    variant: "cream" as const,
+    variant: "white" as const,
     rotation: -0.9,
     wireHeight: 38,
     icon: Sun,
@@ -92,7 +91,7 @@ const SMART_TAGS = [
     tagLabel: "TAG 04",
     title: "Your Pace, Your Way",
     description: "Private AC car that pauses whenever your family needs.",
-    variant: "maroon" as const,
+    variant: "obsidian" as const,
     rotation: 1.7,
     wireHeight: 48,
     icon: Car,
@@ -102,7 +101,7 @@ const SMART_TAGS = [
     tagLabel: "TAG 05",
     title: "24/7 Local Friend",
     description: "Fluent English & Punjabi care just one message away.",
-    variant: "cream" as const,
+    variant: "white" as const,
     rotation: -1.4,
     wireHeight: 40,
     icon: Headphones,
@@ -117,60 +116,72 @@ const HERO_STATS = [
 ];
 
 export default function HomePage() {
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_CONTENT.slides.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   const featuredPost =
     GOLDEN_LUXE_JOURNAL.find((p) => p.featured) ?? GOLDEN_LUXE_JOURNAL[0];
   const secondaryPosts = GOLDEN_LUXE_JOURNAL.filter(
     (p) => p.id !== featuredPost.id
   ).slice(0, 3);
-  const founder = ORYVIA_GUIDES[0];
 
   return (
-    <div className="bg-[#f1eee6] text-[#160d0f]">
-      {/* 1. HERO SECTION */}
+    <div className="bg-[#f1eee6] text-[#171411]">
+      {/* 1. HERO SECTION (3-SECOND SLIDESHOW + SLIGHT BLACK OVERLAY) */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[760px] sm:min-h-[840px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#4a0d16] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-6 sm:pb-8">
-          {/* Background Image & Gradient Scrim */}
-          <Image
-            src="/images/hero/golden-temple-arch.jpg"
-            alt="Sri Harmandir Sahib (Golden Temple) framed through historic archway"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(22,13,15,0.58) 0%, rgba(22,13,15,0.2) 45%, rgba(22,13,15,0.72) 100%)",
-            }}
-          />
+        <div className="relative min-h-[760px] sm:min-h-[840px] w-full rounded-[26px] sm:rounded-[28px] overflow-hidden bg-[#171411] flex flex-col justify-between px-5 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-6 sm:pb-8">
+          {/* 3-Second Crossfade Slideshow */}
+          <div className="absolute inset-0 z-0">
+            {HERO_CONTENT.slides.map((slide, idx) => {
+              const isActive = idx === heroSlide;
+              return (
+                <div
+                  key={slide.id}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                  }`}
+                >
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              );
+            })}
+            {/* Slight Black Overlay for crisp text readability */}
+            <div className="absolute inset-0 z-10 bg-black/45 pointer-events-none" />
+          </div>
 
-          {/* Main Hero Grid */}
-          <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-8 sm:py-10">
-            {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="glass">
-                WELCOME TO AMRITSAR • PRIVATE CONCIERGE
-              </EyebrowPill>
-
+          {/* Main Hero Copy (No subheading, no WORLD-ATQ FlightArc) */}
+          <div className="relative z-20 max-w-[1280px] w-full mx-auto my-auto py-8 sm:py-10">
+            <div className="max-w-2xl space-y-5">
               <BlurRevealText
                 plain="Discover Amritsar."
                 italic="Feel at Home."
                 as="h1"
                 immediate
                 italicClassName="text-[#debf85] block mt-1"
-                className="text-[44px] sm:text-[64px] lg:text-[80px] font-medium leading-[1.0] tracking-[-0.04em] text-[#faf8f3]"
+                className="text-[44px] sm:text-[64px] lg:text-[78px] font-medium leading-[1.0] tracking-[-0.04em] text-white"
               />
 
-              <p className="text-[16px] sm:text-[18px] text-[#faf8f3]/88 leading-[1.55] tracking-[-0.01em] max-w-[470px]">
+              <p className="text-[16px] sm:text-[18px] text-white/90 leading-[1.55] tracking-[-0.01em] max-w-[490px]">
                 Visiting Amritsar for the first time? From your warm airport
                 welcome to peaceful Golden Temple darshans and a seat at our
                 family table, we take care of every detail.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-                <OryviaButton href="/tours" variant="gold">
+                <OryviaButton href="/tours" variant="white-gold">
                   Explore Our Tours
                 </OryviaButton>
                 <OryviaButton href="/contact" variant="glass">
@@ -178,23 +189,18 @@ export default function HomePage() {
                 </OryviaButton>
               </div>
             </div>
-
-            {/* Right Flight Arc Overlay */}
-            <div className="hidden lg:flex lg:col-span-5 justify-end items-center">
-              <FlightArc fromLabel="WORLD" toLabel="ATQ" />
-            </div>
           </div>
 
           {/* Bottom Stats Bar + Kuch Khaas Floating Card */}
-          <div className="relative z-10 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div className="relative z-20 max-w-[1280px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
             {/* Stats Glass Strip */}
-            <div className="lg:col-span-8 rounded-[20px] bg-[#160d0f]/58 backdrop-blur-xl border border-[#debf85]/22 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#debf85]/18">
+            <div className="lg:col-span-8 rounded-[20px] bg-[#171411]/60 backdrop-blur-xl border border-[#debf85]/22 px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-0 sm:divide-x sm:divide-[#debf85]/18">
               {HERO_STATS.map((stat, idx) => (
                 <div key={stat.label} className={idx > 0 ? "sm:pl-6" : ""}>
                   <div className="text-[28px] sm:text-[36px] font-medium tracking-[-0.035em] leading-[1.1] text-[#debf85]">
                     {stat.value}
                   </div>
-                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/75">
+                  <div className="mt-1 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#faf8f3]/80">
                     {stat.label}
                   </div>
                 </div>
@@ -204,9 +210,9 @@ export default function HomePage() {
             {/* Kuch Khaas Signature Floating Card */}
             <Link
               href="/kuch-khaas"
-              className="lg:col-span-4 rounded-[20px] bg-[#faf8f3] p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#debf85]/35"
+              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl hover:-translate-y-0.5 transition-transform duration-300 group border border-[#debf85]/35"
             >
-              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#4a0d16] shrink-0">
+              <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#171411] shrink-0">
                 <Image
                   src="/images/kuch-khaas/pav-bhaji-thali.jpg"
                   alt="Kuch Khaas authentic home-cooked feast"
@@ -216,20 +222,20 @@ export default function HomePage() {
                 />
               </div>
               <div className="flex-1 min-w-0 pr-2">
-                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#614929]">
+                <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#9b7746]">
                   SIGNATURE LIVING EXPERIENCE
                 </div>
-                <div className="mt-0.5 text-[18px] font-medium text-[#160d0f] tracking-[-0.02em] truncate">
+                <div className="mt-0.5 text-[18px] font-medium text-[#171411] tracking-[-0.02em] truncate">
                   Kuch Khaas Home Feast
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#665c58]">
-                  <span className="font-medium text-[#4a0d16]">ATQ</span>
-                  <span className="flex-1 border-t border-dashed border-[#4a0d16]/30" />
+                <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#665e54]">
+                  <span className="font-medium text-[#171411]">ATQ</span>
+                  <span className="flex-1 border-t border-dashed border-[#614929]/30" />
                   <PlaneSvg className="w-3 h-3 text-[#9b7746]" />
-                  <span className="flex-1 border-t border-dashed border-[#4a0d16]/30" />
-                  <span className="font-medium text-[#4a0d16]">HOME</span>
+                  <span className="flex-1 border-t border-dashed border-[#614929]/30" />
+                  <span className="font-medium text-[#171411]">HOME</span>
                 </div>
-                <div className="mt-1 text-[12px] text-[#665c58] truncate">
+                <div className="mt-1 text-[12px] text-[#665e54] truncate">
                   3.5–4 hrs · Max 8 Guests · Family Table
                 </div>
               </div>
@@ -238,25 +244,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. THE GOLDEN LUXE WAY */}
+      {/* 2. SECOND SECTION (NO SUBHEADING + GURUDWARAS / FOOD / TRADITIONS) */}
       <TheOryviaWaySection />
 
-      {/* 3. EXPLORE CURATED TOURS (3-COLUMN WIDER CARDS) */}
+      {/* 3. SIGNATURE AMRITSAR ITINERARIES (WHITE WIDER CARDS, GOLDEN "ITINERARIES.") */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
-            <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="champagne">CURATED EXPEDITIONS</EyebrowPill>
+            <div className="lg:col-span-7">
               <BlurRevealText
                 plain="Signature Amritsar"
                 italic="itineraries."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+                italicClassName="text-gold-gradient"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4 lg:pb-1">
-              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.55]">
                 Explore our private 2-Night and 3-Night journeys thoughtfully
                 crafted around sacred pilgrimage, heritage, and culinary depth.
               </p>
@@ -272,16 +278,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. EXPERIENCE (DEEP ROYAL MAROON SECTION WITH POLAROIDS) */}
+      {/* 4. BEST & SAFEST EXPERIENCE (DARK OBSIDIAN SECTION WITH POLAROIDS) */}
       <section className="px-2.5 sm:px-4 my-8">
-        <div className="rounded-[28px] bg-[#4a0d16] text-[#faf8f3] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
+        <div className="rounded-[28px] bg-[#171411] text-[#faf8f3] py-20 sm:py-28 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1120px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
-              <div className="lg:col-span-7 space-y-5">
-                <EyebrowPill variant="dark">EXPERIENCE</EyebrowPill>
+              <div className="lg:col-span-7">
                 <BlurRevealText
-                  plain="Travel is not about seeing more."
-                  italic="It’s about feeling more."
+                  plain="We ensure the best"
+                  italic="and safest experience."
                   as="h2"
                   italicClassName="text-[#debf85] block mt-1"
                   className="text-[38px] sm:text-[52px] lg:text-[58px] font-medium leading-[1.04] tracking-[-0.04em] text-[#faf8f3]"
@@ -290,9 +295,9 @@ export default function HomePage() {
 
               <div className="lg:col-span-5 space-y-5">
                 <p className="text-[16px] sm:text-[17px] text-[#faf8f3]/82 leading-[1.55]">
-                  New to Punjab? We gently guide you through pre-dawn Golden Temple
-                  prayers, bustling old-city spice lanes, and our warm Kuch Khaas
-                  home kitchen—so you feel like a welcomed guest, never a tourist.
+                  New to Punjab? With verified private chauffeurs, respectful
+                  temple guidance, and trusted local kitchens, your family is
+                  cared for at every step.
                 </p>
                 <OryviaButton href="/gallery" variant="light">
                   Explore Our Gallery
@@ -318,14 +323,14 @@ export default function HomePage() {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative bg-[#faf8f3] text-[#160d0f] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.45)] max-w-[340px] mx-auto w-full"
+                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
                 >
                   <div
                     className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20"
                     aria-hidden="true"
                   />
 
-                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#160d0f]">
+                  <div className="relative h-[270px] sm:h-[290px] w-full rounded-[8px] overflow-hidden bg-[#171411]">
                     <Image
                       src={card.image}
                       alt={card.title}
@@ -337,14 +342,14 @@ export default function HomePage() {
 
                   <div className="mt-4 px-1">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-[11px] font-medium text-[#614929]">
+                      <span className="font-mono text-[11px] font-medium text-[#9b7746]">
                         {card.number}
                       </span>
-                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#4a0d16]">
+                      <h3 className="font-editorial text-[26px] leading-[1.15] text-[#171411]">
                         {card.title}
                       </h3>
                     </div>
-                    <p className="mt-1 text-[14px] text-[#665c58]">
+                    <p className="mt-1 text-[14px] text-[#665e54]">
                       {card.caption}
                     </p>
                   </div>
@@ -358,26 +363,25 @@ export default function HomePage() {
       {/* 5. THE EXPERIENCE (FILM SHOWCASE) */}
       <FilmShowcaseSection />
 
-      {/* 6. TRAVEL SMART (5 HANGING LUGGAGE TAGS) */}
+      {/* 6. HOW WE CARE FOR YOU (5 HANGING LUGGAGE TAGS) */}
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-            <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="champagne">HOW WE CARE FOR YOU</EyebrowPill>
+            <div className="lg:col-span-7">
               <BlurRevealText
                 plain="Thoughtful touches."
                 italic="Zero stress."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.55]">
                 From the moment your flight lands in Amritsar to your final
                 farewell, here is what we do to make your trip effortless.
               </p>
-              <OryviaButton href="/contact" variant="maroon">
+              <OryviaButton href="/contact" variant="obsidian">
                 Plan Your Journey
               </OryviaButton>
             </div>
@@ -385,13 +389,13 @@ export default function HomePage() {
 
           <div className="relative pt-2">
             <div
-              className="hidden lg:block w-full h-[1.5px] bg-[#4a0d16]/25"
+              className="hidden lg:block w-full h-[1.5px] bg-[#614929]/25"
               aria-hidden="true"
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 items-start">
               {SMART_TAGS.map((tag, idx) => {
-                const isMaroon = tag.variant === "maroon";
+                const isDark = tag.variant === "obsidian";
                 const Icon = tag.icon;
                 return (
                   <motion.div
@@ -413,24 +417,24 @@ export default function HomePage() {
                     className="flex flex-col items-center origin-top"
                   >
                     <div
-                      className="hidden lg:block w-[1.5px] bg-[#4a0d16]/25"
+                      className="hidden lg:block w-[1.5px] bg-[#614929]/25"
                       style={{ height: tag.wireHeight }}
                       aria-hidden="true"
                     />
 
                     <div
-                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(22,13,15,0.06)] border ${
-                        isMaroon
-                          ? "bg-[#4a0d16] text-[#faf8f3] border-[#4a0d16]"
-                          : "bg-[#faf8f3] text-[#160d0f] border-[#4a0d16]/10"
+                      className={`w-full rounded-[20px] p-5 sm:p-6 shadow-[0_14px_34px_rgba(23,20,17,0.06)] border ${
+                        isDark
+                          ? "bg-[#171411] text-[#faf8f3] border-[#171411]"
+                          : "bg-white text-[#171411] border-[#171411]/10"
                       }`}
                     >
                       <div className="flex justify-center mb-4">
                         <span
                           className={`w-3.5 h-3.5 rounded-full border-2 ${
-                            isMaroon
+                            isDark
                               ? "bg-[#f1eee6] border-[#debf85]/50"
-                              : "bg-[#f1eee6] border-[#4a0d16]/20"
+                              : "bg-[#f1eee6] border-[#614929]/25"
                           }`}
                           aria-hidden="true"
                         />
@@ -439,12 +443,12 @@ export default function HomePage() {
                       <div className="flex justify-center">
                         <span
                           className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            isMaroon ? "bg-gold-gradient" : "bg-[#ede3cf]"
+                            isDark ? "bg-gold-gradient" : "bg-[#ede3cf]"
                           }`}
                         >
                           <Icon
                             className={`w-5 h-5 ${
-                              isMaroon ? "text-[#faf8f3]" : "text-[#4a0d16]"
+                              isDark ? "text-[#faf8f3]" : "text-[#614929]"
                             }`}
                           />
                         </span>
@@ -455,7 +459,7 @@ export default function HomePage() {
                       </h3>
                       <p
                         className={`mt-2 text-center text-[13px] leading-[1.45] ${
-                          isMaroon ? "text-[#faf8f3]/78" : "text-[#665c58]"
+                          isDark ? "text-[#faf8f3]/78" : "text-[#665e54]"
                         }`}
                       >
                         {tag.description}
@@ -463,9 +467,9 @@ export default function HomePage() {
 
                       <div
                         className={`mt-6 pt-3.5 border-t border-dashed text-center font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
-                          isMaroon
+                          isDark
                             ? "border-[#debf85]/25 text-[#debf85]/75"
-                            : "border-[#4a0d16]/15 text-[#a39790]"
+                            : "border-[#171411]/15 text-[#9e9589]"
                         }`}
                       >
                         {tag.tagLabel}
@@ -485,27 +489,26 @@ export default function HomePage() {
       {/* 8. WHY GOLDEN LUXE (COMPASS + 6 PROMISES) */}
       <WhyOryviaSection />
 
-      {/* 9. MEET OUR TEAM (PASSPORT BOOKLET — KEPT AS IS UNTIL TEAM DETAILS PROVIDED) */}
+      {/* 9. KUCH KHAAS PASSPORT BOOKLET SECTION */}
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
-            <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="champagne">MEET OUR TEAM</EyebrowPill>
+            <div className="lg:col-span-7">
               <BlurRevealText
-                plain="People who"
-                italic="know the way."
+                plain="A seat at our"
+                italic="Kuch Khaas table."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
-                Behind every journey is a dedicated team of local hosts,
-                chauffeurs, and storytellers making your Amritsar visit
-                unforgettable.
+              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.55]">
+                Step inside our welcoming Amritsar family home—not a commercial
+                restaurant, but an intimate kitchen where spices, stories, and
+                meals are shared together.
               </p>
-              <AccentLink href="/about#guides">Meet Our Team</AccentLink>
+              <AccentLink href="/kuch-khaas">Explore Kuch Khaas</AccentLink>
             </div>
           </div>
 
@@ -514,18 +517,18 @@ export default function HomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[26px] bg-[#4a0d16] text-[#faf8f3] p-6 sm:p-10 shadow-[0_24px_60px_rgba(74,13,22,0.18)] overflow-hidden"
+            className="relative rounded-[26px] bg-[#171411] text-[#faf8f3] p-6 sm:p-10 shadow-[0_24px_60px_rgba(23,20,17,0.2)] overflow-hidden"
           >
-            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#debf85]/18 font-mono text-[11px] uppercase tracking-[0.12em] text-[#debf85]/65">
-              <span>PASSPORT · PASSEPORT</span>
-              <span>GOLDEN LUXE</span>
+            <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#debf85]/18 font-mono text-[11px] uppercase tracking-[0.12em] text-[#debf85]/70">
+              <span>HOME KITCHEN · HOSPITALITY</span>
+              <span>KUCH KHAAS</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#160d0f]">
+              <div className="lg:col-span-4 relative h-[320px] sm:h-[380px] rounded-[18px] overflow-hidden bg-[#26211b]">
                 <Image
-                  src={founder.portrait}
-                  alt={`${founder.givenName} ${founder.surname}`}
+                  src="/images/kuch-khaas/home-kitchen-interior.jpg"
+                  alt="Kuch Khaas welcoming Amritsar home kitchen"
                   fill
                   sizes="(max-width: 1024px) 100vw, 340px"
                   className="object-cover"
@@ -536,70 +539,72 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      SURNAME
+                      EXPERIENCE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.surname}
+                      Kuch Khaas
                     </div>
                   </div>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      GIVEN NAME
+                      SETTING
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.givenName}
+                      Family Home Kitchen
                     </div>
                   </div>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      BASED IN
+                      LOCATION
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.basedIn}
+                      Amritsar, Punjab
                     </div>
                   </div>
 
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      ROLE
+                      SESSIONS
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.role}
+                      Home Feast & High Tea
                     </div>
                   </div>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      ISSUED
+                      GROUP SIZE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.issued}
+                      Max 8 Guests
                     </div>
                   </div>
                   <div>
                     <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]/65">
-                      JOURNEYS LED
+                      CUISINE
                     </div>
                     <div className="mt-1 text-[17px] sm:text-[19px] font-medium">
-                      {founder.journeysLed}
+                      100% Fresh Homestyle
                     </div>
                   </div>
                 </div>
 
                 <div className="border-t border-dashed border-[#debf85]/22 pt-6">
                   <p className="text-[19px] sm:text-[23px] font-medium leading-[1.38] tracking-[-0.02em] text-[#faf8f3]/95 max-w-2xl">
-                    {founder.quote}
+                    &ldquo;Every dish is prepared fresh, by hand, and shared
+                    together around our family dining table with genuine laughter
+                    and warmth.&rdquo;
                   </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
-                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#debf85]/40 leading-relaxed break-all">
-                    <div>{founder.mrzLine1}</div>
-                    <div>{founder.mrzLine2}</div>
+                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[0.14em] text-[#debf85]/42 leading-relaxed break-all">
+                    <div>P&lt;GLTKUCH&lt;&lt;KHAAS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+                    <div>ASR2018&lt;&lt;HOME&lt;&lt;KITCHEN&lt;&lt;FAMILY&lt;&lt;TABLE&lt;&lt;&lt;&lt;&lt;&lt;08</div>
                   </div>
 
                   <div className="shrink-0 self-end">
                     <CircularSeal
-                      text="• AMRITSAR • GOLDEN TEMPLE • WAGAH • KUCH KHAAS "
+                      text="• KUCH KHAAS • HOME KITCHEN • AMRITSAR • "
                       variant="gold"
                       size={98}
                       centerIcon="compass"
@@ -616,18 +621,17 @@ export default function HomePage() {
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-14">
-            <div className="lg:col-span-7 space-y-5">
-              <EyebrowPill variant="champagne">THE JOURNAL</EyebrowPill>
+            <div className="lg:col-span-7">
               <BlurRevealText
                 plain="Stories worth"
                 italic="traveling for."
                 as="h2"
-                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+                className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
               />
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.55]">
+              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.55]">
                 Insider guides to Golden Temple etiquette, walled-city culinary
                 lanes, and planning peaceful family visits to Amritsar.
               </p>
@@ -641,7 +645,7 @@ export default function HomePage() {
               href={`/journal/${featuredPost.slug}`}
               className="lg:col-span-6 group block"
             >
-              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#4a0d16]">
+              <div className="relative h-[260px] sm:h-[300px] w-full rounded-[20px] overflow-hidden bg-[#171411]">
                 <Image
                   src={featuredPost.image}
                   alt={featuredPost.title}
@@ -652,22 +656,22 @@ export default function HomePage() {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#a39790]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#9e9589]">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{featuredPost.readTime}</span>
                 </div>
 
-                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#160d0f] tracking-[-0.025em] leading-[1.2] group-hover:text-[#4a0d16] transition-colors">
+                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#171411] tracking-[-0.025em] leading-[1.2] group-hover:text-[#614929] transition-colors">
                   {featuredPost.title}
                 </h3>
 
-                <p className="text-[15px] text-[#665c58] leading-[1.5]">
+                <p className="text-[15px] text-[#665e54] leading-[1.5]">
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#160d0f]">
+                <div className="pt-2 inline-flex items-center gap-2.5 text-[15px] font-medium text-[#171411]">
                   <span>Read story</span>
-                  <span className="w-7 h-7 rounded-lg bg-[#ede3cf] text-[#4a0d16] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#4a0d16] group-hover:text-[#debf85]">
+                  <span className="w-7 h-7 rounded-lg bg-[#ede3cf] text-[#614929] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#171411] group-hover:text-[#debf85]">
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -675,7 +679,7 @@ export default function HomePage() {
             </Link>
 
             {/* Right 3 Stacked Articles */}
-            <div className="lg:col-span-6 divide-y divide-[#4a0d16]/12">
+            <div className="lg:col-span-6 divide-y divide-[#171411]/12">
               {secondaryPosts.map((post, idx) => (
                 <Link
                   key={post.id}
@@ -684,7 +688,7 @@ export default function HomePage() {
                     idx === 0 ? "pb-6" : "py-6"
                   }`}
                 >
-                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#4a0d16] shrink-0">
+                  <div className="relative w-[132px] sm:w-[150px] h-[98px] sm:h-[112px] rounded-[14px] overflow-hidden bg-[#171411] shrink-0">
                     <Image
                       src={post.image}
                       alt={post.title}
@@ -694,11 +698,11 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#a39790]">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#9e9589]">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#160d0f] tracking-[-0.015em] leading-[1.3] group-hover:text-[#4a0d16] transition-colors">
+                    <h3 className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.3] group-hover:text-[#614929] transition-colors">
                       {post.title}
                     </h3>
                   </div>
@@ -715,7 +719,7 @@ export default function HomePage() {
       {/* 12. START EXPLORING CTA BANNER */}
       <section className="py-12 sm:py-16">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#4a0d16] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="relative min-h-[500px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#171411] p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
             <Image
               src="/images/hero/punjabi-royal-thali.jpg"
               alt="Authentic Punjabi hospitality in Amritsar"
@@ -727,7 +731,7 @@ export default function HomePage() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(22,13,15,0.25) 0%, rgba(22,13,15,0.62) 100%)",
+                  "linear-gradient(90deg, rgba(23,20,17,0.28) 0%, rgba(23,20,17,0.68) 100%)",
               }}
             />
 
@@ -737,9 +741,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Frosted Glass CTA Card */}
-            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#160d0f]/62 backdrop-blur-xl border border-[#debf85]/25 p-7 sm:p-10 text-[#faf8f3] space-y-5">
-              <EyebrowPill variant="dark">START EXPLORING</EyebrowPill>
-
+            <div className="relative z-10 w-full lg:w-[460px] rounded-[22px] bg-[#171411]/68 backdrop-blur-xl border border-[#debf85]/25 p-7 sm:p-10 text-[#faf8f3] space-y-5">
               <h2 className="text-[32px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.035em] text-[#faf8f3]">
                 First time in Amritsar? Welcome home.
               </h2>
@@ -751,7 +753,7 @@ export default function HomePage() {
               </p>
 
               <div className="pt-2">
-                <OryviaButton href="/contact" variant="gold">
+                <OryviaButton href="/contact" variant="white-gold">
                   Plan Your Journey
                 </OryviaButton>
               </div>

@@ -9,7 +9,6 @@ import {
   GoldenLuxeGalleryCategory,
   GoldenLuxeGalleryItem,
 } from "@/data/goldenLuxeGallery";
-import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
 import { BlurRevealText } from "@/components/oryvia/BlurRevealText";
 
 const GALLERY_FILTERS: ("All Moments" | GoldenLuxeGalleryCategory)[] = [
@@ -34,12 +33,11 @@ export default function GalleryPage() {
       : GOLDEN_LUXE_GALLERY.filter((item) => item.category === filter);
 
   return (
-    <div className="bg-[#f1eee6] text-[#160d0f]">
-      {/* Deep Maroon Rounded Hero */}
+    <div className="bg-[#f1eee6] text-[#171411]">
+      {/* Dark Obsidian Rounded Hero */}
       <section className="p-2.5 sm:p-4">
-        <div className="rounded-[28px] bg-[#4a0d16] text-[#faf8f3] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
+        <div className="rounded-[28px] bg-[#171411] text-[#faf8f3] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
           <div className="max-w-[1120px] mx-auto space-y-6">
-            <EyebrowPill variant="dark">THE GOLDEN LUXE GALLERY</EyebrowPill>
             <BlurRevealText
               plain="Moments worth"
               italic="keeping."
@@ -77,14 +75,14 @@ export default function GalleryPage() {
                   className={`relative px-4 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "text-[#faf8f3]"
-                      : "text-[#665c58] hover:text-[#160d0f] bg-[#faf8f3] border border-[#4a0d16]/12"
+                      : "text-[#665e54] hover:text-[#171411] bg-white border border-[#171411]/12"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="galleryFilterPill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#4a0d16]"
+                      className="absolute inset-0 rounded-full bg-[#171411]"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -112,7 +110,7 @@ export default function GalleryPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4 }}
                   onClick={() => setActivePhoto(item)}
-                  className={`relative break-inside-avoid rounded-[20px] overflow-hidden bg-[#4a0d16] group cursor-pointer shadow-sm hover:shadow-xl transition-shadow ${heightClass}`}
+                  className={`relative break-inside-avoid rounded-[20px] overflow-hidden bg-[#171411] group cursor-pointer shadow-sm hover:shadow-xl transition-shadow ${heightClass}`}
                 >
                   <Image
                     src={item.image}
@@ -125,10 +123,10 @@ export default function GalleryPage() {
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(22,13,15,0.08) 40%, rgba(22,13,15,0.75) 100%)",
+                        "linear-gradient(180deg, rgba(23,20,17,0.08) 40%, rgba(23,20,17,0.75) 100%)",
                     }}
                   />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#160d0f]/55 backdrop-blur-md border border-[#debf85]/25 font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]">
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#171411]/60 backdrop-blur-md border border-[#debf85]/25 font-mono text-[10px] uppercase tracking-[0.08em] text-[#debf85]">
                     {item.category}
                   </span>
                   <div className="absolute bottom-4 left-4 right-4 text-[#faf8f3]">
@@ -154,20 +152,20 @@ export default function GalleryPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-50 bg-[#160d0f]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#171411]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-[24px] overflow-hidden bg-[#4a0d16] shadow-2xl"
+              className="relative max-w-4xl w-full rounded-[24px] overflow-hidden bg-[#171411] shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setActivePhoto(null)}
                 aria-label="Close photo preview"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#160d0f]/60 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#171411]/70 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -186,7 +184,9 @@ export default function GalleryPage() {
                     {activePhoto.location}
                   </p>
                 </div>
-                <EyebrowPill variant="dark">{activePhoto.category}</EyebrowPill>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#faf8f3]/75">
+                  {activePhoto.category}
+                </span>
               </div>
             </motion.div>
           </motion.div>

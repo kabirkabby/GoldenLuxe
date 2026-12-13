@@ -6,18 +6,16 @@ import {
   FLEET_HERO,
   FLEET_VEHICLES,
 } from "@/data/fleet";
-import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
 import { BlurRevealText } from "@/components/oryvia/BlurRevealText";
 import { OryviaButton } from "@/components/oryvia/OryviaButton";
 
 export default function FleetPage() {
   return (
-    <div className="bg-[#f1eee6] text-[#160d0f]">
+    <div className="bg-[#f1eee6] text-[#171411]">
       {/* Hero Banner */}
       <section className="p-2.5 sm:p-4">
-        <div className="rounded-[28px] bg-[#4a0d16] text-[#faf8f3] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
+        <div className="rounded-[28px] bg-[#171411] text-[#faf8f3] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
           <div className="max-w-[1120px] mx-auto space-y-6">
-            <EyebrowPill variant="dark">{FLEET_HERO.eyebrow}</EyebrowPill>
             <BlurRevealText
               plain="Executive fleet &"
               italic="chauffeur standards."
@@ -42,16 +40,16 @@ export default function FleetPage() {
       {/* Chauffeur Standards */}
       <section className="py-16 sm:py-22">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
-          <div className="rounded-[24px] bg-[#faf8f3] p-7 sm:p-10 border border-[#4a0d16]/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="rounded-[24px] bg-white p-7 sm:p-10 border border-[#171411]/10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {CHAUFFEUR_STANDARDS.map((item) => (
               <div key={item.code} className="space-y-3">
                 <span className="font-mono text-[12px] font-medium text-[#9b7746]">
                   {item.code}
                 </span>
-                <h2 className="text-[19px] font-medium text-[#160d0f]">
+                <h2 className="text-[19px] font-medium text-[#171411]">
                   {item.title}
                 </h2>
-                <p className="text-[14px] text-[#665c58] leading-[1.6]">
+                <p className="text-[14px] text-[#665e54] leading-[1.6]">
                   {item.description}
                 </p>
               </div>
@@ -63,8 +61,7 @@ export default function FleetPage() {
       {/* Vehicles Showcase */}
       <section className="py-8 sm:py-16 pb-24">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-12">
-          <div className="text-center max-w-xl mx-auto space-y-4">
-            <EyebrowPill variant="champagne">OUR PRIVATE FLEET</EyebrowPill>
+          <div className="text-center max-w-xl mx-auto">
             <BlurRevealText
               plain="Select your"
               italic="preferred ride."
@@ -77,9 +74,9 @@ export default function FleetPage() {
             {FLEET_VEHICLES.map((v, idx) => (
               <div
                 key={idx}
-                className="rounded-[24px] bg-[#faf8f3] border border-[#4a0d16]/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center p-3 gap-6 shadow-sm"
+                className="rounded-[24px] bg-white border border-[#171411]/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center p-3 gap-6 shadow-sm"
               >
-                <div className="lg:col-span-5 relative h-72 sm:h-88 w-full rounded-[18px] overflow-hidden bg-[#4a0d16]">
+                <div className="lg:col-span-5 relative h-72 sm:h-88 w-full rounded-[18px] overflow-hidden bg-[#171411]">
                   <Image
                     src={v.image}
                     alt={v.name}
@@ -87,14 +84,14 @@ export default function FleetPage() {
                     sizes="(max-width: 1024px) 100vw, 440px"
                     className="object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#160d0f]/75 backdrop-blur-md border border-[#debf85]/30 font-mono text-[10px] uppercase tracking-[0.06em] text-[#debf85]">
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#171411]/75 backdrop-blur-md border border-[#debf85]/30 font-mono text-[10px] uppercase tracking-[0.06em] text-[#debf85]">
                     {v.capacity}
                   </span>
                 </div>
 
                 <div className="lg:col-span-7 p-4 sm:p-6 space-y-5">
                   <div>
-                    <h3 className="text-[26px] sm:text-[30px] font-medium tracking-[-0.025em] text-[#160d0f]">
+                    <h3 className="text-[26px] sm:text-[30px] font-medium tracking-[-0.025em] text-[#171411]">
                       {v.name}
                     </h3>
                     <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#614929] mt-1">
@@ -102,27 +99,27 @@ export default function FleetPage() {
                     </p>
                   </div>
 
-                  <div className="text-[14px] text-[#665c58]">
+                  <div className="text-[14px] text-[#665e54]">
                     Luggage Capacity:{" "}
-                    <strong className="text-[#160d0f] font-medium">
+                    <strong className="text-[#171411] font-medium">
                       {v.luggage}
                     </strong>
                   </div>
 
-                  <ul className="space-y-2 pt-3 border-t border-[#4a0d16]/10">
+                  <ul className="space-y-2 pt-3 border-t border-[#171411]/10">
                     {v.features.map((f, fIdx) => (
                       <li
                         key={fIdx}
-                        className="flex items-start gap-2.5 text-[14px] text-[#665c58]"
+                        className="flex items-start gap-2.5 text-[14px] text-[#665e54]"
                       >
-                        <Check className="w-4 h-4 text-[#614929] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#9b7746] shrink-0 mt-0.5" />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
 
                   <div className="pt-2">
-                    <OryviaButton href="/contact" variant="maroon">
+                    <OryviaButton href="/contact" variant="obsidian">
                       Reserve with Itinerary
                     </OryviaButton>
                   </div>

@@ -42,8 +42,8 @@ export function InteractiveCompass({
           cx="120"
           cy="120"
           r="112"
-          fill="rgba(250, 248, 243, 0.4)"
-          stroke="rgba(74, 13, 22, 0.16)"
+          fill="rgba(255, 255, 255, 0.55)"
+          stroke="rgba(97, 73, 41, 0.2)"
           strokeWidth="1"
         />
 
@@ -68,10 +68,10 @@ export function InteractiveCompass({
               y2={y2}
               stroke={
                 isMajor
-                  ? "rgba(74, 13, 22, 0.85)"
+                  ? "rgba(97, 73, 41, 0.85)"
                   : isMid
                     ? "rgba(97, 73, 41, 0.4)"
-                    : "rgba(22, 13, 15, 0.14)"
+                    : "rgba(23, 20, 17, 0.14)"
               }
               strokeWidth={isMajor ? 1.5 : 1}
               strokeLinecap="round"
@@ -161,8 +161,8 @@ export function InteractiveCompass({
         <polygon points="120,115 170,120 120,125" fill="rgba(22, 13, 15, 0.08)" />
         <polygon points="120,115 70,120 120,125" fill="rgba(22, 13, 15, 0.08)" />
         <polygon points="120,38 113,120 127,120" fill="url(#goldNeedleFill)" />
-        <polygon points="120,202 113,120 127,120" fill="#4a0d16" />
-        <circle cx="120" cy="120" r="7" fill="#faf8f3" stroke="#4a0d16" strokeWidth="2.5" />
+        <polygon points="120,202 113,120 127,120" fill="#171411" />
+        <circle cx="120" cy="120" r="7" fill="#ffffff" stroke="#171411" strokeWidth="2.5" />
       </motion.svg>
     </div>
   );

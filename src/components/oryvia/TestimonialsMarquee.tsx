@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Pause, Play, Star } from "lucide-react";
 import { GOLDEN_LUXE_TESTIMONIALS } from "@/data/testimonials";
-import { EyebrowPill } from "./EyebrowPill";
 import { BlurRevealText } from "./BlurRevealText";
 import { SplitFlapStat } from "./SplitFlapStat";
 
@@ -27,20 +26,19 @@ export function TestimonialsSection() {
   return (
     <section className="py-20 sm:py-28 overflow-hidden">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8 text-center">
-        <EyebrowPill variant="champagne">GUEST REFLECTIONS</EyebrowPill>
         <BlurRevealText
           plain="Loved by NRIs &"
           italic="discerning visitors."
           as="h2"
-          className="mt-5 text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+          className="text-[38px] sm:text-[52px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
         />
-        <p className="mt-4 text-[17px] sm:text-[19px] text-[#665c58] tracking-[-0.01em] max-w-xl mx-auto">
+        <p className="mt-4 text-[17px] sm:text-[19px] text-[#665e54] tracking-[-0.01em] max-w-xl mx-auto">
           From first-time visitors from overseas to multi-generation NRI families,
           here is how it feels to explore Amritsar with a friend by your side.
         </p>
 
         {/* Split-Flap Stats Row */}
-        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-[#4a0d16]/18">
+        <div className="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-[#171411]/16">
           {TRUST_STATS.map((stat) => (
             <div key={stat.label} className="lg:px-4">
               <SplitFlapStat value={stat.value} label={stat.label} />
@@ -61,7 +59,7 @@ export function TestimonialsSection() {
               {GOLDEN_LUXE_TESTIMONIALS.map((t, idx) => (
                 <article
                   key={`${dup}-${t.name}`}
-                  className="w-[340px] sm:w-[540px] rounded-[22px] bg-[#faf8f3] p-6 sm:p-7 border border-[#4a0d16]/10 shadow-[0_10px_34px_rgba(22,13,15,0.05)] grid grid-cols-1 sm:grid-cols-12 gap-5 shrink-0"
+                  className="w-[340px] sm:w-[540px] rounded-[22px] bg-white p-6 sm:p-7 border border-[#171411]/8 shadow-[0_10px_34px_rgba(23,20,17,0.05)] grid grid-cols-1 sm:grid-cols-12 gap-5 shrink-0"
                 >
                   {/* Left Quote */}
                   <div className="sm:col-span-7 flex flex-col justify-between gap-5">
@@ -78,7 +76,7 @@ export function TestimonialsSection() {
                           strokeWidth="1.4"
                         />
                       </svg>
-                      <p className="text-[15px] sm:text-[17px] font-medium text-[#160d0f] tracking-[-0.015em] leading-[1.4]">
+                      <p className="text-[15px] sm:text-[17px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.4]">
                         {t.quote}
                       </p>
                     </div>
@@ -91,9 +89,8 @@ export function TestimonialsSection() {
                   </div>
 
                   {/* Right Postcard Stamp & Address */}
-                  <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#4a0d16]/18 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
+                  <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#171411]/16 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
                     <div className="flex items-start justify-between gap-2">
-                      {/* Rotated Postmark Circle */}
                       <div className="w-12 h-12 rounded-full border border-[#614929]/45 flex flex-col items-center justify-center -rotate-12 text-[#614929] font-mono text-[8px] leading-tight shrink-0">
                         <span>AMRITSAR</span>
                         <span className="border-t border-[#614929]/35 pt-0.5 mt-0.5">
@@ -101,8 +98,7 @@ export function TestimonialsSection() {
                         </span>
                       </div>
 
-                      {/* Stamp Avatar */}
-                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#faf8f3] p-1 border border-dashed border-[#4a0d16]/25 shadow-xs rotate-2 shrink-0">
+                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#faf8f3] p-1 border border-dashed border-[#171411]/20 shadow-xs rotate-2 shrink-0">
                         <div className="relative w-full h-full overflow-hidden rounded-[2px]">
                           <Image
                             src={AVATAR_MAP[idx % AVATAR_MAP.length]}
@@ -115,14 +111,14 @@ export function TestimonialsSection() {
                       </div>
                     </div>
 
-                    <div className="divide-y divide-[#160d0f]/12 text-left">
-                      <div className="pb-1.5 text-[14px] font-medium text-[#160d0f]">
+                    <div className="divide-y divide-[#171411]/12 text-left">
+                      <div className="pb-1.5 text-[14px] font-medium text-[#171411]">
                         {t.name}
                       </div>
-                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#4a0d16]">
+                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#614929]">
                         {t.date}
                       </div>
-                      <div className="pt-1.5 text-[11px] text-[#665c58] leading-snug">
+                      <div className="pt-1.5 text-[11px] text-[#665e54] leading-snug">
                         {t.location}
                       </div>
                     </div>
@@ -139,7 +135,7 @@ export function TestimonialsSection() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume guest stories" : "Pause guest stories"}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#faf8f3] border border-[#4a0d16]/12 font-mono text-[10px] uppercase tracking-[0.08em] text-[#665c58] hover:text-[#160d0f] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#171411]/12 font-mono text-[10px] uppercase tracking-[0.08em] text-[#665e54] hover:text-[#171411] cursor-pointer"
           >
             {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
             <span>{paused ? "Play" : "Pause"}</span>

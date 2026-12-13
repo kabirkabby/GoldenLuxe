@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
 import { GOLDEN_LUXE_JOURNAL } from "@/data/goldenLuxeJournal";
 import { AccentLink } from "@/components/oryvia/AccentLink";
-import { EyebrowPill } from "@/components/oryvia/EyebrowPill";
 
 export function generateStaticParams() {
   return GOLDEN_LUXE_JOURNAL.map((post) => ({
@@ -25,17 +24,16 @@ async function JournalArticleContent({
   }
 
   return (
-    <article className="bg-[#f1eee6] text-[#160d0f] pt-32 sm:pt-36 pb-20">
+    <article className="bg-[#f1eee6] text-[#171411] pt-32 sm:pt-36 pb-20">
       <div className="max-w-[780px] mx-auto px-5 sm:px-8 space-y-8">
         <div>
           <AccentLink href="/journal">Back to the Journal</AccentLink>
         </div>
 
-        <div className="flex items-center gap-3">
-          <EyebrowPill variant="champagne">{post.category}</EyebrowPill>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665c58]">
-            <Clock className="w-3.5 h-3.5" />
-            {post.readTime}
+        <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665e54]">
+          <Clock className="w-3.5 h-3.5 text-[#9b7746]" />
+          <span>
+            {post.category} · {post.readTime}
           </span>
         </div>
 
@@ -43,17 +41,17 @@ async function JournalArticleContent({
           {post.title}
         </h1>
 
-        <p className="text-[18px] sm:text-[20px] text-[#665c58] leading-[1.5]">
+        <p className="text-[18px] sm:text-[20px] text-[#665e54] leading-[1.5]">
           {post.excerpt}
         </p>
 
-        <div className="flex items-center gap-4 pt-2 border-t border-[#4a0d16]/12 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665c58]">
-          <span className="text-[#4a0d16] font-medium">{post.author}</span>
+        <div className="flex items-center gap-4 pt-2 border-t border-[#171411]/12 font-mono text-[11px] uppercase tracking-[0.08em] text-[#665e54]">
+          <span className="text-[#614929] font-medium">{post.author}</span>
           <span>·</span>
           <span>{post.date}</span>
         </div>
 
-        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#4a0d16] shadow-lg">
+        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#171411] shadow-lg">
           <Image
             src={post.image}
             alt={post.title}
@@ -64,17 +62,17 @@ async function JournalArticleContent({
           />
         </div>
 
-        <p className="text-[18px] sm:text-[20px] font-medium leading-[1.55] text-[#160d0f]">
+        <p className="text-[18px] sm:text-[20px] font-medium leading-[1.55] text-[#171411]">
           {post.intro}
         </p>
 
         <div className="space-y-9 pt-4">
           {post.sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#4a0d16]">
+              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#614929]">
                 {section.heading}
               </h2>
-              <p className="text-[16px] sm:text-[17px] text-[#665c58] leading-[1.7]">
+              <p className="text-[16px] sm:text-[17px] text-[#665e54] leading-[1.7]">
                 {section.body}
               </p>
             </section>

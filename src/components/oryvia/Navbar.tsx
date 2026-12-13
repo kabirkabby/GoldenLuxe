@@ -24,17 +24,17 @@ export function OryviaNavbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <div className="max-w-[1100px] mx-auto pointer-events-auto">
-        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#faf8f3]/90 backdrop-blur-xl border border-[#4a0d16]/12 shadow-[0_8px_30px_rgba(22,13,15,0.08)]">
+        <div className="flex items-center justify-between gap-2.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-[#171411]/10 shadow-[0_8px_30px_rgba(23,20,17,0.08)]">
           {/* Brand */}
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 pl-1 pr-2 py-0.5 group shrink-0"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#4a0d16] text-[#debf85] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+            <span className="w-8 h-8 rounded-lg bg-[#171411] text-[#debf85] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
               <Compass className="w-4 h-4" />
             </span>
-            <span className="text-[14px] sm:text-[15px] font-medium tracking-[0.12em] uppercase text-[#160d0f] whitespace-nowrap">
+            <span className="text-[14px] sm:text-[15px] font-medium tracking-[0.12em] uppercase text-[#171411] whitespace-nowrap">
               GOLDEN LUXE
             </span>
           </Link>
@@ -55,8 +55,8 @@ export function OryviaNavbar() {
                   href={item.href}
                   className={`text-[13.5px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
-                      ? "text-[#4a0d16]"
-                      : "text-[#665c58] hover:text-[#160d0f]"
+                      ? "text-[#614929]"
+                      : "text-[#665e54] hover:text-[#171411]"
                   }`}
                 >
                   {item.label}
@@ -67,7 +67,7 @@ export function OryviaNavbar() {
 
           {/* Desktop Right CTA */}
           <div className="hidden lg:block shrink-0">
-            <OryviaButton href="/contact" variant="maroon" compact>
+            <OryviaButton href="/contact" variant="obsidian" compact>
               Plan Your Journey
             </OryviaButton>
           </div>
@@ -76,7 +76,7 @@ export function OryviaNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-xl bg-[#4a0d16] text-[#faf8f3] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-10 h-10 rounded-xl bg-[#171411] text-[#faf8f3] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -101,7 +101,7 @@ export function OryviaNavbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="lg:hidden mt-2.5 p-5 rounded-[24px] bg-[#faf8f3]/98 backdrop-blur-xl border border-[#4a0d16]/12 shadow-2xl space-y-4"
+              className="lg:hidden mt-2.5 p-5 rounded-[24px] bg-white/98 backdrop-blur-xl border border-[#171411]/10 shadow-2xl space-y-4"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile Primary">
                 {NAV_LINKS.map((item) => {
@@ -116,8 +116,8 @@ export function OryviaNavbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`px-3 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
                         isActive
-                          ? "bg-[#ede3cf] text-[#4a0d16]"
-                          : "text-[#665c58] hover:text-[#160d0f]"
+                          ? "bg-[#ede3cf] text-[#614929]"
+                          : "text-[#665e54] hover:text-[#171411]"
                       }`}
                     >
                       {item.label}
@@ -125,10 +125,10 @@ export function OryviaNavbar() {
                   );
                 })}
               </nav>
-              <div className="pt-2 border-t border-[#160d0f]/10">
+              <div className="pt-2 border-t border-[#171411]/10">
                 <OryviaButton
                   href="/contact"
-                  variant="maroon"
+                  variant="obsidian"
                   className="w-full"
                   onClick={() => setMobileOpen(false)}
                 >

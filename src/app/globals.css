@@ -15,15 +15,14 @@
   --font-led: "LED Dot-Matrix", var(--font-geist-mono), monospace;
 
   --color-cream: #f1eee6;
-  --color-paper: #faf8f3;
-  --color-sand: #e5ded0;
+  --color-paper: #ffffff;
+  --color-sand: #e7e1d5;
   --color-champagne: #ede3cf;
-  --color-ink: #160d0f;
-  --color-maroon: #4a0d16;
-  --color-maroon-deep: #32070e;
-  --color-maroon-soft: #6b1a26;
-  --color-taupe: #665c58;
-  --color-stone: #a39790;
+  --color-ink: #171411;
+  --color-obsidian: #171411;
+  --color-obsidian-soft: #26211b;
+  --color-taupe: #665e54;
+  --color-stone: #9e9589;
   --color-gold-dark: #614929;
   --color-gold-mid: #9b7746;
   --color-gold-light: #debf85;
@@ -31,7 +30,7 @@
 
 :root {
   --background: #f1eee6;
-  --foreground: #160d0f;
+  --foreground: #171411;
 }
 
 html {
@@ -128,7 +127,7 @@ body {
   }
 }
 
-/* Two-tone accent underline link (Golden Gradient left -> full on hover) */
+/* Two-tone accent underline link */
 .accent-underline {
   position: relative;
   display: inline-flex;
@@ -144,7 +143,7 @@ body {
   left: 0;
   right: 0;
   height: 1.5px;
-  background: rgba(22, 13, 15, 0.2);
+  background: rgba(23, 20, 17, 0.2);
 }
 
 .accent-underline::after {
@@ -166,7 +165,7 @@ body {
 .polaroid-tape {
   background: rgba(222, 191, 133, 0.58);
   backdrop-filter: blur(4px);
-  box-shadow: 0 2px 6px rgba(22, 13, 15, 0.16);
+  box-shadow: 0 2px 6px rgba(23, 20, 17, 0.16);
 }
 
 /* Custom scrollbar */
@@ -185,5 +184,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a0d16;
+  background: #614929;
 }

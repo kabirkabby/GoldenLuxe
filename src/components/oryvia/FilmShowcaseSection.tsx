@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { EyebrowPill } from "./EyebrowPill";
 import { BlurRevealText } from "./BlurRevealText";
 import { CircularSeal } from "./CircularSeal";
 import { OryviaButton } from "./OryviaButton";
@@ -16,17 +15,16 @@ export function FilmShowcaseSection() {
     <section className="py-20 sm:py-28">
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto">
-          <EyebrowPill variant="champagne">THE EXPERIENCE</EyebrowPill>
           <BlurRevealText
             plain="See where"
             italic="our journeys take you."
             as="h2"
-            className="mt-5 text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#160d0f]"
+            className="text-[40px] sm:text-[54px] lg:text-[60px] font-medium leading-[1.04] tracking-[-0.04em] text-[#171411]"
           />
-          <p className="mt-4 text-[17px] sm:text-[18px] text-[#665c58] leading-[1.55]">
+          <p className="mt-4 text-[17px] sm:text-[18px] text-[#665e54] leading-[1.55]">
             Whether it is your very first glimpse of the Golden Temple or a
-            warm evening at our family table, every moment is unhurried and deeply
-            personal.
+            warm evening at our family table, every moment is unhurried and
+            deeply personal.
           </p>
         </div>
 
@@ -36,7 +34,7 @@ export function FilmShowcaseSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-12 h-[380px] sm:h-[560px] lg:h-[640px] w-full rounded-[26px] overflow-hidden bg-[#4a0d16] shadow-[0_24px_60px_rgba(74,13,22,0.16)] group cursor-pointer"
+          className="relative mt-12 h-[380px] sm:h-[560px] lg:h-[640px] w-full rounded-[26px] overflow-hidden bg-[#171411] shadow-[0_24px_60px_rgba(23,20,17,0.18)] group cursor-pointer"
           onClick={() => setFilmOpen(true)}
           role="button"
           tabIndex={0}
@@ -59,7 +57,7 @@ export function FilmShowcaseSection() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(22,13,15,0.16) 0%, rgba(22,13,15,0.28) 60%, rgba(22,13,15,0.78) 100%)",
+                "linear-gradient(180deg, rgba(23,20,17,0.16) 0%, rgba(23,20,17,0.28) 60%, rgba(23,20,17,0.78) 100%)",
             }}
           />
 
@@ -76,7 +74,7 @@ export function FilmShowcaseSection() {
           </div>
 
           {/* Bottom Left Stat HUD */}
-          <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 max-w-[280px] rounded-[18px] bg-[#160d0f]/55 backdrop-blur-xl border border-[#debf85]/25 p-4 sm:p-5 text-[#faf8f3]">
+          <div className="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 max-w-[280px] rounded-[18px] bg-[#171411]/60 backdrop-blur-xl border border-[#debf85]/25 p-4 sm:p-5 text-[#faf8f3]">
             <div className="font-led text-[40px] sm:text-[52px] leading-none text-[#debf85]">
               500+
             </div>
@@ -93,7 +91,7 @@ export function FilmShowcaseSection() {
         </motion.div>
 
         {/* Closing Editorial Quote */}
-        <p className="mt-10 text-center font-editorial text-[26px] sm:text-[32px] text-[#4a0d16]">
+        <p className="mt-10 text-center font-editorial text-[26px] sm:text-[32px] text-[#614929]">
           Some places are better experienced than explained.
         </p>
       </div>
@@ -105,7 +103,7 @@ export function FilmShowcaseSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#160d0f]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#171411]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
             onClick={() => setFilmOpen(false)}
           >
             <motion.div
@@ -114,13 +112,13 @@ export function FilmShowcaseSection() {
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full rounded-[26px] bg-[#4a0d16] border border-[#debf85]/25 overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full rounded-[26px] bg-[#171411] border border-[#debf85]/25 overflow-hidden shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setFilmOpen(false)}
                 aria-label="Close preview modal"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#160d0f]/60 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#171411]/70 text-[#faf8f3] hover:bg-gold-gradient flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -132,7 +130,7 @@ export function FilmShowcaseSection() {
                   fill
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#4a0d16] via-[#160d0f]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/30 to-transparent" />
               </div>
 
               <div className="p-6 sm:p-9 text-[#faf8f3] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -148,8 +146,8 @@ export function FilmShowcaseSection() {
                     our private chauffeur itineraries and Kuch Khaas dining table.
                   </p>
                 </div>
-                <OryviaButton href="/tours" variant="gold">
-                  Explore Tours
+                <OryviaButton href="/tours" variant="white-gold">
+                  Explore Our Tours
                 </OryviaButton>
               </div>
             </motion.div>

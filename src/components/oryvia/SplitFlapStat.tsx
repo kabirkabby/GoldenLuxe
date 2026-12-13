@@ -55,8 +55,8 @@ export function SplitFlapStat({
 
   const tileClasses =
     variant === "on-dark"
-      ? "bg-[#160d0f]/55 border border-[#debf85]/20 text-[#faf8f3]"
-      : "bg-[#4a0d16] text-[#faf8f3] shadow-sm";
+      ? "bg-[#26211b] border border-[#debf85]/20 text-[#faf8f3]"
+      : "bg-[#171411] text-[#faf8f3] shadow-sm";
 
   const fontSizeClass =
     size === "lg"

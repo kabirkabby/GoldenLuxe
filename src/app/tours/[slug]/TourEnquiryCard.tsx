@@ -48,7 +48,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
   };
 
   return (
-    <div className="rounded-[24px] bg-[#4a0d16] text-[#faf8f3] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#debf85]/20">
+    <div className="rounded-[24px] bg-[#171411] text-[#faf8f3] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#debf85]/22">
       <div className="flex items-center justify-between">
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#debf85]">
           BOARDING PASS
@@ -120,7 +120,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="Your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl bg-[#32070e] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
               />
             </div>
 
@@ -134,7 +134,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="+91 / +44 / +1..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl bg-[#32070e] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
               />
             </div>
 
@@ -148,7 +148,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#32070e] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#debf85]/22 px-3.5 py-2.5 text-[14px] text-[#faf8f3] placeholder:text-[#faf8f3]/40 focus:border-[#debf85] focus:outline-none"
               />
             </div>
 
@@ -159,7 +159,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
               <span>Inquire via WhatsApp</span>
               <span className="flex items-center gap-2.5">
                 <span className="h-6 border-l border-dashed border-[#faf8f3]/35" />
-                <span className="w-9 h-9 rounded-xl bg-[#32070e] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <span className="w-9 h-9 rounded-xl bg-[#171411] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
                   <WhatsAppIconSvg className="w-4 h-4" />
                 </span>
               </span>

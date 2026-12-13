@@ -5,9 +5,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { MapPin } from "lucide-react";
 
 const ROUTE_MILESTONES = [
-  { number: "01", label: "GOLDEN TEMPLE", left: "18%", top: "46%" },
-  { number: "02", label: "WAGAH FRONTIER", left: "46%", top: "73%" },
-  { number: "03", label: "KUCH KHAAS", left: "78%", top: "30%" },
+  { number: "01", label: "GURUDWARAS OF AMRITSAR", left: "19%", top: "46%" },
+  { number: "02", label: "EXPLORING FOOD", left: "47%", top: "73%" },
+  { number: "03", label: "TRADITIONS OF PUNJAB", left: "78%", top: "30%" },
 ];
 
 export function WavyRoute() {
@@ -34,7 +34,7 @@ export function WavyRoute() {
         <path
           d="M 0 150 C 140 150 170 60 300 70 S 470 190 600 150 S 760 40 900 70 S 1100 170 1200 120"
           fill="none"
-          stroke="rgba(74, 13, 22, 0.16)"
+          stroke="rgba(97, 73, 41, 0.2)"
           strokeWidth="1.5"
           strokeDasharray="3 8"
           strokeLinecap="round"
@@ -44,7 +44,7 @@ export function WavyRoute() {
         <motion.path
           d="M 0 150 C 140 150 170 60 300 70 S 470 190 600 150 S 760 40 900 70 S 1100 170 1200 120"
           fill="none"
-          stroke="rgba(97, 73, 41, 0.55)"
+          stroke="rgba(97, 73, 41, 0.62)"
           strokeWidth="2.2"
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
@@ -63,9 +63,9 @@ export function WavyRoute() {
           style={{ left: pin.left, top: pin.top }}
           className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
         >
-          <span className="px-3 py-1.5 rounded-full bg-[#ede3cf]/88 backdrop-blur-sm border border-[#614929]/15 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
-            <span className="text-[#4a0d16] mr-1.5">{pin.number}</span>
-            <span className="text-[#160d0f]">{pin.label}</span>
+          <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#614929]/20 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
+            <span className="text-[#9b7746] mr-1.5">{pin.number}</span>
+            <span className="text-[#171411]">{pin.label}</span>
           </span>
           <span className="w-6 h-6 rounded-full bg-gold-gradient text-[#faf8f3] flex items-center justify-center shadow-sm">
             <MapPin className="w-3.5 h-3.5" />

@@ -25,7 +25,7 @@ interface OryviaButtonProps {
   href?: string;
   onClick?: () => void;
   type?: "button" | "submit";
-  variant?: "gold" | "maroon" | "glass" | "light";
+  variant?: "gold" | "white-gold" | "obsidian" | "glass" | "light";
   className?: string;
   compact?: boolean;
   iconType?: "plane" | "send";
@@ -36,31 +36,35 @@ export function OryviaButton({
   href,
   onClick,
   type = "button",
-  variant = "maroon",
+  variant = "obsidian",
   className = "",
   compact = false,
   iconType = "plane",
 }: OryviaButtonProps) {
   const outerStyles = {
     gold: "bg-gold-gradient bg-gold-gradient-hover text-[#faf8f3] shadow-sm",
-    maroon: "bg-[#4a0d16] hover:bg-[#5e121e] text-[#faf8f3]",
+    "white-gold":
+      "bg-white hover:bg-[#faf8f3] text-[#8a6533] shadow-md",
+    obsidian: "bg-[#171411] hover:bg-[#2a241e] text-[#faf8f3]",
     glass:
-      "bg-[#faf8f3]/12 hover:bg-[#faf8f3]/20 backdrop-blur-md border border-[#debf85]/40 text-[#faf8f3]",
-    light: "bg-[#faf8f3] hover:bg-[#ede3cf] text-[#160d0f]",
+      "bg-[#171411]/35 hover:bg-[#171411]/55 backdrop-blur-md border border-[#debf85]/45 text-[#faf8f3]",
+    light: "bg-white hover:bg-[#ede3cf] text-[#171411]",
   };
 
   const dividerStyles = {
     gold: "border-[#faf8f3]/35",
-    maroon: "border-[#debf85]/30",
+    "white-gold": "border-[#9b7746]/25",
+    obsidian: "border-[#debf85]/25",
     glass: "border-[#faf8f3]/30",
-    light: "border-[#160d0f]/18",
+    light: "border-[#171411]/15",
   };
 
   const iconBoxStyles = {
-    gold: "bg-[#32070e] text-[#debf85]",
-    maroon: "bg-gold-gradient text-[#faf8f3]",
-    glass: "bg-[#faf8f3] text-[#4a0d16]",
-    light: "bg-[#4a0d16] text-[#debf85]",
+    gold: "bg-[#171411] text-[#debf85]",
+    "white-gold": "bg-gold-gradient text-[#faf8f3]",
+    obsidian: "bg-gold-gradient text-[#faf8f3]",
+    glass: "bg-white text-[#171411]",
+    light: "bg-[#171411] text-[#debf85]",
   };
 
   const content = (

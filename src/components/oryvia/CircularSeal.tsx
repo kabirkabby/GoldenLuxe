@@ -31,7 +31,7 @@ export function CircularSeal({
       innerRing: "border-[#debf85]/50",
     },
     maroon: {
-      bg: "bg-[#4a0d16] text-[#debf85] border border-[#debf85]/30",
+      bg: "bg-[#171411] text-[#debf85] border border-[#debf85]/30",
       textFill: "#debf85",
       innerRing: "border-[#debf85]/35",
     },
