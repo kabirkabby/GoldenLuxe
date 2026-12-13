@@ -44,11 +44,11 @@ export function OryviaButton({
   const outerStyles = {
     gold: "bg-[#DAB46D] hover:bg-[#c3983c] text-[#171411] shadow-sm",
     "white-gold":
-      "bg-white hover:bg-[#FAF5F2] text-[#DAB46D] shadow-md",
-    obsidian: "bg-[#950005] hover:bg-[#1c3029] text-white",
+      "bg-white hover:bg-[#FDFBF9] text-[#DAB46D] shadow-md",
+    obsidian: "bg-[#620003] hover:bg-[#1c3029] text-white",
     glass:
       "bg-[#171411]/45 hover:bg-[#171411]/65 backdrop-blur-md border border-[#DAB46D]/45 text-white",
-    light: "bg-white hover:bg-[#FAF5F2] text-[#171411]",
+    light: "bg-white hover:bg-[#FDFBF9] text-[#171411]",
   };
 
   const dividerStyles = {
@@ -61,10 +61,10 @@ export function OryviaButton({
 
   const iconBoxStyles = {
     gold: "bg-[#171411] text-[#DAB46D]",
-    "white-gold": "bg-[#950005] text-[#DAB46D]",
+    "white-gold": "bg-[#620003] text-[#DAB46D]",
     obsidian: "bg-[#DAB46D] text-[#171411]",
     glass: "bg-white text-[#171411]",
-    light: "bg-[#950005] text-[#DAB46D]",
+    light: "bg-[#620003] text-[#DAB46D]",
   };
 
   const content = (

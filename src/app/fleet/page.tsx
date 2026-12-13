@@ -11,10 +11,10 @@ import { OryviaButton } from "@/components/oryvia/OryviaButton";
 
 export default function FleetPage() {
   return (
-    <div className="bg-[#FAF5F2] text-[#171411]">
+    <div className="bg-[#FDFBF9] text-[#171411]">
       {/* Hero Banner */}
       <section className="p-2.5 sm:p-4">
-        <div className="rounded-[28px] bg-[#950005] text-[#FAF5F2] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
+        <div className="rounded-[28px] bg-[#620003] text-[#FDFBF9] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18">
           <div className="max-w-[1120px] mx-auto space-y-6">
             <BlurRevealText
               plain="Executive fleet &"
@@ -22,13 +22,13 @@ export default function FleetPage() {
               as="h1"
               immediate
               italicClassName="text-[#DAB46D] block mt-1"
-              className="text-[42px] sm:text-[64px] lg:text-[76px] font-medium leading-[1.02] tracking-[-0.045em] text-[#FAF5F2]"
+              className="text-[42px] sm:text-[64px] lg:text-[76px] font-medium leading-[1.02] tracking-[-0.045em] text-[#FDFBF9]"
             />
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <p className="text-[16px] sm:text-[18px] text-[#FAF5F2]/80 max-w-xl leading-[1.55]">
+              <p className="text-[16px] sm:text-[18px] text-[#FDFBF9]/80 max-w-xl leading-[1.55]">
                 {FLEET_HERO.subtitle}
               </p>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FAF5F2]/10 border border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FAF5F2] w-fit shrink-0">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#FDFBF9]/10 border border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDFBF9] w-fit shrink-0">
                 <Compass className="w-3.5 h-3.5 text-[#DAB46D]" />
                 <span>GOLDEN LUXE / FLEET</span>
               </span>
@@ -76,7 +76,7 @@ export default function FleetPage() {
                 key={idx}
                 className="rounded-[24px] bg-white border border-[#171411]/10 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center p-3 gap-6 shadow-sm"
               >
-                <div className="lg:col-span-5 relative h-72 sm:h-88 w-full rounded-[18px] overflow-hidden bg-[#950005]">
+                <div className="lg:col-span-5 relative h-72 sm:h-88 w-full rounded-[18px] overflow-hidden bg-[#620003]">
                   <Image
                     src={v.image}
                     alt={v.name}
@@ -84,7 +84,7 @@ export default function FleetPage() {
                     sizes="(max-width: 1024px) 100vw, 440px"
                     className="object-cover"
                   />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#950005]/75 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[10px] uppercase tracking-[0.06em] text-[#DAB46D]">
+                  <span className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#620003]/75 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[10px] uppercase tracking-[0.06em] text-[#DAB46D]">
                     {v.capacity}
                   </span>
                 </div>
@@ -94,7 +94,7 @@ export default function FleetPage() {
                     <h3 className="text-[26px] sm:text-[30px] font-medium tracking-[-0.025em] text-[#171411]">
                       {v.name}
                     </h3>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#950005] mt-1">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#620003] mt-1">
                       {v.tagline}
                     </p>
                   </div>

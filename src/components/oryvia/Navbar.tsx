@@ -31,7 +31,7 @@ export function OryviaNavbar() {
             className="inline-flex items-center gap-2.5 pl-1 pr-2 py-0.5 group shrink-0"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#950005] text-[#DAB46D] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+            <span className="w-8 h-8 rounded-lg bg-[#620003] text-[#DAB46D] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
               <Compass className="w-4 h-4" />
             </span>
             <span className="text-[14px] sm:text-[15px] font-medium tracking-[0.12em] uppercase text-[#171411] whitespace-nowrap">
@@ -55,7 +55,7 @@ export function OryviaNavbar() {
                   href={item.href}
                   className={`text-[13.5px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 ${
                     isActive
-                      ? "text-[#950005]"
+                      ? "text-[#620003]"
                       : "text-[#171411]/65 hover:text-[#171411]"
                   }`}
                 >
@@ -76,7 +76,7 @@ export function OryviaNavbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-xl bg-[#950005] text-[#FAF5F2] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            className="lg:hidden w-10 h-10 rounded-xl bg-[#620003] text-[#FDFBF9] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -116,7 +116,7 @@ export function OryviaNavbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`px-3 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
                         isActive
-                          ? "bg-[#FAF5F2] text-[#950005]"
+                          ? "bg-[#FDFBF9] text-[#620003]"
                           : "text-[#171411]/70 hover:text-[#171411]"
                       }`}
                     >

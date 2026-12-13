@@ -24,7 +24,7 @@ async function JournalArticleContent({
   }
 
   return (
-    <article className="bg-[#FAF5F2] text-[#171411] pt-32 sm:pt-36 pb-20">
+    <article className="bg-[#FDFBF9] text-[#171411] pt-32 sm:pt-36 pb-20">
       <div className="max-w-[780px] mx-auto px-5 sm:px-8 space-y-8">
         <div>
           <AccentLink href="/journal">Back to the Journal</AccentLink>
@@ -46,12 +46,12 @@ async function JournalArticleContent({
         </p>
 
         <div className="flex items-center gap-4 pt-2 border-t border-[#171411]/12 font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
-          <span className="text-[#950005] font-medium">{post.author}</span>
+          <span className="text-[#620003] font-medium">{post.author}</span>
           <span>·</span>
           <span>{post.date}</span>
         </div>
 
-        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#950005] shadow-lg">
+        <div className="relative h-[300px] sm:h-[440px] w-full rounded-[24px] overflow-hidden bg-[#620003] shadow-lg">
           <Image
             src={post.image}
             alt={post.title}
@@ -69,7 +69,7 @@ async function JournalArticleContent({
         <div className="space-y-9 pt-4">
           {post.sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#950005]">
+              <h2 className="text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] text-[#620003]">
                 {section.heading}
               </h2>
               <p className="text-[16px] sm:text-[17px] text-[#171411]/70 leading-[1.7]">
@@ -89,7 +89,7 @@ export default function JournalArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF5F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FDFBF9]" />}>
       <JournalArticleContent params={params} />
     </Suspense>
   );

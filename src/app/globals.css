@@ -14,18 +14,18 @@
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-led: "LED Dot-Matrix", var(--font-geist-mono), monospace;
 
-  --color-cream: #FAF5F2;
+  --color-cream: #FDFBF9;
   --color-paper: #FFFFFF;
   --color-gold: #DAB46D;
-  --color-maroon: #950005;
-  --color-deep-green: #950005;
+  --color-maroon: #620003;
+  --color-deep-green: #620003;
   --color-charcoal: #171411;
   --color-taupe: #5C5751;
   --color-stone: #8F887F;
 }
 
 :root {
-  --background: #FAF5F2;
+  --background: #FDFBF9;
   --foreground: #171411;
 }
 
@@ -159,7 +159,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF5F2;
+  background: #FDFBF9;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -168,5 +168,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #950005;
+  background: #620003;
 }

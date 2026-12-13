@@ -111,7 +111,7 @@ export function WhyOryviaSection() {
                 >
                   <span
                     className={`font-mono text-[11px] font-medium tracking-[0.08em] transition-colors ${
-                      isActive ? "text-[#950005]" : "text-[#171411]/45"
+                      isActive ? "text-[#620003]" : "text-[#171411]/45"
                     }`}
                   >
                     {item.number}
@@ -120,8 +120,8 @@ export function WhyOryviaSection() {
                   <span
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                       isActive
-                        ? "bg-[#950005] text-[#DAB46D]"
-                        : "bg-white text-[#171411] border border-[#171411]/10 group-hover:bg-[#950005] group-hover:text-[#DAB46D]"
+                        ? "bg-[#620003] text-[#DAB46D]"
+                        : "bg-white text-[#171411] border border-[#171411]/10 group-hover:bg-[#620003] group-hover:text-[#DAB46D]"
                     }`}
                   >
                     <Icon className="w-4 h-4" />

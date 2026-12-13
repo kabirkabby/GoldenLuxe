@@ -91,14 +91,14 @@ export function TestimonialsSection() {
                   {/* Right Postcard Stamp & Address */}
                   <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-dashed border-[#171411]/16 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-between gap-4">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="w-12 h-12 rounded-full border border-[#950005]/45 flex flex-col items-center justify-center -rotate-12 text-[#950005] font-mono text-[8px] leading-tight shrink-0">
+                      <div className="w-12 h-12 rounded-full border border-[#620003]/45 flex flex-col items-center justify-center -rotate-12 text-[#620003] font-mono text-[8px] leading-tight shrink-0">
                         <span>AMRITSAR</span>
-                        <span className="border-t border-[#950005]/35 pt-0.5 mt-0.5">
+                        <span className="border-t border-[#620003]/35 pt-0.5 mt-0.5">
                           2026
                         </span>
                       </div>
 
-                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#FAF5F2] p-1 border border-dashed border-[#171411]/20 shadow-xs rotate-2 shrink-0">
+                      <div className="relative w-14 h-16 sm:w-16 sm:h-18 rounded-[4px] bg-[#FDFBF9] p-1 border border-dashed border-[#171411]/20 shadow-xs rotate-2 shrink-0">
                         <div className="relative w-full h-full overflow-hidden rounded-[2px]">
                           <Image
                             src={AVATAR_MAP[idx % AVATAR_MAP.length]}
@@ -115,7 +115,7 @@ export function TestimonialsSection() {
                       <div className="pb-1.5 text-[14px] font-medium text-[#171411]">
                         {t.name}
                       </div>
-                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#950005]">
+                      <div className="py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-[#620003]">
                         {t.date}
                       </div>
                       <div className="pt-1.5 text-[11px] text-[#171411]/65 leading-snug">

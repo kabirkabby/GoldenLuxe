@@ -56,7 +56,7 @@ export function SplitFlapStat({
   const tileClasses =
     variant === "on-dark"
       ? "bg-[#171411] border border-[#DAB46D]/25 text-white"
-      : "bg-[#950005] text-white shadow-sm";
+      : "bg-[#620003] text-white shadow-sm";
 
   const fontSizeClass =
     size === "lg"
@@ -86,7 +86,7 @@ export function SplitFlapStat({
         <span className="w-1.5 h-1.5 rounded-full bg-[#DAB46D]" />
         <span
           className={
-            variant === "on-dark" ? "text-[#FAF5F2]/80" : "text-[#5C5751]"
+            variant === "on-dark" ? "text-[#FDFBF9]/80" : "text-[#5C5751]"
           }
         >
           {label}

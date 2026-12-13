@@ -13,10 +13,10 @@ export default function KuchKhaasPage() {
   const [activeTab, setActiveTab] = useState<"feast" | "hightea">("feast");
 
   return (
-    <div className="bg-[#FAF5F2] text-[#171411]">
+    <div className="bg-[#FDFBF9] text-[#171411]">
       {/* 1. HERO BANNER */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[520px] sm:min-h-[600px] rounded-[28px] overflow-hidden bg-[#950005] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18 flex flex-col justify-end">
+        <div className="relative min-h-[520px] sm:min-h-[600px] rounded-[28px] overflow-hidden bg-[#620003] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-14 sm:pb-18 flex flex-col justify-end">
           <Image
             src="/images/kuch-khaas/dal-makhani-kadai.jpg"
             alt="Kuch Khaas slow-simmered Dal Makhani in copper kadai"
@@ -29,7 +29,7 @@ export default function KuchKhaasPage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(149,0,5,0.45) 0%, rgba(149,0,5,0.38) 45%, rgba(149,0,5,0.88) 100%)",
+                "linear-gradient(180deg, rgba(98,0,3,0.45) 0%, rgba(98,0,3,0.38) 45%, rgba(98,0,3,0.88) 100%)",
             }}
           />
 
@@ -40,9 +40,9 @@ export default function KuchKhaasPage() {
               as="h1"
               immediate
               italicClassName="text-[#DAB46D] block mt-1"
-              className="text-[42px] sm:text-[64px] lg:text-[78px] font-medium leading-[1.02] tracking-[-0.045em] text-[#FAF5F2]"
+              className="text-[42px] sm:text-[64px] lg:text-[78px] font-medium leading-[1.02] tracking-[-0.045em] text-[#FDFBF9]"
             />
-            <p className="text-[16px] sm:text-[18px] text-[#FAF5F2]/86 max-w-2xl leading-[1.55]">
+            <p className="text-[16px] sm:text-[18px] text-[#FDFBF9]/86 max-w-2xl leading-[1.55]">
               {KUCH_KHAAS_DATA.subtitle}. &ldquo;{KUCH_KHAAS_DATA.tagline}&rdquo;
             </p>
             <div className="pt-1 flex flex-wrap gap-3">
@@ -77,7 +77,7 @@ export default function KuchKhaasPage() {
             </div>
             <div className="pt-2 grid grid-cols-2 gap-6 max-w-md border-t border-[#171411]/12">
               <div className="pt-4">
-                <div className="text-[22px] font-medium text-[#950005]">
+                <div className="text-[22px] font-medium text-[#620003]">
                   Max 8 Guests
                 </div>
                 <div className="text-[13px] text-[#171411]/70">
@@ -85,7 +85,7 @@ export default function KuchKhaasPage() {
                 </div>
               </div>
               <div className="pt-4">
-                <div className="text-[22px] font-medium text-[#950005]">
+                <div className="text-[22px] font-medium text-[#620003]">
                   100% Homestyle
                 </div>
                 <div className="text-[13px] text-[#171411]/70">
@@ -95,7 +95,7 @@ export default function KuchKhaasPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative h-[380px] sm:h-[440px] rounded-[24px] overflow-hidden bg-[#950005] shadow-xl">
+          <div className="lg:col-span-5 relative h-[380px] sm:h-[440px] rounded-[24px] overflow-hidden bg-[#620003] shadow-xl">
             <Image
               src="/images/kuch-khaas/home-kitchen-interior.jpg"
               alt="Our welcoming Amritsar home kitchen"
@@ -109,7 +109,7 @@ export default function KuchKhaasPage() {
 
       {/* 3. VISUAL GALLERY */}
       <section className="px-2.5 sm:px-4">
-        <div className="rounded-[28px] bg-[#950005] text-[#FAF5F2] py-18 sm:py-24 px-5 sm:px-8">
+        <div className="rounded-[28px] bg-[#620003] text-[#FDFBF9] py-18 sm:py-24 px-5 sm:px-8">
           <div className="max-w-[1120px] mx-auto space-y-12">
             <div className="max-w-2xl">
               <h2 className="text-[36px] sm:text-[48px] font-medium leading-[1.06] tracking-[-0.04em]">
@@ -123,7 +123,7 @@ export default function KuchKhaasPage() {
                   key={item.id}
                   className="rounded-[20px] bg-white text-[#171411] p-2.5 shadow-xl flex flex-col"
                 >
-                  <div className="relative h-64 rounded-[14px] overflow-hidden bg-[#950005]">
+                  <div className="relative h-64 rounded-[14px] overflow-hidden bg-[#620003]">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -131,7 +131,7 @@ export default function KuchKhaasPage() {
                       sizes="(max-width: 768px) 100vw, 350px"
                       className="object-cover"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#950005]/70 backdrop-blur-sm font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#620003]/70 backdrop-blur-sm font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]">
                       {item.tag}
                     </span>
                   </div>
@@ -169,7 +169,7 @@ export default function KuchKhaasPage() {
                   className="rounded-[24px] bg-white border border-[#171411]/10 overflow-hidden shadow-sm flex flex-col justify-between p-3"
                 >
                   <div>
-                    <div className="relative h-64 rounded-[18px] overflow-hidden bg-[#950005]">
+                    <div className="relative h-64 rounded-[18px] overflow-hidden bg-[#620003]">
                       <Image
                         src={img}
                         alt={session.title}
@@ -177,7 +177,7 @@ export default function KuchKhaasPage() {
                         sizes="(max-width: 768px) 100vw, 520px"
                         className="object-cover"
                       />
-                      <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#950005]/70 backdrop-blur-sm font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D] flex items-center gap-1.5">
+                      <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#620003]/70 backdrop-blur-sm font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D] flex items-center gap-1.5">
                         <Clock className="w-3 h-3" />
                         <span>{session.duration}</span>
                       </div>
@@ -236,7 +236,7 @@ export default function KuchKhaasPage() {
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-4">
             <h2 className="text-[36px] sm:text-[48px] font-medium tracking-[-0.035em]">
-              The Kuch Khaas <span className="font-editorial text-[#950005]">Menu.</span>
+              The Kuch Khaas <span className="font-editorial text-[#620003]">Menu.</span>
             </h2>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-2">
@@ -245,14 +245,14 @@ export default function KuchKhaasPage() {
                 onClick={() => setActiveTab("feast")}
                 className={`relative px-5 py-2.5 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
                   activeTab === "feast"
-                    ? "text-[#FAF5F2]"
+                    ? "text-[#FDFBF9]"
                     : "bg-white text-[#171411]/70 border border-[#171411]/12"
                 }`}
               >
                 {activeTab === "feast" && (
                   <motion.span
                     layoutId="kuchKhaasMenuTab"
-                    className="absolute inset-0 rounded-full bg-[#950005]"
+                    className="absolute inset-0 rounded-full bg-[#620003]"
                   />
                 )}
                 <span className="relative z-10">Home Feast Menu</span>
@@ -263,14 +263,14 @@ export default function KuchKhaasPage() {
                 onClick={() => setActiveTab("hightea")}
                 className={`relative px-5 py-2.5 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
                   activeTab === "hightea"
-                    ? "text-[#FAF5F2]"
+                    ? "text-[#FDFBF9]"
                     : "bg-white text-[#171411]/70 border border-[#171411]/12"
                 }`}
               >
                 {activeTab === "hightea" && (
                   <motion.span
                     layoutId="kuchKhaasMenuTab"
-                    className="absolute inset-0 rounded-full bg-[#950005]"
+                    className="absolute inset-0 rounded-full bg-[#620003]"
                   />
                 )}
                 <span className="relative z-10">High Tea & Street Food</span>
@@ -331,7 +331,7 @@ export default function KuchKhaasPage() {
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 space-y-12">
           <div className="text-center max-w-xl mx-auto">
             <h2 className="text-[36px] sm:text-[46px] font-medium tracking-[-0.035em]">
-              What to <span className="font-editorial text-[#950005]">expect.</span>
+              What to <span className="font-editorial text-[#620003]">expect.</span>
             </h2>
           </div>
 

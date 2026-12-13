@@ -27,7 +27,7 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: -6, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#DAB46D]/55 bg-[#950005] -rotate-6 z-10"
+          className="hidden lg:block absolute left-6 xl:left-10 -top-2 w-[178px] h-[220px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#DAB46D]/55 bg-[#620003] -rotate-6 z-10"
         >
           <Image
             src="/images/guests/guests-golden-temple-night.jpg"
@@ -45,7 +45,7 @@ export function TheOryviaWaySection() {
           whileInView={{ opacity: 1, rotate: 5, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#DAB46D]/55 bg-[#950005] rotate-5 z-10"
+          className="hidden lg:block absolute right-6 xl:right-10 top-14 w-[166px] h-[204px] rounded-[18px] overflow-hidden shadow-[0_30px_50px_-25px_rgba(23,20,17,0.45)] border border-[#DAB46D]/55 bg-[#620003] rotate-5 z-10"
         >
           <Image
             src="/images/guests/guests-couple-turban.jpg"

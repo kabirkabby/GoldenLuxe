@@ -34,7 +34,7 @@ export function WavyRoute() {
         <path
           d="M 0 150 C 140 150 170 60 300 70 S 470 190 600 150 S 760 40 900 70 S 1100 170 1200 120"
           fill="none"
-          stroke="rgba(149, 0, 5, 0.22)"
+          stroke="rgba(98, 0, 3, 0.22)"
           strokeWidth="1.5"
           strokeDasharray="3 8"
           strokeLinecap="round"
@@ -63,8 +63,8 @@ export function WavyRoute() {
           style={{ left: pin.left, top: pin.top }}
           className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
         >
-          <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#950005]/15 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
-            <span className="text-[#950005] mr-1.5">{pin.number}</span>
+          <span className="px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm border border-[#620003]/15 font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.08em] uppercase whitespace-nowrap shadow-xs">
+            <span className="text-[#620003] mr-1.5">{pin.number}</span>
             <span className="text-[#171411]">{pin.label}</span>
           </span>
           <span className="w-6 h-6 rounded-full bg-[#DAB46D] text-[#171411] flex items-center justify-center shadow-sm">

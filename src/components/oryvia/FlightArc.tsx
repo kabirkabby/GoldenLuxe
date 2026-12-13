@@ -42,10 +42,10 @@ export function FlightArc({
         <span className="relative flex h-5 w-5 items-center justify-center">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DAB46D]/45" />
           <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#DAB46D]/35 border border-[#DAB46D]/75 items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FAF5F2]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FDFBF9]" />
           </span>
         </span>
-        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#FAF5F2]/90">
+        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#FDFBF9]/90">
           {fromLabel}
         </span>
       </div>
@@ -54,10 +54,10 @@ export function FlightArc({
       <div className="absolute left-[89%] top-[60%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2">
         <span className="relative flex h-5 w-5 items-center justify-center">
           <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#DAB46D]/35 border border-[#DAB46D]/75 items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FAF5F2]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FDFBF9]" />
           </span>
         </span>
-        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#FAF5F2]/90">
+        <span className="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-[#FDFBF9]/90">
           {toLabel}
         </span>
       </div>

@@ -3,7 +3,7 @@ import { AccentLink } from "@/components/oryvia/AccentLink";
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-[#FAF5F2] text-[#171411] pt-36 pb-24">
+    <div className="bg-[#FDFBF9] text-[#171411] pt-36 pb-24">
       <div className="max-w-[780px] mx-auto px-5 sm:px-8 space-y-8">
         <h1 className="text-[42px] sm:text-[56px] font-medium leading-[1.04] tracking-[-0.04em]">
           Privacy Policy
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         </p>
         <p className="text-[17px] text-[#171411]/70 leading-[1.65]">
           Questions regarding your data can be sent directly to{" "}
-          <span className="text-[#950005] font-medium">
+          <span className="text-[#620003] font-medium">
             hello@goldenluxetours.com
           </span>
           .

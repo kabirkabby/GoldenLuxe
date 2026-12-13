@@ -18,7 +18,7 @@ export function BlurRevealText({
   italic,
   as = "h2",
   className = "",
-  italicClassName = "text-[#950005]",
+  italicClassName = "text-[#DAB46D]",
   delay = 0,
   immediate = false,
 }: BlurRevealTextProps) {

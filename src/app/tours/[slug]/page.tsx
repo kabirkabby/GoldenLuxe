@@ -30,10 +30,10 @@ async function TourDetailContent({
   const related = TOURS_DATA.filter((t) => t.slug !== tour.slug).slice(0, 3);
 
   return (
-    <div className="bg-[#FAF5F2] text-[#171411]">
+    <div className="bg-[#FDFBF9] text-[#171411]">
       {/* Rounded Full-Bleed Hero Banner */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[460px] sm:min-h-[540px] rounded-[28px] overflow-hidden bg-[#950005] flex flex-col justify-end px-6 sm:px-12 lg:px-16 pb-10 sm:pb-14 pt-32">
+        <div className="relative min-h-[460px] sm:min-h-[540px] rounded-[28px] overflow-hidden bg-[#620003] flex flex-col justify-end px-6 sm:px-12 lg:px-16 pb-10 sm:pb-14 pt-32">
           <Image
             src={tour.heroImage}
             alt={tour.title}
@@ -46,26 +46,26 @@ async function TourDetailContent({
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(149,0,5,0.34) 0%, rgba(149,0,5,0.22) 45%, rgba(149,0,5,0.84) 100%)",
+                "linear-gradient(180deg, rgba(98,0,3,0.34) 0%, rgba(98,0,3,0.22) 45%, rgba(98,0,3,0.84) 100%)",
             }}
           />
 
           <div className="relative z-10 max-w-[1160px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-4 max-w-3xl">
-              <h1 className="text-[36px] sm:text-[54px] lg:text-[66px] font-medium leading-[1.03] tracking-[-0.04em] text-[#FAF5F2]">
+              <h1 className="text-[36px] sm:text-[54px] lg:text-[66px] font-medium leading-[1.03] tracking-[-0.04em] text-[#FDFBF9]">
                 {tour.title}
               </h1>
-              <p className="text-[16px] sm:text-[18px] text-[#FAF5F2]/86 max-w-2xl leading-[1.5]">
+              <p className="text-[16px] sm:text-[18px] text-[#FDFBF9]/86 max-w-2xl leading-[1.5]">
                 {tour.subtitle}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#950005]/55 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FAF5F2]">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#620003]/55 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDFBF9]">
                 <Clock className="w-3.5 h-3.5 text-[#DAB46D]" />
                 <span>{tour.durationLabel}</span>
               </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#950005]/55 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FAF5F2]">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#620003]/55 backdrop-blur-md border border-[#DAB46D]/30 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDFBF9]">
                 <MapPin className="w-3.5 h-3.5 text-[#DAB46D]" />
                 <span>AMRITSAR</span>
               </span>
@@ -82,7 +82,7 @@ async function TourDetailContent({
             {/* Overview */}
             <div className="space-y-5">
               <h2 className="text-[28px] sm:text-[34px] font-medium tracking-[-0.03em] text-[#171411]">
-                Journey <span className="font-editorial text-[#950005]">overview.</span>
+                Journey <span className="font-editorial text-[#620003]">overview.</span>
               </h2>
               <p className="text-[18px] sm:text-[20px] font-medium text-[#171411] leading-[1.48] tracking-[-0.015em]">
                 {tour.overview}
@@ -111,7 +111,7 @@ async function TourDetailContent({
             {/* Highlights */}
             <div className="pt-10 border-t border-[#171411]/12 space-y-5">
               <h2 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.03em] text-[#171411]">
-                Signature <span className="font-editorial text-[#950005]">highlights.</span>
+                Signature <span className="font-editorial text-[#620003]">highlights.</span>
               </h2>
               <div className="space-y-3">
                 {tour.highlights.map((h, i) => (
@@ -119,7 +119,7 @@ async function TourDetailContent({
                     key={i}
                     className="rounded-[16px] bg-white px-5 py-4 border border-[#171411]/8 flex items-start gap-3.5"
                   >
-                    <span className="w-6 h-6 rounded-lg bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-lg bg-[#FDFBF9] text-[#620003] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3.5 h-3.5" />
                     </span>
                     <span className="text-[15px] sm:text-[16px] text-[#171411] leading-[1.5]">
@@ -133,7 +133,7 @@ async function TourDetailContent({
             {/* Day-by-Day Itinerary */}
             <div className="pt-10 border-t border-[#171411]/12 space-y-6">
               <h2 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.03em] text-[#171411]">
-                Day-by-day <span className="font-editorial text-[#950005]">itinerary.</span>
+                Day-by-day <span className="font-editorial text-[#620003]">itinerary.</span>
               </h2>
               <div className="space-y-6">
                 {tour.days.map((day) => (
@@ -142,7 +142,7 @@ async function TourDetailContent({
                     className="rounded-[22px] bg-white p-6 sm:p-7 border border-[#171411]/10 space-y-5"
                   >
                     <div className="flex flex-wrap items-baseline gap-3 pb-4 border-b border-dashed border-[#171411]/15">
-                      <span className="px-3 py-1 rounded-full bg-[#950005] text-[#DAB46D] font-mono text-[11px] font-medium uppercase tracking-[0.08em]">
+                      <span className="px-3 py-1 rounded-full bg-[#620003] text-[#DAB46D] font-mono text-[11px] font-medium uppercase tracking-[0.08em]">
                         Day {String(day.dayNumber).padStart(2, "0")}
                       </span>
                       <h3 className="text-[20px] sm:text-[22px] font-medium tracking-[-0.02em] text-[#171411]">
@@ -164,8 +164,8 @@ async function TourDetailContent({
                     </div>
 
                     {day.insiderTip && (
-                      <div className="rounded-xl bg-[#FAF5F2]/65 border border-[#950005]/15 px-4 py-3 text-[13px] text-[#171411] leading-relaxed">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#950005] font-semibold mr-2">
+                      <div className="rounded-xl bg-[#FDFBF9]/65 border border-[#620003]/15 px-4 py-3 text-[13px] text-[#171411] leading-relaxed">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#620003] font-semibold mr-2">
                           CONCIERGE TIP:
                         </span>
                         {day.insiderTip}
@@ -179,7 +179,7 @@ async function TourDetailContent({
             {/* Inclusions & Exclusions */}
             <div className="pt-10 border-t border-[#171411]/12 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="rounded-[22px] bg-white p-6 border border-[#171411]/10 space-y-4">
-                <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#950005]">
+                <div className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#620003]">
                   WHAT’S INCLUDED
                 </div>
                 <ul className="space-y-2.5 text-[14px] text-[#171411]/70">
@@ -211,13 +211,13 @@ async function TourDetailContent({
             {tour.gallery.length > 0 && (
               <div className="pt-10 border-t border-[#171411]/12 space-y-5">
                 <h2 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.03em] text-[#171411]">
-                  Visual <span className="font-editorial text-[#950005]">preview.</span>
+                  Visual <span className="font-editorial text-[#620003]">preview.</span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {tour.gallery.map((imgUrl, idx) => (
                     <div
                       key={idx}
-                      className="relative h-48 rounded-[16px] overflow-hidden bg-[#950005]"
+                      className="relative h-48 rounded-[16px] overflow-hidden bg-[#620003]"
                     >
                       <Image
                         src={imgUrl}
@@ -275,7 +275,7 @@ export default function TourDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF5F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FDFBF9]" />}>
       <TourDetailContent params={params} />
     </Suspense>
   );

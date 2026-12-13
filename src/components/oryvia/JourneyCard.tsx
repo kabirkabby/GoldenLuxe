@@ -23,12 +23,12 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 shadow-[0_8px_30px_rgba(23,20,17,0.04)] hover:shadow-[0_20px_48px_rgba(149,0,5,0.14)] transition-all duration-500"
+      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 shadow-[0_8px_30px_rgba(23,20,17,0.04)] hover:shadow-[0_20px_48px_rgba(98,0,3,0.14)] transition-all duration-500"
     >
       {/* Top Photo Frame */}
       <Link
         href={`/tours/${tour.slug}`}
-        className="relative block h-[290px] sm:h-[310px] w-full rounded-[16px] overflow-hidden bg-[#950005]"
+        className="relative block h-[290px] sm:h-[310px] w-full rounded-[16px] overflow-hidden bg-[#620003]"
       >
         <Image
           src={tour.heroImage}
@@ -69,12 +69,12 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
       {/* Ticket Perforation Line with Left/Right Punch-Out Notches */}
       <div className="relative my-3.5 px-2 flex items-center">
         <span
-          className="absolute -left-5.5 w-5 h-5 rounded-full bg-[#FAF5F2] border-r border-[#171411]/10"
+          className="absolute -left-5.5 w-5 h-5 rounded-full bg-[#FDFBF9] border-r border-[#171411]/10"
           aria-hidden="true"
         />
         <div className="w-full border-t border-dashed border-[#171411]/18" />
         <span
-          className="absolute -right-5.5 w-5 h-5 rounded-full bg-[#FAF5F2] border-l border-[#171411]/10"
+          className="absolute -right-5.5 w-5 h-5 rounded-full bg-[#FDFBF9] border-l border-[#171411]/10"
           aria-hidden="true"
         />
       </div>
@@ -83,7 +83,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
       <div className="px-2 pb-1.5 pt-0.5 flex flex-col justify-between flex-1">
         <div>
           <Link href={`/tours/${tour.slug}`}>
-            <h3 className="text-[20px] sm:text-[21px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.28] group-hover:text-[#950005] transition-colors line-clamp-2">
+            <h3 className="text-[20px] sm:text-[21px] font-medium text-[#171411] tracking-[-0.015em] leading-[1.28] group-hover:text-[#620003] transition-colors line-clamp-2">
               {tour.title}
             </h3>
           </Link>
@@ -95,7 +95,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
         <div className="mt-5 pt-3 border-t border-[#171411]/8 flex items-center justify-between gap-2">
           <Link
             href={`/tours/${tour.slug}`}
-            className="text-[14px] font-medium text-[#950005] tracking-[-0.01em] group-hover:text-[#DAB46D] transition-colors"
+            className="text-[14px] font-medium text-[#620003] tracking-[-0.01em] group-hover:text-[#DAB46D] transition-colors"
           >
             View Itinerary
           </Link>
@@ -103,7 +103,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
           <Link
             href={`/tours/${tour.slug}`}
             aria-label={`View itinerary for ${tour.title}`}
-            className="w-10 h-10 rounded-xl bg-[#950005] group-hover:bg-[#DAB46D] text-white group-hover:text-[#171411] flex items-center justify-center transition-all duration-300 shrink-0"
+            className="w-10 h-10 rounded-xl bg-[#620003] group-hover:bg-[#DAB46D] text-white group-hover:text-[#171411] flex items-center justify-center transition-all duration-300 shrink-0"
           >
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>

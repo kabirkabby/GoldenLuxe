@@ -32,10 +32,10 @@ const ABOUT_PILLARS = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#FAF5F2] text-[#171411]">
+    <div className="bg-[#FDFBF9] text-[#171411]">
       {/* Hero Banner */}
       <section className="p-2.5 sm:p-4">
-        <div className="relative min-h-[480px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#950005] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-12 sm:pb-16 flex flex-col justify-end">
+        <div className="relative min-h-[480px] sm:min-h-[560px] rounded-[28px] overflow-hidden bg-[#620003] px-6 sm:px-12 lg:px-16 pt-32 sm:pt-40 pb-12 sm:pb-16 flex flex-col justify-end">
           <Image
             src="/images/distinction/guest-golden-temple-turban.jpg"
             alt="Travelers honoring Golden Temple parikrama in Amritsar"
@@ -48,7 +48,7 @@ export default function AboutPage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(149,0,5,0.42) 0%, rgba(149,0,5,0.28) 45%, rgba(149,0,5,0.86) 100%)",
+                "linear-gradient(180deg, rgba(98,0,3,0.42) 0%, rgba(98,0,3,0.28) 45%, rgba(98,0,3,0.86) 100%)",
             }}
           />
 
@@ -59,15 +59,15 @@ export default function AboutPage() {
               as="h1"
               immediate
               italicClassName="text-[#DAB46D]"
-              className="text-[38px] sm:text-[60px] lg:text-[72px] font-medium leading-[1.03] tracking-[-0.045em] text-[#FAF5F2] max-w-4xl"
+              className="text-[38px] sm:text-[60px] lg:text-[72px] font-medium leading-[1.03] tracking-[-0.045em] text-[#FDFBF9] max-w-4xl"
             />
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
-              <p className="text-[16px] sm:text-[18px] text-[#FAF5F2]/82 max-w-xl leading-[1.55]">
+              <p className="text-[16px] sm:text-[18px] text-[#FDFBF9]/82 max-w-xl leading-[1.55]">
                 Golden Luxe Tours was built for first-time visitors, international
                 travelers, and NRI families who want respectful sacred access,
                 immaculate private chauffeurs, and genuine Punjabi hospitality.
               </p>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#950005]/50 backdrop-blur-md border border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FAF5F2] w-fit shrink-0">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#620003]/50 backdrop-blur-md border border-[#DAB46D]/25 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDFBF9] w-fit shrink-0">
                 <Compass className="w-3.5 h-3.5 text-[#DAB46D]" />
                 <span>GOLDEN LUXE / ABOUT</span>
               </span>
@@ -103,14 +103,14 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-[#950005] text-[#FAF5F2] p-8 sm:p-10 space-y-4">
+            <div className="rounded-[24px] bg-[#620003] text-[#FDFBF9] p-8 sm:p-10 space-y-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#DAB46D]">
                 OUR PROMISE
               </span>
               <h3 className="text-[26px] sm:text-[30px] font-medium tracking-[-0.025em] leading-[1.2]">
                 Homely hospitality, never commercial rush.
               </h3>
-              <p className="text-[16px] text-[#FAF5F2]/80 leading-[1.55]">
+              <p className="text-[16px] text-[#FDFBF9]/80 leading-[1.55]">
                 Whether dining at our Kuch Khaas home table or walking old-city
                 katras, we treat every guest with authentic Punjabi warmth.
               </p>
@@ -121,14 +121,14 @@ export default function AboutPage() {
 
       {/* Our Numbers (Dark Obsidian Split-Flap) */}
       <section className="px-2.5 sm:px-4">
-        <div className="rounded-[28px] bg-[#950005] text-[#FAF5F2] py-20 sm:py-24 px-6 sm:px-10">
+        <div className="rounded-[28px] bg-[#620003] text-[#FDFBF9] py-20 sm:py-24 px-6 sm:px-10">
           <div className="max-w-[1120px] mx-auto text-center">
             <BlurRevealText
               plain="Eight years of"
               italic="devoted hospitality."
               as="h2"
               italicClassName="text-[#DAB46D]"
-              className="text-[36px] sm:text-[50px] font-medium leading-[1.06] tracking-[-0.04em] text-[#FAF5F2]"
+              className="text-[36px] sm:text-[50px] font-medium leading-[1.06] tracking-[-0.04em] text-[#FDFBF9]"
             />
 
             <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-8">
@@ -161,7 +161,7 @@ export default function AboutPage() {
       <section className="py-20 sm:py-28">
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5 relative">
-            <div className="relative h-[420px] sm:h-[480px] rounded-[24px] overflow-hidden bg-[#950005] shadow-xl">
+            <div className="relative h-[420px] sm:h-[480px] rounded-[24px] overflow-hidden bg-[#620003] shadow-xl">
               <Image
                 src="/images/distinction/guest-punjabi-village.jpg"
                 alt="Guests enjoying rural Punjabi cultural hospitality"

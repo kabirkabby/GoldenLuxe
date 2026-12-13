@@ -48,7 +48,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
   };
 
   return (
-    <div className="rounded-[24px] bg-[#950005] text-[#FAF5F2] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#DAB46D]/22">
+    <div className="rounded-[24px] bg-[#620003] text-[#FDFBF9] p-6 sm:p-8 shadow-2xl space-y-5 border border-[#DAB46D]/22">
       <div className="flex items-center justify-between">
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#DAB46D]">
           BOARDING PASS
@@ -56,7 +56,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
         <PlaneSvg className="w-4 h-4 text-[#DAB46D]" />
       </div>
 
-      <div className="font-led text-[42px] sm:text-[50px] leading-none tracking-[0.04em] text-[#FAF5F2]">
+      <div className="font-led text-[42px] sm:text-[50px] leading-none tracking-[0.04em] text-[#FDFBF9]">
         {code}
       </div>
 
@@ -79,7 +79,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#DAB46D]/70 shrink-0 pt-0.5">
             Pickup
           </span>
-          <span className="font-normal text-right text-[13px] text-[#FAF5F2]/85">
+          <span className="font-normal text-right text-[13px] text-[#FDFBF9]/85">
             {pickupDrop}
           </span>
         </div>
@@ -88,11 +88,11 @@ Hello! I would like to inquire about availability and a custom quote for this to
       <div className="border-t border-dashed border-[#DAB46D]/22 pt-4">
         {sent ? (
           <div className="py-5 text-center space-y-3">
-            <span className="w-11 h-11 rounded-full bg-[#DAB46D] text-[#FAF5F2] mx-auto flex items-center justify-center">
+            <span className="w-11 h-11 rounded-full bg-[#DAB46D] text-[#FDFBF9] mx-auto flex items-center justify-center">
               <Check className="w-5 h-5" />
             </span>
             <p className="text-[16px] font-medium">Inquiry Ready on WhatsApp</p>
-            <p className="text-[13px] text-[#FAF5F2]/75">
+            <p className="text-[13px] text-[#FDFBF9]/75">
               Our Amritsar concierge will respond promptly with your customized
               private quote.
             </p>
@@ -111,7 +111,7 @@ Hello! I would like to inquire about availability and a custom quote for this to
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FAF5F2]/70 mb-1.5">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
                 Name
               </label>
               <input
@@ -120,12 +120,12 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="Your full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FAF5F2] placeholder:text-[#FAF5F2]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FAF5F2]/70 mb-1.5">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
                 Phone Number
               </label>
               <input
@@ -134,12 +134,12 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="+91 / +44 / +1..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FAF5F2] placeholder:text-[#FAF5F2]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FAF5F2]/70 mb-1.5">
+              <label className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#FDFBF9]/70 mb-1.5">
                 Email Address
               </label>
               <input
@@ -148,18 +148,18 @@ Hello! I would like to inquire about availability and a custom quote for this to
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FAF5F2] placeholder:text-[#FAF5F2]/40 focus:border-[#DAB46D] focus:outline-none"
+                className="w-full rounded-xl bg-[#26211b] border border-[#DAB46D]/22 px-3.5 py-2.5 text-[14px] text-[#FDFBF9] placeholder:text-[#FDFBF9]/40 focus:border-[#DAB46D] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full mt-2 inline-flex items-center justify-between gap-3 rounded-2xl bg-[#DAB46D] bg-[#DAB46D]-hover text-[#FAF5F2] pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group"
+              className="w-full mt-2 inline-flex items-center justify-between gap-3 rounded-2xl bg-[#DAB46D] bg-[#DAB46D]-hover text-[#FDFBF9] pl-5 pr-2 py-2 font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] transition-all duration-300 shadow-md cursor-pointer group"
             >
               <span>Inquire via WhatsApp</span>
               <span className="flex items-center gap-2.5">
-                <span className="h-6 border-l border-dashed border-[#FAF5F2]/35" />
-                <span className="w-9 h-9 rounded-xl bg-[#950005] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <span className="h-6 border-l border-dashed border-[#FDFBF9]/35" />
+                <span className="w-9 h-9 rounded-xl bg-[#620003] text-[#25D366] flex items-center justify-center group-hover:scale-105 transition-transform">
                   <WhatsAppIconSvg className="w-4 h-4" />
                 </span>
               </span>

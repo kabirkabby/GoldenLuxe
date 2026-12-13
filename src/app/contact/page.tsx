@@ -39,7 +39,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
   };
 
   return (
-    <div className="bg-[#FAF5F2] text-[#171411] pt-32 sm:pt-40 pb-20">
+    <div className="bg-[#FDFBF9] text-[#171411] pt-32 sm:pt-40 pb-20">
       <div className="max-w-[1120px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column */}
@@ -61,7 +61,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
             <div className="pt-2 divide-y divide-[#171411]/12 border-y border-[#171411]/12">
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FDFBF9] text-[#620003] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
@@ -70,7 +70,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                 </div>
                 <a
                   href="mailto:hello@goldenluxetours.com"
-                  className="text-[15px] sm:text-[16px] font-medium text-[#171411] border-b border-[#DAB46D] pb-0.5 hover:text-[#950005] transition-colors"
+                  className="text-[15px] sm:text-[16px] font-medium text-[#171411] border-b border-[#DAB46D] pb-0.5 hover:text-[#620003] transition-colors"
                 >
                   hello@goldenluxetours.com
                 </a>
@@ -78,7 +78,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FDFBF9] text-[#620003] flex items-center justify-center shrink-0">
                     <Headphones className="w-4 h-4" />
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
@@ -92,7 +92,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="w-10 h-10 rounded-xl bg-[#FAF5F2] text-[#950005] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-[#FDFBF9] text-[#620003] flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" />
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#171411]/70">
@@ -107,7 +107,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
             {/* Bottom Photo with Rotating Seal */}
             <div className="relative pt-4">
-              <div className="relative h-56 w-full rounded-[22px] overflow-hidden bg-[#950005] shadow-md">
+              <div className="relative h-56 w-full rounded-[22px] overflow-hidden bg-[#620003] shadow-md">
                 <Image
                   src="/images/tours/itinerary-06.jpg"
                   alt="Old City Amritsar Food & Heritage Walk"
@@ -128,10 +128,10 @@ Hello! I would like to plan a private journey in Amritsar.`;
 
           {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-[24px] bg-white p-6 sm:p-10 border border-[#171411]/10 shadow-[0_14px_44px_rgba(149,0,5,0.06)]">
+            <div className="rounded-[24px] bg-white p-6 sm:p-10 border border-[#171411]/10 shadow-[0_14px_44px_rgba(98,0,3,0.06)]">
               {submitted ? (
                 <div className="py-12 text-center space-y-5">
-                  <span className="w-14 h-14 rounded-full bg-[#950005] text-[#DAB46D] mx-auto flex items-center justify-center">
+                  <span className="w-14 h-14 rounded-full bg-[#620003] text-[#DAB46D] mx-auto flex items-center justify-center">
                     <Check className="w-6 h-6" />
                   </span>
                   <h2 className="text-[30px] font-medium tracking-[-0.03em]">
@@ -144,7 +144,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#950005] underline cursor-pointer"
+                    className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#620003] underline cursor-pointer"
                   >
                     Send another request
                   </button>
@@ -173,7 +173,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                         onChange={(e) =>
                           setFormState({ ...formState, fullName: e.target.value })
                         }
-                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -188,7 +188,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                         onChange={(e) =>
                           setFormState({ ...formState, phone: e.target.value })
                         }
-                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -205,7 +205,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                       onChange={(e) =>
                         setFormState({ ...formState, email: e.target.value })
                       }
-                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                     />
                   </div>
 
@@ -221,7 +221,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                           interest: e.target.value,
                         })
                       }
-                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] focus:border-[#950005] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] focus:border-[#620003] focus:outline-none"
                     >
                       {HERO_CONTENT.interestOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -246,7 +246,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                             travelDates: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -263,7 +263,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                             travelers: e.target.value,
                           })
                         }
-                        className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                        className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -279,7 +279,7 @@ Hello! I would like to plan a private journey in Amritsar.`;
                       onChange={(e) =>
                         setFormState({ ...formState, message: e.target.value })
                       }
-                      className="w-full rounded-xl bg-[#FAF5F2] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#950005] focus:outline-none"
+                      className="w-full rounded-xl bg-[#FDFBF9] border border-[#171411]/12 px-4 py-3 text-[15px] text-[#171411] placeholder:text-[#171411]/50 focus:border-[#620003] focus:outline-none"
                     />
                   </div>
 

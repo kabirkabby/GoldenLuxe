@@ -46,10 +46,10 @@ export function FaqAccordionSection() {
                     className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
                     <div className="flex items-baseline gap-5 sm:gap-8">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#950005] shrink-0">
+                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#620003] shrink-0">
                         {numLabel}
                       </span>
-                      <span className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] group-hover:text-[#950005] transition-colors">
+                      <span className="text-[18px] sm:text-[20px] font-medium text-[#171411] tracking-[-0.015em] group-hover:text-[#620003] transition-colors">
                         {faq.question}
                       </span>
                     </div>
@@ -57,8 +57,8 @@ export function FaqAccordionSection() {
                     <span
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
                         isOpen
-                          ? "bg-[#950005] text-[#DAB46D]"
-                          : "bg-white text-[#171411] border border-[#171411]/12 group-hover:bg-[#950005] group-hover:text-[#DAB46D]"
+                          ? "bg-[#620003] text-[#DAB46D]"
+                          : "bg-white text-[#171411] border border-[#171411]/12 group-hover:bg-[#620003] group-hover:text-[#DAB46D]"
                       }`}
                     >
                       {isOpen ? (
