@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Compass } from "lucide-react";
 import { OryviaButton } from "./OryviaButton";
 
 const NAV_LINKS = [
@@ -28,15 +28,18 @@ export function OryviaNavbar() {
           {/* Brand */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 pl-1 pr-2 py-0.5 group shrink-0"
+            className="inline-flex items-center pl-1 pr-2 py-0.5 shrink-0"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="w-8 h-8 rounded-lg bg-[#620003] text-[#DAB46D] flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
-              <Compass className="w-4 h-4" />
-            </span>
-            <span className="text-[14px] sm:text-[15px] font-medium tracking-[0.12em] uppercase text-[#171411] whitespace-nowrap">
-              GOLDEN LUXE
-            </span>
+            <Image
+              src="/images/brand/golden-luxe-logo.png"
+              alt="Golden Luxe Tours"
+              width={180}
+              height={52}
+              priority
+              unoptimized
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Center Nav */}
