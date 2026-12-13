@@ -244,7 +244,7 @@ export default function HomePage() {
             {/* Kuch Khaas Signature Floating Card */}
             <Link
               href="/kuch-khaas"
-              className="lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl border border-[#DAB46D]/45"
+              className="group lg:col-span-4 rounded-[20px] bg-white p-2.5 flex items-center gap-3.5 shadow-2xl border border-[#DAB46D]/45 hover:border-[#DAB46D] transition-colors duration-300"
             >
               <div className="relative w-[78px] h-[78px] sm:w-[86px] sm:h-[86px] rounded-[14px] overflow-hidden bg-[#620003] shrink-0">
                 <Image
@@ -252,20 +252,20 @@ export default function HomePage() {
                   alt="Kuch Khaas authentic home-cooked feast"
                   fill
                   sizes="90px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
               <div className="flex-1 min-w-0 pr-2">
                 <div className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-[#620003]">
                   SIGNATURE LIVING EXPERIENCE
                 </div>
-                <div className="mt-0.5 text-[18px] font-medium text-[#171411] tracking-[-0.02em] truncate">
+                <div className="mt-0.5 text-[18px] font-medium text-[#171411] group-hover:text-[#620003] transition-colors tracking-[-0.02em] truncate">
                   Kuch Khaas Home Feast
                 </div>
                 <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px] text-[#171411]/65">
                   <span className="font-medium text-[#171411]">ATQ</span>
                   <span className="flex-1 border-t border-dashed border-[#620003]/30" />
-                  <PlaneSvg className="w-3 h-3 text-[#DAB46D]" />
+                  <PlaneSvg className="w-3 h-3 text-[#DAB46D] transition-transform duration-300 group-hover:translate-x-1.5" />
                   <span className="flex-1 border-t border-dashed border-[#620003]/30" />
                   <span className="font-medium text-[#171411]">HOME</span>
                 </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 3 Taped Polaroid Cards */}
+            {/* 3 Interactive Taped Polaroid Cards (Hover-reactive & Touch-draggable) */}
             <motion.div
               style={{ y: polaroidParallax }}
               className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-10 pb-6"
@@ -347,11 +347,27 @@ export default function HomePage() {
               {EXPERIENCE_POLAROIDS.map((card, idx) => (
                 <motion.div
                   key={card.number}
+                  drag
+                  dragSnapToOrigin
+                  dragElastic={0.42}
+                  dragTransition={{ bounceStiffness: 220, bounceDamping: 18 }}
                   initial={{ opacity: 0, y: 36, rotate: card.rotation }}
                   whileInView={{
                     opacity: 1,
                     y: card.offsetY,
                     rotate: card.rotation,
+                  }}
+                  whileHover={{
+                    rotate: idx % 2 === 0 ? 1.8 : -1.8,
+                    x: idx === 0 ? -8 : idx === 2 ? 8 : 0,
+                    scale: 1.03,
+                    zIndex: 20,
+                    transition: { type: "spring", stiffness: 260, damping: 18 },
+                  }}
+                  whileDrag={{
+                    scale: 1.05,
+                    rotate: 0,
+                    zIndex: 30,
                   }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
@@ -359,10 +375,10 @@ export default function HomePage() {
                     delay: idx * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full"
+                  className="relative bg-white text-[#171411] rounded-[14px] p-3 sm:p-3.5 pb-6 shadow-[0_30px_50px_-20px_rgba(0,0,0,0.55)] max-w-[340px] mx-auto w-full cursor-grab active:cursor-grabbing select-none"
                 >
                   <div
-                    className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20"
+                    className="polaroid-tape absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 z-20 pointer-events-none"
                     aria-hidden="true"
                   />
 
@@ -371,8 +387,9 @@ export default function HomePage() {
                       src={card.image}
                       alt={card.title}
                       fill
+                      draggable={false}
                       sizes="(max-width: 768px) 90vw, 330px"
-                      className="object-cover"
+                      className="object-cover pointer-events-none"
                     />
                   </div>
 
@@ -445,6 +462,10 @@ export default function HomePage() {
                       opacity: 1,
                       y: 0,
                       rotate: tag.rotation,
+                    }}
+                    whileHover={{
+                      rotate: tag.rotation * -1.35,
+                      transition: { type: "spring", stiffness: 240, damping: 14 },
                     }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{

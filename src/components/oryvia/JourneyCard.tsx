@@ -23,7 +23,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 shadow-[0_8px_30px_rgba(23,20,17,0.04)]"
+      className="group relative flex flex-col bg-white rounded-[22px] p-3 border border-[#171411]/8 hover:border-[#DAB46D]/60 shadow-[0_8px_30px_rgba(23,20,17,0.04)] transition-colors duration-300"
     >
       {/* Top Photo Frame */}
       <Link
@@ -35,7 +35,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
           alt={tour.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         <div
           className="absolute inset-0 pointer-events-none"
@@ -105,7 +105,7 @@ export function JourneyCard({ tour, index = 0 }: JourneyCardProps) {
             aria-label={`View itinerary for ${tour.title}`}
             className="w-10 h-10 rounded-xl bg-[#620003] group-hover:bg-[#DAB46D] text-white group-hover:text-[#171411] flex items-center justify-center transition-all duration-300 shrink-0"
           >
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
           </Link>
         </div>
       </div>
